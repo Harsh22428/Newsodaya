@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { AppConfig } from '@newsodaya/types'
+import type { AppConfig, AuthUser } from '@newsodaya/types'
 import { localePath, type Lang } from '@/lib/i18n'
 import { Chip } from '@/components/ui'
 import { BreakingTicker } from './BreakingTicker'
@@ -19,12 +19,14 @@ export function Header({
   breaking,
   currentSection,
   city,
+  user,
 }: {
   config: AppConfig
   lang: Lang
   breaking: { href: string; title: string }[]
   currentSection?: string
   city?: { slug: string; name: string } | null
+  user?: AuthUser | null
 }) {
   const topNav = config.sections.filter((s) => (s as { isInTopNav?: boolean }).isInTopNav !== false)
   const otherLang: Lang = lang === 'hi' ? 'en' : 'hi'
@@ -61,11 +63,13 @@ export function Header({
             {otherLang === 'en' ? 'English' : 'हिन्दी'}
           </Link>
           <ThemeToggle />
+          {/* Profile is anchored top-right AND bottom-right, per the sketch
+              note "Profile नीचे-ऊपर सेम ही रहेगा". */}
           <Link
-            href={localePath('/login', lang)}
+            href={localePath(user ? '/profile' : '/login', lang)}
             className="rounded-md px-2.5 py-1.5 text-sm text-[var(--fg-soft)] hover:text-[var(--fg)]"
           >
-            लॉगिन
+            {user ? (user.name.split(' ')[0] ?? 'प्रोफाइल') : 'लॉगिन'}
           </Link>
         </div>
       </div>

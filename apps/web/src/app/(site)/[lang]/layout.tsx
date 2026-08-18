@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { getBreaking, getConfig } from '@/lib/api'
+import { getCurrentUser, getSelectedCity } from '@/lib/session'
 import { isLang } from '@/lib/routing'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -25,14 +26,25 @@ export default async function SiteLayout({
 
   // Both are cached and tagged, so this is one edge hit rather than a
   // round-trip per page render.
-  const [config, breaking] = await Promise.all([getConfig(lang), getBreaking(lang)])
+  const [config, breaking, user, citySlug] = await Promise.all([
+    getConfig(lang),
+    getBreaking(lang),
+    getCurrentUser(),
+    getSelectedCity(),
+  ])
 
   return (
     <>
       <OrganizationLd siteUrl={SITE_URL} />
       <WebSiteLd siteUrl={SITE_URL} />
 
-      <Header config={config} lang={lang} breaking={breaking} />
+      <Header
+        config={config}
+        lang={lang}
+        breaking={breaking}
+        user={user}
+        city={citySlug ? { slug: citySlug, name: citySlug } : null}
+      />
 
       {/* pb-16 keeps the last row clear of the bottom tab bar on mobile. */}
       <main className="min-h-[60vh] pb-16 md:pb-0">{children}</main>

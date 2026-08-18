@@ -8,7 +8,6 @@ import {
   NotFoundException,
   Patch,
   Req,
-  UsePipes,
 } from '@nestjs/common'
 import { eq } from 'drizzle-orm'
 import type { Request } from 'express'
@@ -39,8 +38,7 @@ export class UsersController {
   }
 
   @Patch()
-  @UsePipes(new ZodValidationPipe(UpdateMeBodySchema))
-  async update(@CurrentUser('id') id: number, @Body() body: UpdateMeBody) {
+  async update(@CurrentUser('id') id: number, @Body(new ZodValidationPipe(UpdateMeBodySchema)) body: UpdateMeBody) {
     const patch: Record<string, unknown> = {}
     if (body.name !== undefined) patch.name = body.name
     if (body.phone !== undefined) patch.phone = body.phone
@@ -79,8 +77,7 @@ export class UsersController {
   }
 
   @Patch('preferences')
-  @UsePipes(new ZodValidationPipe(PreferencesSchema))
-  async setPreferences(@CurrentUser('id') id: number, @Body() body: Preferences) {
+  async setPreferences(@CurrentUser('id') id: number, @Body(new ZodValidationPipe(PreferencesSchema)) body: Preferences) {
     const patch: Record<string, unknown> = { updatedAt: new Date() }
     if (body.language !== undefined) patch.languagePref = body.language
     if (body.cityId !== undefined) patch.cityId = body.cityId ? Number(body.cityId) : null

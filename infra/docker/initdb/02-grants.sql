@@ -29,3 +29,17 @@ $$;
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA app TO newsodaya_cms;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA app TO newsodaya_cms;
+
+-- Abuse reports are a legally-required complaint mechanism (IT Rules 2021
+-- §3(1)(d)). The API inserts them directly rather than hopping to the CMS over
+-- HTTP: a complaint route that fails when another service is slow is not a
+-- complaint route. The collection has no Payload hooks, so nothing is lost.
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.tables
+             WHERE table_schema='payload' AND table_name='abuse_reports') THEN
+    GRANT INSERT ON payload.abuse_reports TO newsodaya_api;
+    GRANT USAGE, SELECT ON SEQUENCE payload.abuse_reports_id_seq TO newsodaya_api;
+  END IF;
+END
+$$;

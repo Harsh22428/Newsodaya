@@ -10,7 +10,6 @@ import {
   Req,
   Res,
   UnauthorizedException,
-  UsePipes,
 } from '@nestjs/common'
 import { APP_GUARD, Reflector } from '@nestjs/core'
 import { ConfigService, ConfigModule } from '@nestjs/config'
@@ -122,16 +121,14 @@ export class AuthController {
   @Public()
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @Post('register')
-  @UsePipes(new ZodValidationPipe(RegisterBodySchema))
-  async register(@Body() body: RegisterBody, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
+  async register(@Body(new ZodValidationPipe(RegisterBodySchema)) body: RegisterBody, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
     return this.respond(res, req, await this.auth.register(body, this.ctx(req)))
   }
 
   @Public()
   @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post('login')
-  @UsePipes(new ZodValidationPipe(LoginBodySchema))
-  async login(@Body() body: LoginBody, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
+  async login(@Body(new ZodValidationPipe(LoginBodySchema)) body: LoginBody, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
     return this.respond(res, req, await this.auth.login(body, this.ctx(req)))
   }
 

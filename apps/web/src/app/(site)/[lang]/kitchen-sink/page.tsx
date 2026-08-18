@@ -15,7 +15,7 @@ import {
   Kicker,
   StatusPill,
 } from '@/components/ui'
-import { ArticleCard, ArticleRow, BreakingBox, CardGrid, CityPrompt, LeadStory } from '@/components/home'
+import { ArticleRow, BreakingBox, CardGrid, CityPrompt, LeadStory } from '@/components/home'
 import { FlashItem, ShortNewsPreview } from '@/components/shortnews'
 import { ReportItem, UgcDisclaimer } from '@/components/publicreport'
 import { PredictionCard, ZodiacGrid } from '@/components/rashifal'

@@ -2,10 +2,13 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getArticle, getRelated, getConfig, ApiError } from '@/lib/api'
+import { getCurrentUser } from '@/lib/session'
 import { isLang, localePath, parseArticleSlug } from '@/lib/routing'
 import { ArticleImage, BlockTitle, Chip } from '@/components/ui'
 import { ArticleCard } from '@/components/home'
 import { Byline, ReadingProgress, TextSizeControl } from '@/components/article'
+import { BookmarkButton } from '@/components/article/BookmarkButton'
+import { ReadTracker } from '@/components/article/ReadTracker'
 import { ShareRow } from '@/components/article/ShareRow'
 import { RichText } from '@/components/article/RichText'
 import { AdSlot } from '@/components/ads/AdSlot'
@@ -87,12 +90,22 @@ export default async function ArticlePage({
   const article = await load(slug, lang)
   if (!article) notFound()
 
-  const [related, config] = await Promise.all([getRelated(article.id), getConfig(lang)])
+  const [related, config, user] = await Promise.all([
+    getRelated(article.id),
+    getConfig(lang),
+    getCurrentUser(),
+  ])
   const url = `${SITE_URL}${localePath(article.href, lang)}`
 
   return (
     <>
       <ReadingProgress />
+      <ReadTracker
+        entityType="article"
+        entityId={Number(article.id)}
+        sectionId={article.section ? Number(article.section.id) : null}
+        cityId={article.city ? Number(article.city.id) : null}
+      />
 
       <article className="wrap max-w-[760px] py-6">
         <NewsArticleLd article={article} siteUrl={SITE_URL} />
@@ -144,7 +157,12 @@ export default async function ArticlePage({
 
         <ShareRow url={url} title={article.title} />
 
-        <div className="mb-6 flex justify-end">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <BookmarkButton
+            articleId={Number(article.id)}
+            initial={false}
+            isLoggedIn={Boolean(user)}
+          />
           <TextSizeControl />
         </div>
 

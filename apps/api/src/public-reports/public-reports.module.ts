@@ -10,7 +10,6 @@ import {
   Post,
   Query,
   Req,
-  UsePipes,
 } from '@nestjs/common'
 import { Throttle } from '@nestjs/throttler'
 import { and, desc, eq, gt, isNull, lt, or, sql, type SQL } from 'drizzle-orm'
@@ -33,7 +32,7 @@ import {
 } from '../common'
 import { DB, type Db } from '../database/database.module'
 import { appUser, auditLog, publicReportMetoo } from '../database/schema/app'
-import { cities, publicReports } from '../database/schema/payload'
+import { abuseReports, cities, publicReports } from '../database/schema/payload'
 
 /**
  * पब्लिक रिपोर्ट (PRD §6.5) -- the moat, and the reason this product is an
@@ -167,11 +166,15 @@ export class PublicReportsController {
    * there is nothing to revalidate. Approve/reject happen in the admin, where
    * the hooks do run.
    */
-  @Throttle({ default: { limit: 5, ttl: 3_600_000 } })
+  @Throttle({
+    default: {
+      ttl: 3_600_000,
+      limit: () => Number(process.env.THROTTLE_UGC_PER_HOUR ?? 15),
+    },
+  })
   @Post('public-reports')
-  @UsePipes(new ZodValidationPipe(CreatePublicReportBodySchema))
   async create(
-    @Body() body: CreatePublicReportBody,
+    @Body(new ZodValidationPipe(CreatePublicReportBodySchema)) body: CreatePublicReportBody,
     @CurrentUser('id') userId: number,
     @Req() req: Request,
   ) {
@@ -259,43 +262,53 @@ export class PublicReportsController {
   }
 
   /**
-   * Report abuse. Open to anyone, logged in or not -- IT Rules 2021 requires a
-   * visible complaint mechanism, and gating it behind a login would defeat it.
+   * Report abuse. Open to anyone, logged in or not.
    *
-   * Posts to the CMS's abuse-reports collection over HTTP rather than direct
-   * SQL, because the moderation queue relies on Payload's hooks.
+   * IT Rules 2021 §3(1)(d) requires a visible complaint mechanism, so gating
+   * this behind a login would defeat it.
+   *
+   * Writes straight to the table rather than calling the CMS over HTTP. The
+   * collection has no Payload hooks, and a complaint route that fails when
+   * another service is slow is not a complaint route -- this one has a 24-hour
+   * acknowledgement obligation attached to it.
    */
   @Public()
   @Throttle({ default: { limit: 10, ttl: 3_600_000 } })
   @Post('abuse-reports')
-  @UsePipes(new ZodValidationPipe(CreateAbuseReportBodySchema))
   async abuse(
-    @Body() body: CreateAbuseReportBody,
+    @Body(new ZodValidationPipe(CreateAbuseReportBodySchema)) body: CreateAbuseReportBody,
     @Req() req: Request,
     @CurrentUser('id') userId?: number,
   ) {
-    const payloadUrl = process.env.PAYLOAD_URL ?? 'http://localhost:3001'
-    const res = await fetch(`${payloadUrl}/api/abuse-reports`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
+    const now = new Date()
+    const [row] = await this.db
+      .insert(abuseReports)
+      .values({
         entityType: body.entityType,
         entityId: String(body.entityId),
         reason: body.reason,
-        note: body.note,
-        reporterContact: body.reporterContact,
+        note: body.note ?? null,
+        reporterContact: body.reporterContact ?? null,
         reporterUserId: userId ? String(userId) : null,
         reporterIp: clientIp(req),
         status: 'open',
-      }),
-      signal: AbortSignal.timeout(8000),
+        createdAt: now,
+        updatedAt: now,
+      })
+      .returning({ id: abuseReports.id })
+
+    await this.db.insert(auditLog).values({
+      actorType: userId ? 'app_user' : 'anonymous',
+      actorId: userId ? String(userId) : null,
+      action: 'abuse_report.create',
+      entityType: body.entityType,
+      entityId: String(body.entityId),
+      ip: clientIp(req),
+      userAgent: req.headers['user-agent'] ?? null,
     })
 
-    if (!res.ok) {
-      throw new ConflictException('शिकायत दर्ज नहीं हो सकी। कृपया दोबारा प्रयास करें।')
-    }
-
     return {
+      id: row!.id,
       ok: true,
       message: 'आपकी शिकायत दर्ज कर ली गई है। 24 घंटे में पावती भेजी जाएगी।',
     }

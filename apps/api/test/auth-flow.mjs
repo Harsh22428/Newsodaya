@@ -15,7 +15,8 @@ let fail = 0
 
 const check = (name, ok, extra = '') => {
   console.log(`${ok ? '  PASS' : '  FAIL'}  ${name}${extra ? ` — ${extra}` : ''}`)
-  ok ? pass++ : fail++
+  if (ok) pass++
+  else fail++
 }
 
 const call = async (path, { method = 'GET', body, token, client = 'app' } = {}) => {

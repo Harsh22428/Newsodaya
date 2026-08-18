@@ -201,6 +201,49 @@ export const horoscope = payload.table('horoscope', {
   direction: varchar('direction'),
 })
 
+export const abuseReports = payload.table('abuse_reports', {
+  id: serial('id').primaryKey(),
+  entityType: varchar('entity_type'),
+  entityId: varchar('entity_id'),
+  reason: varchar('reason'),
+  note: varchar('note'),
+  reporterUserId: varchar('reporter_user_id'),
+  reporterContact: varchar('reporter_contact'),
+  reporterIp: varchar('reporter_ip'),
+  status: varchar('status'),
+  acknowledgedAt: timestamp('acknowledged_at', { withTimezone: true }),
+  resolutionNote: varchar('resolution_note'),
+  createdAt: timestamp('created_at', { withTimezone: true }),
+  updatedAt: timestamp('updated_at', { withTimezone: true }),
+})
+
+export const jobPosts = payload.table('job_posts', {
+  id: serial('id').primaryKey(),
+  title: varchar('title'),
+  slug: varchar('slug'),
+  department: varchar('department'),
+  qualification: varchar('qualification'),
+  vacancies: numeric('vacancies'),
+  lastDate: timestamp('last_date', { withTimezone: true }),
+  applyUrl: varchar('apply_url'),
+  stateId: integer('state_id'),
+  body: jsonb('body'),
+  publishedAt: timestamp('published_at', { withTimezone: true }),
+  status: varchar('_status'),
+})
+
+export const adhyatmPosts = payload.table('adhyatm_posts', {
+  id: serial('id').primaryKey(),
+  title: varchar('title'),
+  slug: varchar('slug'),
+  type: varchar('type'),
+  imageId: integer('image_id'),
+  body: jsonb('body'),
+  language: varchar('language'),
+  publishedAt: timestamp('published_at', { withTimezone: true }),
+  status: varchar('_status'),
+})
+
 export const pages = payload.table('pages', {
   id: serial('id').primaryKey(),
   title: varchar('title'),
@@ -249,6 +292,9 @@ export const payloadSchema = {
   cities,
   publicReports,
   horoscope,
+  abuseReports,
+  jobPosts,
+  adhyatmPosts,
   pages,
   siteConfig,
 }

@@ -23,6 +23,18 @@ export const EnvSchema = z.object({
     .transform((v) => v.split(',').map((s) => s.trim()).filter(Boolean)),
   COOKIE_DOMAIN: z.string().optional(),
   PAYLOAD_URL: z.string().default('http://localhost:3001'),
+
+  /**
+   * Public Report submissions per hour, per IP.
+   *
+   * This is a cost control, not the abuse defence -- pre-moderation is, and
+   * nothing reaches the public feed without a moderator approving it. The
+   * limit counts REJECTED submissions too (the guard runs before validation),
+   * so setting it near the honest-user floor locks out a first-time poster who
+   * fumbles the form two or three times. 15 tolerates that while still capping
+   * a script.
+   */
+  THROTTLE_UGC_PER_HOUR: z.coerce.number().int().min(1).default(15),
   RESEND_API_KEY: z.string().optional(),
 })
 

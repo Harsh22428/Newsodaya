@@ -124,7 +124,8 @@ function renderNode(node: LexicalNode, key: React.Key): React.ReactNode {
       if (!v?.url) return null
       return (
         <figure key={key} className="my-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {/* Plain img, not next/image: inline uploads carry no intrinsic
+              dimensions here, and next/image needs width/height or fill. */}
           <img src={v.url} alt={v.alt_hi ?? ''} className="w-full rounded-md" loading="lazy" />
           {v.credit && (
             <figcaption className="mt-1.5 text-xs text-[var(--fg-faint)]">{v.credit}</figcaption>

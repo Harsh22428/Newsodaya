@@ -10,7 +10,8 @@ let pass = 0
 let fail = 0
 const check = (name, ok, extra = '') => {
   console.log(`${ok ? '  PASS' : '  FAIL'}  ${name}${extra ? ` — ${extra}` : ''}`)
-  ok ? pass++ : fail++
+  if (ok) pass++
+  else fail++
 }
 
 const get = async (path) => {

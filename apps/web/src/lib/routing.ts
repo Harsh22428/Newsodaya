@@ -38,6 +38,8 @@ export const RESERVED_SLUGS = new Set([
   'short-news',
   'public-report',
   'rashifal',
+  'jobs',
+  'adhyatm',
   'sitemap.xml',
   'news-sitemap.xml',
   'robots.txt',

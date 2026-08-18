@@ -17,6 +17,8 @@ import { PublicReportsModule } from './public-reports/public-reports.module'
 import { HoroscopeModule } from './horoscope/horoscope.module'
 import { BookmarksModule } from './bookmarks/bookmarks.module'
 import { EventsModule } from './events/events.module'
+import { SearchModule } from './search/search.module'
+import { VerticalsModule } from './verticals/verticals.module'
 
 @Module({
   imports: [
@@ -40,6 +42,8 @@ import { EventsModule } from './events/events.module'
     HoroscopeModule,
     BookmarksModule,
     EventsModule,
+    SearchModule,
+    VerticalsModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: ProblemDetailsFilter },

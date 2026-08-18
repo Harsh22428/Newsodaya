@@ -54,11 +54,13 @@ Default admin after `seed`: `admin@newsodaya.com` / `ChangeMe#2026` — override
 pnpm --filter @newsodaya/api test        # schema drift vs the live database
 pnpm --filter @newsodaya/api test:e2e    # auth + content, needs the API running
 node apps/web/test/pages.mjs             # pages, SEO, ad heights, needs web + API
+node apps/web/test/journey.mjs           # full reader journey, signup to deletion
 ```
 
-133 checks. The ones that matter most: refresh-token **reuse detection** (replaying a
-rotated token must kill the whole family), keyset pagination not repeating rows, and
-every ad slot carrying a reserved height.
+170 checks. The ones that matter most: refresh-token **reuse detection** (replaying a
+rotated token must kill the whole family), keyset pagination not repeating rows, every
+ad slot carrying a reserved height, and a submitted Public Report staying invisible
+until a moderator approves it.
 
 ---
 
@@ -123,3 +125,6 @@ every cache hit, which fails silently until something calls `.get()`.
   and video behind an interface, so the target stays an open question.
 - Policy page copy, push notifications, the Expo app, OTP login, and live ads are all
   still to come.
+- The Public Report throttle counts rejected submissions too, because the guard runs
+  before validation. `THROTTLE_UGC_PER_HOUR` defaults to 15 so a first-time poster who
+  fumbles the form is not locked out for an hour; pre-moderation is the real control.
