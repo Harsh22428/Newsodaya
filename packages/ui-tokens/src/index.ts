@@ -1,2 +1,2 @@
-export * from './tokens.js'
-export { default } from './tokens.js'
+export * from './tokens'
+export { default } from './tokens'

@@ -8,7 +8,7 @@
  * Numeric where RN expects numbers (fontSize, spacing, radius); strings stay
  * strings for colors and font families.
  */
-import { adSizes, font, letterSpacing, palette, semantic, type ThemeName } from './tokens.js'
+import { adSizes, font, letterSpacing, palette, semantic, type ThemeName } from './tokens'
 
 const px = (v: string) => Number.parseFloat(v)
 

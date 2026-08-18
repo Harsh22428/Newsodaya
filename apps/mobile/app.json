@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Newsodaya",
+    "slug": "newsodaya",
+    "scheme": "newsodaya",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": { "backgroundColor": "#2a2350", "resizeMode": "contain" },
+    "android": {
+      "package": "com.newsodaya.app",
+      "adaptiveIcon": { "backgroundColor": "#2a2350" },
+      "edgeToEdgeEnabled": true
+    },
+    "ios": {
+      "bundleIdentifier": "com.newsodaya.app",
+      "supportsTablet": false
+    },
+    "plugins": ["expo-router", "expo-font", "expo-secure-store"],
+    "experiments": { "typedRoutes": true }
+  }
+}

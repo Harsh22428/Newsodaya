@@ -71,7 +71,7 @@ apps/
   api/     NestJS — auth, feed ranking, public read API, UGC
   cms/     Payload 3 — editorial admin and moderation queue
   web/     Next.js 16 — the public site
-  mobile/  Expo — Phase 3
+  mobile/  Expo (SDK 57) — Android + iOS, shares types/client/tokens
 packages/
   types/       zod schemas shared by API, web and app
   ui-tokens/   design tokens; generates the CSS from one TS source
@@ -123,8 +123,10 @@ every cache hit, which fails silently until something calls `.get()`.
   Needs an LGD import. See `infra/seed/geo/build-geo.mjs`.
 - **Deployment is undecided.** Nothing is provisioned. Storage sits behind an adapter
   and video behind an interface, so the target stays an open question.
-- Policy page copy, push notifications, the Expo app, OTP login, and live ads are all
-  still to come.
+- **The mobile app has not been run.** `expo export` bundles clean for both platforms
+  and typecheck/lint pass, but runtime behaviour needs a device or emulator.
+- Policy page copy, push notifications, OTP login, offline bookmarks, and live ads are
+  all still to come.
 - The Public Report throttle counts rejected submissions too, because the guard runs
   before validation. `THROTTLE_UGC_PER_HOUR` defaults to 15 so a first-time poster who
   fumbles the form is not locked out for an hour; pre-moderation is the real control.
