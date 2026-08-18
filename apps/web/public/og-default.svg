@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="dawn" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2a2350"/>
+      <stop offset="55%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#f7c948"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#dawn)"/>
+  <text x="80" y="330" font-family="Georgia, serif" font-size="96" font-weight="700" fill="#faf7f2">Newsodaya</text>
+  <text x="80" y="400" font-family="system-ui, sans-serif" font-size="38" fill="#faf7f2" opacity="0.85">सच की पहली किरण</text>
+</svg>

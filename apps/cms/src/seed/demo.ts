@@ -174,8 +174,13 @@ async function main() {
   const log = (m: string) => payload.logger.info(`[demo] ${m}`)
 
   const findId = async (collection: string, slug: string) => {
-    const r = await payload.find({ collection: collection as never, where: { slug: { equals: slug } }, limit: 1, depth: 0 })
-    return r.docs[0]?.id ?? null
+    const r = await payload.find({
+      collection: collection as never,
+      where: { slug: { equals: slug } },
+      limit: 1,
+      depth: 0,
+    })
+    return (r.docs[0] as { id?: number } | undefined)?.id ?? null
   }
 
   // --- author ----------------------------------------------------------

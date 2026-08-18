@@ -10,14 +10,18 @@
     "./native": "./src/native.ts",
     "./css": "./dist/tokens.css"
   },
-  "files": ["src", "dist"],
+  "files": [
+    "src",
+    "dist"
+  ],
   "scripts": {
     "build": "tsx src/build-css.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {
+    "@newsodaya/config": "workspace:*",
+    "@types/node": "^22.20.1",
     "tsx": "^4.19.2",
-    "typescript": "^5.7.2",
-    "@newsodaya/config": "workspace:*"
+    "typescript": "^5.7.2"
   }
 }

@@ -1,5 +1,11 @@
 {
   "extends": "@newsodaya/config/tsconfig/base.json",
-  "compilerOptions": { "noEmit": true },
+  "compilerOptions": {
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    // build-css.ts runs under tsx and uses node:fs / import.meta.url.
+    "types": ["node"]
+  },
   "include": ["src/**/*.ts"]
 }

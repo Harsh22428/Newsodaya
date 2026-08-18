@@ -51,7 +51,7 @@ export const publishedOrStaff: Access = ({ req: { user } }) => {
  * (see collections/Articles.ts). Document-level access alone would let a
  * reporter flip their own draft to published.
  */
-export const canUpdateArticle: Access = ({ req: { user } }) => {
+export const canUpdateArticle: Access = (({ req: { user } }) => {
   const u = user as MaybeUser
   if (has(u, 'admin', 'editor')) return true
   if (has(u, 'reporter') && u?.id) {
@@ -60,7 +60,7 @@ export const canUpdateArticle: Access = ({ req: { user } }) => {
     }
   }
   return false
-}
+}) as Access
 
 /** Own-document filter, for collections where ownership is the whole rule. */
 export const isOwnDoc =

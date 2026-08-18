@@ -43,11 +43,11 @@ async function main() {
 
   // --- states ----------------------------------------------------------
   const stateRows = readCsv<StateRow>('states.csv')
-  const stateIdBySlug = new Map<string, string | number>()
+  const stateIdBySlug = new Map<string, number>()
   let created = 0
 
   const existingStates = await payload.find({ collection: 'states', limit: 200, depth: 0 })
-  for (const s of existingStates.docs) stateIdBySlug.set(s.slug, s.id)
+  for (const s of existingStates.docs) stateIdBySlug.set(s.slug, s.id as number)
 
   for (const row of stateRows) {
     if (stateIdBySlug.has(row.slug)) continue
@@ -60,7 +60,7 @@ async function main() {
         isUnionTerritory: row.is_union_territory === 'true',
       },
     })
-    stateIdBySlug.set(row.slug, doc.id)
+    stateIdBySlug.set(row.slug, doc.id as number)
     created++
   }
   log(`states: ${created} created, ${stateRows.length - created} already present`)
@@ -69,14 +69,14 @@ async function main() {
   const districtRows = readCsv<DistrictRow>('districts.csv')
   // District slugs are unique per state, not globally (Bilaspur is in both
   // Himachal Pradesh and Chhattisgarh), so the key has to include the state.
-  const districtIdByKey = new Map<string, string | number>()
+  const districtIdByKey = new Map<string, number>()
   created = 0
 
   for (let page = 1; ; page++) {
     const batch = await payload.find({ collection: 'districts', limit: 500, page, depth: 0 })
     for (const d of batch.docs) {
       const stateSlug = stateRows.find((s) => stateIdBySlug.get(s.slug) === d.state)?.slug
-      if (stateSlug) districtIdByKey.set(`${stateSlug}/${d.slug}`, d.id)
+      if (stateSlug) districtIdByKey.set(`${stateSlug}/${d.slug}`, d.id as number)
     }
     if (!batch.hasNextPage) break
   }
@@ -93,7 +93,7 @@ async function main() {
       collection: 'districts',
       data: { slug: row.slug, name_en: row.name_en, state: stateId },
     })
-    districtIdByKey.set(key, doc.id)
+    districtIdByKey.set(key, doc.id as number)
     created++
   }
   log(`districts: ${created} created, ${districtRows.length - created} already present`)

@@ -49,3 +49,7 @@ Thumbs.db
 apps/*/AGENTS.md
 apps/*/CLAUDE.md
 packages/*/dist/
+
+# Next.js writes these per-app on every dev run
+apps/*/AGENTS.md
+apps/*/CLAUDE.md

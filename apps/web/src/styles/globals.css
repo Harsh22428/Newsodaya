@@ -1,0 +1,363 @@
+@import '@newsodaya/config/tailwind';
+
+/*
+ * Component styles ported from design/newsodaya-ui.html.
+ *
+ * The deck's phone mock uses 11-13px because its 340px frame stands in for a
+ * 390px device. Those are MOCK-SCALE values. Production body text is 16px
+ * minimum (design non-negotiable #3, PRD §8) -- Devanagari at 11px is
+ * unreadable, and the shirorekha collapses.
+ */
+
+@layer components {
+  /* ---------------------------------------------------------- ad slots ---
+   * The single most important rule in this file. Every slot reserves its
+   * height whether or not an ad ever loads, because CLS from ads is the #1
+   * reason Indian publishers fail Core Web Vitals (PRD §10, ADSENSE §3.3).
+   */
+  .adslot {
+    display: grid;
+    place-items: center;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    color: var(--fg-faint);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    background: repeating-linear-gradient(
+      135deg,
+      transparent 0 7px,
+      rgba(140, 130, 150, 0.06) 7px 14px
+    );
+  }
+
+  /* ------------------------------------------------------ breaking box --- */
+  .breakingbox {
+    border: 1.5px solid var(--breaking);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .breakingbox > header {
+    background: var(--breaking);
+    color: #fff;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .breakingbox li {
+    border-bottom: 1px dashed var(--border);
+  }
+  .breakingbox li:last-child {
+    border-bottom: 0;
+  }
+
+  /* ---------------------------------------------------------- ticker ---- */
+  .tickerbar {
+    background: var(--breaking);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    font-size: var(--text-sm);
+  }
+  .tickerbar .tag {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius-xs);
+    padding: 2px 7px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    flex: none;
+    font-size: var(--text-xs);
+  }
+
+  /* ------------------------------------------------------------ chips --- */
+  .chiprow {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .chiprow::-webkit-scrollbar {
+    display: none;
+  }
+  .chip {
+    flex: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    padding: 5px 12px;
+    font-size: var(--text-sm);
+    color: var(--fg-soft);
+    white-space: nowrap;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .chip:hover {
+    border-color: var(--dawn2);
+    color: var(--fg);
+  }
+
+  /* ------------------------------------------------------------- nav ---- */
+  .navrow {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-size: var(--text-base);
+  }
+  .navrow::-webkit-scrollbar {
+    display: none;
+  }
+  .navrow a {
+    flex: none;
+    padding: 10px 0;
+    color: var(--fg-soft);
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+  .navrow a[aria-current='page'] {
+    color: var(--fg);
+    font-weight: 600;
+    border-bottom-color: var(--dawn3);
+  }
+
+  /* ----------------------------------------------------------- kicker --- */
+  .kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: var(--text-xs);
+    color: var(--fg-soft);
+  }
+  .kicker b {
+    color: var(--dawn3);
+    font-weight: 700;
+  }
+
+  /* ------------------------------------------------------ block title --- */
+  .blocktitle {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--fg);
+  }
+
+  /* ------------------------------------------------------------ flash --- */
+  .flash {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .flash time {
+    flex: none;
+    min-width: 74px;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--dawn3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ------------------------------------------------------- image slot --- */
+  /* Placeholder for articles with no hero. Holds the aspect ratio so the
+     card does not resize when a real image lands. */
+  .imgph {
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #4a4266, #8a6a52 55%, #d99a4e);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ------------------------------------------------------------ badge --- */
+  .badge-ed {
+    display: inline-block;
+    background: var(--indigo);
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    padding: 2px 7px;
+    border-radius: var(--radius-xs);
+    vertical-align: 2px;
+  }
+
+  /* --------------------------------------------------------- statuses --- */
+  .status {
+    font-size: var(--text-xs);
+    padding: 2px 8px;
+    border-radius: var(--radius-xs);
+    font-weight: 600;
+  }
+  .status-live {
+    background: color-mix(in srgb, var(--ok) 15%, transparent);
+    color: var(--ok);
+  }
+  .status-queue {
+    background: color-mix(in srgb, var(--warn) 15%, transparent);
+    color: var(--warn);
+  }
+  .status-rejected {
+    background: color-mix(in srgb, var(--breaking) 15%, transparent);
+    color: var(--breaking);
+  }
+
+  /* ------------------------------------------------------- disclaimer --- */
+  .disclaimer {
+    font-size: var(--text-sm);
+    color: var(--fg-soft);
+    background: var(--surface-2);
+    border-left: 3px solid var(--warn);
+    padding: 10px 12px;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+
+  /* ---------------------------------------------------------- buttons --- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: filter 0.15s, background 0.15s;
+  }
+  .btn-primary {
+    background: var(--dawn3);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover {
+    border-color: var(--dawn2);
+  }
+  .btn-wa {
+    background: var(--whatsapp);
+    color: #073b21;
+  }
+
+  /* ------------------------------------------------------------ field --- */
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 11px 12px;
+    font-size: var(--text-base);
+    color: var(--fg);
+    font-family: var(--font-body);
+  }
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--fg-faint);
+  }
+
+  /* ------------------------------------------------------- rail boxes --- */
+  .railbox {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    background: var(--surface);
+  }
+
+  /* ------------------------------------------------------ zodiac grid --- */
+  .sign {
+    display: grid;
+    place-items: center;
+    gap: 4px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px 6px;
+    background: var(--surface);
+    transition: border-color 0.15s;
+  }
+  .sign:hover {
+    border-color: var(--dawn2);
+  }
+  .sign[aria-current='true'] {
+    border-color: var(--dawn3);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--dawn3) 25%, transparent);
+  }
+
+  /* -------------------------------------------------------- tab bar ----- */
+  .tabbar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .tabbar a {
+    display: grid;
+    place-items: center;
+    gap: 3px;
+    padding: 9px 2px 7px;
+    font-size: 11px;
+    color: var(--fg-soft);
+  }
+  .tabbar a[aria-current='page'] {
+    color: var(--dawn3);
+    font-weight: 600;
+  }
+
+  /* ------------------------------------------------- article typography - */
+  .prose-hi {
+    font-size: calc(var(--text-lg) * var(--reader-scale, 1));
+    line-height: var(--leading-body);
+  }
+  .prose-hi p {
+    margin-block: 0 1.1em;
+  }
+  .prose-hi h2 {
+    font-family: var(--font-display);
+    font-size: calc(var(--text-2xl) * var(--reader-scale, 1));
+    line-height: var(--leading-snug);
+    margin-block: 1.6em 0.5em;
+  }
+  .prose-hi blockquote {
+    border-left: 3px solid var(--dawn2);
+    padding-left: 14px;
+    color: var(--fg-soft);
+    font-style: normal;
+    margin-block: 1.2em;
+  }
+  .prose-hi a {
+    color: var(--dawn3);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .wrap {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  .line-clamp-1,
+  .line-clamp-2,
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-1 {
+    -webkit-line-clamp: 1;
+  }
+  .line-clamp-2 {
+    -webkit-line-clamp: 2;
+  }
+  .line-clamp-3 {
+    -webkit-line-clamp: 3;
+  }
+}

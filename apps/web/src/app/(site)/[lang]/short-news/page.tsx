@@ -1,0 +1,52 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { getShortNews, getShortNewsDates } from '@/lib/api'
+import { isLang } from '@/lib/routing'
+import { istDateKey } from '@/lib/format'
+import { FlashHeader, FlashItem } from '@/components/shortnews'
+import { AdSlot } from '@/components/ads/AdSlot'
+import { EmptyState } from '@/components/ui'
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+
+export const revalidate = 30
+
+export const metadata: Metadata = {
+  title: 'शॉर्ट खबरें',
+  description: '60 शब्दों में आज की खबरें, हर घंटे अपडेट।',
+  alternates: { canonical: '/short-news', languages: { hi: '/short-news', en: '/en/short-news' } },
+}
+
+export default async function ShortNewsPage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params
+  if (!isLang(lang)) notFound()
+
+  const [feed, dates] = await Promise.all([
+    getShortNews({ lang, limit: 40 }),
+    getShortNewsDates(lang),
+  ])
+  const today = istDateKey()
+
+  return (
+    <div className="wrap max-w-[760px] py-6">
+      <FlashHeader date={today} dates={dates} />
+
+      {feed.data.length === 0 ? (
+        <EmptyState title="आज अभी कोई शॉर्ट खबर नहीं" hint="दिन भर में खबरें जुड़ती रहेंगी।" />
+      ) : (
+        <div>
+          {feed.data.map((item, i) => (
+            <div key={item.id}>
+              <FlashItem item={item} siteUrl={SITE_URL} dateKey={today} />
+              {/* Ad every 8th flash. Any denser and the feed reads as an ad
+                  break with news between it. */}
+              {(i + 1) % 8 === 0 && (
+                <AdSlot placement={`short-news-${i}`} size="300x250" className="my-6" />
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
