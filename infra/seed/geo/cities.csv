@@ -1,0 +1,726 @@
+state_slug,district_slug,slug,name_en
+andhra-pradesh,anantapur,anantapur,Anantapur
+andhra-pradesh,chittoor,chittoor,Chittoor
+andhra-pradesh,east-godavari,east-godavari,East Godavari
+andhra-pradesh,guntur,guntur,Guntur
+andhra-pradesh,krishna,krishna,Krishna
+andhra-pradesh,kurnool,kurnool,Kurnool
+andhra-pradesh,nellore,nellore,Nellore
+andhra-pradesh,prakasam,prakasam,Prakasam
+andhra-pradesh,srikakulam,srikakulam,Srikakulam
+andhra-pradesh,visakhapatnam,visakhapatnam,Visakhapatnam
+andhra-pradesh,vizianagaram,vizianagaram,Vizianagaram
+andhra-pradesh,west-godavari,west-godavari,West Godavari
+andhra-pradesh,ysr-kadapa,ysr-kadapa,YSR Kadapa
+arunachal-pradesh,anjaw,anjaw,Anjaw
+arunachal-pradesh,changlang,changlang,Changlang
+arunachal-pradesh,dibang-valley,dibang-valley,Dibang Valley
+arunachal-pradesh,east-kameng,east-kameng,East Kameng
+arunachal-pradesh,east-siang,east-siang,East Siang
+arunachal-pradesh,kra-daadi,kra-daadi,Kra Daadi
+arunachal-pradesh,kurung-kumey,kurung-kumey,Kurung Kumey
+arunachal-pradesh,lohit,lohit,Lohit
+arunachal-pradesh,longding,longding,Longding
+arunachal-pradesh,lower-dibang-valley,lower-dibang-valley,Lower Dibang Valley
+arunachal-pradesh,lower-siang,lower-siang,Lower Siang
+arunachal-pradesh,lower-subansiri,lower-subansiri,Lower Subansiri
+arunachal-pradesh,namsai,namsai,Namsai
+arunachal-pradesh,papum-pare,papum-pare,Papum Pare
+arunachal-pradesh,siang,siang,Siang
+arunachal-pradesh,tawang,tawang,Tawang
+arunachal-pradesh,tirap,tirap,Tirap
+arunachal-pradesh,upper-siang,upper-siang,Upper Siang
+arunachal-pradesh,upper-subansiri,upper-subansiri,Upper Subansiri
+arunachal-pradesh,west-kameng,west-kameng,West Kameng
+arunachal-pradesh,west-siang,west-siang,West Siang
+assam,baksa,baksa,Baksa
+assam,barpeta,barpeta,Barpeta
+assam,biswanath,biswanath,Biswanath
+assam,bongaigaon,bongaigaon,Bongaigaon
+assam,cachar,cachar,Cachar
+assam,charaideo,charaideo,Charaideo
+assam,chirang,chirang,Chirang
+assam,darrang,darrang,Darrang
+assam,dhemaji,dhemaji,Dhemaji
+assam,dhubri,dhubri,Dhubri
+assam,dibrugarh,dibrugarh,Dibrugarh
+assam,dima-hasao,dima-hasao,Dima Hasao
+assam,goalpara,goalpara,Goalpara
+assam,golaghat,golaghat,Golaghat
+assam,hailakandi,hailakandi,Hailakandi
+assam,hojai,hojai,Hojai
+assam,jorhat,jorhat,Jorhat
+assam,kamrup,kamrup,Kamrup
+assam,kamrup-metropolitan,kamrup-metropolitan,Kamrup Metropolitan
+assam,karbi-anglong,karbi-anglong,Karbi Anglong
+assam,karimganj,karimganj,Karimganj
+assam,kokrajhar,kokrajhar,Kokrajhar
+assam,lakhimpur,lakhimpur,Lakhimpur
+assam,majuli,majuli,Majuli
+assam,morigaon,morigaon,Morigaon
+assam,nagaon,nagaon,Nagaon
+assam,nalbari,nalbari,Nalbari
+assam,sivasagar,sivasagar,Sivasagar
+assam,sonitpur,sonitpur,Sonitpur
+assam,south-salmara-mankachar,south-salmara-mankachar,South Salmara-Mankachar
+assam,tinsukia,tinsukia,Tinsukia
+assam,udalguri,udalguri,Udalguri
+assam,west-karbi-anglong,west-karbi-anglong,West Karbi Anglong
+bihar,araria,araria,Araria
+bihar,arwal,arwal,Arwal
+bihar,aurangabad,aurangabad,Aurangabad
+bihar,banka,banka,Banka
+bihar,begusarai,begusarai,Begusarai
+bihar,bhagalpur,bhagalpur,Bhagalpur
+bihar,bhojpur,bhojpur,Bhojpur
+bihar,buxar,buxar,Buxar
+bihar,darbhanga,darbhanga,Darbhanga
+bihar,east-champaran-motihari,east-champaran-motihari,East Champaran (Motihari)
+bihar,gaya,gaya,Gaya
+bihar,gopalganj,gopalganj,Gopalganj
+bihar,jamui,jamui,Jamui
+bihar,jehanabad,jehanabad,Jehanabad
+bihar,kaimur-bhabua,kaimur-bhabua,Kaimur (Bhabua)
+bihar,katihar,katihar,Katihar
+bihar,khagaria,khagaria,Khagaria
+bihar,kishanganj,kishanganj,Kishanganj
+bihar,lakhisarai,lakhisarai,Lakhisarai
+bihar,madhepura,madhepura,Madhepura
+bihar,madhubani,madhubani,Madhubani
+bihar,munger-monghyr,munger-monghyr,Munger (Monghyr)
+bihar,muzaffarpur,muzaffarpur,Muzaffarpur
+bihar,nalanda,nalanda,Nalanda
+bihar,nawada,nawada,Nawada
+bihar,patna,patna,Patna
+bihar,purnia-purnea,purnia-purnea,Purnia (Purnea)
+bihar,rohtas,rohtas,Rohtas
+bihar,saharsa,saharsa,Saharsa
+bihar,samastipur,samastipur,Samastipur
+bihar,saran,saran,Saran
+bihar,sheikhpura,sheikhpura,Sheikhpura
+bihar,sheohar,sheohar,Sheohar
+bihar,sitamarhi,sitamarhi,Sitamarhi
+bihar,siwan,siwan,Siwan
+bihar,supaul,supaul,Supaul
+bihar,vaishali,vaishali,Vaishali
+bihar,west-champaran,west-champaran,West Champaran
+chhattisgarh,balod,balod,Balod
+chhattisgarh,baloda-bazar,baloda-bazar,Baloda Bazar
+chhattisgarh,balrampur,balrampur,Balrampur
+chhattisgarh,bastar,bastar,Bastar
+chhattisgarh,bemetara,bemetara,Bemetara
+chhattisgarh,bijapur,bijapur,Bijapur
+chhattisgarh,bilaspur,bilaspur,Bilaspur
+chhattisgarh,dantewada-south-bastar,dantewada-south-bastar,Dantewada (South Bastar)
+chhattisgarh,dhamtari,dhamtari,Dhamtari
+chhattisgarh,durg,durg,Durg
+chhattisgarh,gariyaband,gariyaband,Gariyaband
+chhattisgarh,janjgir-champa,janjgir-champa,Janjgir-Champa
+chhattisgarh,jashpur,jashpur,Jashpur
+chhattisgarh,kabirdham-kawardha,kabirdham-kawardha,Kabirdham (Kawardha)
+chhattisgarh,kanker-north-bastar,kanker-north-bastar,Kanker (North Bastar)
+chhattisgarh,kondagaon,kondagaon,Kondagaon
+chhattisgarh,korba,korba,Korba
+chhattisgarh,korea-koriya,korea-koriya,Korea (Koriya)
+chhattisgarh,mahasamund,mahasamund,Mahasamund
+chhattisgarh,mungeli,mungeli,Mungeli
+chhattisgarh,narayanpur,narayanpur,Narayanpur
+chhattisgarh,raigarh,raigarh,Raigarh
+chhattisgarh,raipur,raipur,Raipur
+chhattisgarh,rajnandgaon,rajnandgaon,Rajnandgaon
+chhattisgarh,sukma,sukma,Sukma
+chhattisgarh,surajpur,surajpur,Surajpur
+chhattisgarh,surguja,surguja,Surguja
+goa,north-goa,north-goa,North Goa
+goa,south-goa,south-goa,South Goa
+gujarat,ahmedabad,ahmedabad,Ahmedabad
+gujarat,amreli,amreli,Amreli
+gujarat,anand,anand,Anand
+gujarat,aravalli,aravalli,Aravalli
+gujarat,banaskantha-palanpur,banaskantha-palanpur,Banaskantha (Palanpur)
+gujarat,bharuch,bharuch,Bharuch
+gujarat,bhavnagar,bhavnagar,Bhavnagar
+gujarat,botad,botad,Botad
+gujarat,chhota-udepur,chhota-udepur,Chhota Udepur
+gujarat,dahod,dahod,Dahod
+gujarat,dangs-ahwa,dangs-ahwa,Dangs (Ahwa)
+gujarat,devbhoomi-dwarka,devbhoomi-dwarka,Devbhoomi Dwarka
+gujarat,gandhinagar,gandhinagar,Gandhinagar
+gujarat,gir-somnath,gir-somnath,Gir Somnath
+gujarat,jamnagar,jamnagar,Jamnagar
+gujarat,junagadh,junagadh,Junagadh
+gujarat,kachchh,kachchh,Kachchh
+gujarat,kheda-nadiad,kheda-nadiad,Kheda (Nadiad)
+gujarat,mahisagar,mahisagar,Mahisagar
+gujarat,mehsana,mehsana,Mehsana
+gujarat,morbi,morbi,Morbi
+gujarat,narmada-rajpipla,narmada-rajpipla,Narmada (Rajpipla)
+gujarat,navsari,navsari,Navsari
+gujarat,panchmahal-godhra,panchmahal-godhra,Panchmahal (Godhra)
+gujarat,patan,patan,Patan
+gujarat,porbandar,porbandar,Porbandar
+gujarat,rajkot,rajkot,Rajkot
+gujarat,sabarkantha-himmatnagar,sabarkantha-himmatnagar,Sabarkantha (Himmatnagar)
+gujarat,surat,surat,Surat
+gujarat,surendranagar,surendranagar,Surendranagar
+gujarat,tapi-vyara,tapi-vyara,Tapi (Vyara)
+gujarat,vadodara,vadodara,Vadodara
+gujarat,valsad,valsad,Valsad
+haryana,ambala,ambala,Ambala
+haryana,bhiwani,bhiwani,Bhiwani
+haryana,charkhi-dadri,charkhi-dadri,Charkhi Dadri
+haryana,faridabad,faridabad,Faridabad
+haryana,fatehabad,fatehabad,Fatehabad
+haryana,gurgaon,gurgaon,Gurgaon
+haryana,hisar,hisar,Hisar
+haryana,jhajjar,jhajjar,Jhajjar
+haryana,jind,jind,Jind
+haryana,kaithal,kaithal,Kaithal
+haryana,karnal,karnal,Karnal
+haryana,kurukshetra,kurukshetra,Kurukshetra
+haryana,mahendragarh,mahendragarh,Mahendragarh
+haryana,mewat,mewat,Mewat
+haryana,palwal,palwal,Palwal
+haryana,panchkula,panchkula,Panchkula
+haryana,panipat,panipat,Panipat
+haryana,rewari,rewari,Rewari
+haryana,rohtak,rohtak,Rohtak
+haryana,sirsa,sirsa,Sirsa
+haryana,sonipat,sonipat,Sonipat
+haryana,yamunanagar,yamunanagar,Yamunanagar
+himachal-pradesh,bilaspur,bilaspur-himachal,Bilaspur
+himachal-pradesh,chamba,chamba,Chamba
+himachal-pradesh,hamirpur,hamirpur,Hamirpur
+himachal-pradesh,kangra,kangra,Kangra
+himachal-pradesh,kinnaur,kinnaur,Kinnaur
+himachal-pradesh,kullu,kullu,Kullu
+himachal-pradesh,lahaul-andamp-spiti,lahaul-andamp-spiti,Lahaul &amp; Spiti
+himachal-pradesh,mandi,mandi,Mandi
+himachal-pradesh,shimla,shimla,Shimla
+himachal-pradesh,sirmaur-sirmour,sirmaur-sirmour,Sirmaur (Sirmour)
+himachal-pradesh,solan,solan,Solan
+himachal-pradesh,una,una,Una
+jharkhand,bokaro,bokaro,Bokaro
+jharkhand,chatra,chatra,Chatra
+jharkhand,deoghar,deoghar,Deoghar
+jharkhand,dhanbad,dhanbad,Dhanbad
+jharkhand,dumka,dumka,Dumka
+jharkhand,east-singhbhum,east-singhbhum,East Singhbhum
+jharkhand,garhwa,garhwa,Garhwa
+jharkhand,giridih,giridih,Giridih
+jharkhand,godda,godda,Godda
+jharkhand,gumla,gumla,Gumla
+jharkhand,hazaribag,hazaribag,Hazaribag
+jharkhand,jamtara,jamtara,Jamtara
+jharkhand,khunti,khunti,Khunti
+jharkhand,koderma,koderma,Koderma
+jharkhand,latehar,latehar,Latehar
+jharkhand,lohardaga,lohardaga,Lohardaga
+jharkhand,pakur,pakur,Pakur
+jharkhand,palamu,palamu,Palamu
+jharkhand,ramgarh,ramgarh,Ramgarh
+jharkhand,ranchi,ranchi,Ranchi
+jharkhand,sahibganj,sahibganj,Sahibganj
+jharkhand,seraikela-kharsawan,seraikela-kharsawan,Seraikela-Kharsawan
+jharkhand,simdega,simdega,Simdega
+jharkhand,west-singhbhum,west-singhbhum,West Singhbhum
+karnataka,bagalkot,bagalkot,Bagalkot
+karnataka,ballari-bellary,ballari-bellary,Ballari (Bellary)
+karnataka,belagavi-belgaum,belagavi-belgaum,Belagavi (Belgaum)
+karnataka,bengaluru-bangalore-rural,bengaluru-bangalore-rural,Bengaluru (Bangalore) Rural
+karnataka,bengaluru-bangalore-urban,bengaluru-bangalore-urban,Bengaluru (Bangalore) Urban
+karnataka,bidar,bidar,Bidar
+karnataka,chamarajanagar,chamarajanagar,Chamarajanagar
+karnataka,chikballapur,chikballapur,Chikballapur
+karnataka,chikkamagaluru-chikmagalur,chikkamagaluru-chikmagalur,Chikkamagaluru (Chikmagalur)
+karnataka,chitradurga,chitradurga,Chitradurga
+karnataka,dakshina-kannada,dakshina-kannada,Dakshina Kannada
+karnataka,davangere,davangere,Davangere
+karnataka,dharwad,dharwad,Dharwad
+karnataka,gadag,gadag,Gadag
+karnataka,hassan,hassan,Hassan
+karnataka,haveri,haveri,Haveri
+karnataka,kalaburagi-gulbarga,kalaburagi-gulbarga,Kalaburagi (Gulbarga)
+karnataka,kodagu,kodagu,Kodagu
+karnataka,kolar,kolar,Kolar
+karnataka,koppal,koppal,Koppal
+karnataka,mandya,mandya,Mandya
+karnataka,mysuru-mysore,mysuru-mysore,Mysuru (Mysore)
+karnataka,raichur,raichur,Raichur
+karnataka,ramanagara,ramanagara,Ramanagara
+karnataka,shivamogga-shimoga,shivamogga-shimoga,Shivamogga (Shimoga)
+karnataka,tumakuru-tumkur,tumakuru-tumkur,Tumakuru (Tumkur)
+karnataka,udupi,udupi,Udupi
+karnataka,uttara-kannada-karwar,uttara-kannada-karwar,Uttara Kannada (Karwar)
+karnataka,vijayapura-bijapur,vijayapura-bijapur,Vijayapura (Bijapur)
+karnataka,yadgir,yadgir,Yadgir
+kerala,alappuzha,alappuzha,Alappuzha
+kerala,ernakulam,ernakulam,Ernakulam
+kerala,idukki,idukki,Idukki
+kerala,kannur,kannur,Kannur
+kerala,kasaragod,kasaragod,Kasaragod
+kerala,kollam,kollam,Kollam
+kerala,kottayam,kottayam,Kottayam
+kerala,kozhikode,kozhikode,Kozhikode
+kerala,malappuram,malappuram,Malappuram
+kerala,palakkad,palakkad,Palakkad
+kerala,pathanamthitta,pathanamthitta,Pathanamthitta
+kerala,thiruvananthapuram,thiruvananthapuram,Thiruvananthapuram
+kerala,thrissur,thrissur,Thrissur
+kerala,wayanad,wayanad,Wayanad
+madhya-pradesh,agar-malwa,agar-malwa,Agar Malwa
+madhya-pradesh,alirajpur,alirajpur,Alirajpur
+madhya-pradesh,anuppur,anuppur,Anuppur
+madhya-pradesh,ashoknagar,ashoknagar,Ashoknagar
+madhya-pradesh,balaghat,balaghat,Balaghat
+madhya-pradesh,barwani,barwani,Barwani
+madhya-pradesh,betul,betul,Betul
+madhya-pradesh,bhind,bhind,Bhind
+madhya-pradesh,bhopal,bhopal,Bhopal
+madhya-pradesh,burhanpur,burhanpur,Burhanpur
+madhya-pradesh,chhatarpur,chhatarpur,Chhatarpur
+madhya-pradesh,chhindwara,chhindwara,Chhindwara
+madhya-pradesh,damoh,damoh,Damoh
+madhya-pradesh,datia,datia,Datia
+madhya-pradesh,dewas,dewas,Dewas
+madhya-pradesh,dhar,dhar,Dhar
+madhya-pradesh,dindori,dindori,Dindori
+madhya-pradesh,guna,guna,Guna
+madhya-pradesh,gwalior,gwalior,Gwalior
+madhya-pradesh,harda,harda,Harda
+madhya-pradesh,hoshangabad,hoshangabad,Hoshangabad
+madhya-pradesh,indore,indore,Indore
+madhya-pradesh,jabalpur,jabalpur,Jabalpur
+madhya-pradesh,jhabua,jhabua,Jhabua
+madhya-pradesh,katni,katni,Katni
+madhya-pradesh,khandwa,khandwa,Khandwa
+madhya-pradesh,khargone,khargone,Khargone
+madhya-pradesh,mandla,mandla,Mandla
+madhya-pradesh,mandsaur,mandsaur,Mandsaur
+madhya-pradesh,morena,morena,Morena
+madhya-pradesh,narsinghpur,narsinghpur,Narsinghpur
+madhya-pradesh,neemuch,neemuch,Neemuch
+madhya-pradesh,panna,panna,Panna
+madhya-pradesh,raisen,raisen,Raisen
+madhya-pradesh,rajgarh,rajgarh,Rajgarh
+madhya-pradesh,ratlam,ratlam,Ratlam
+madhya-pradesh,rewa,rewa,Rewa
+madhya-pradesh,sagar,sagar,Sagar
+madhya-pradesh,satna,satna,Satna
+madhya-pradesh,sehore,sehore,Sehore
+madhya-pradesh,seoni,seoni,Seoni
+madhya-pradesh,shahdol,shahdol,Shahdol
+madhya-pradesh,shajapur,shajapur,Shajapur
+madhya-pradesh,sheopur,sheopur,Sheopur
+madhya-pradesh,shivpuri,shivpuri,Shivpuri
+madhya-pradesh,sidhi,sidhi,Sidhi
+madhya-pradesh,singrauli,singrauli,Singrauli
+madhya-pradesh,tikamgarh,tikamgarh,Tikamgarh
+madhya-pradesh,ujjain,ujjain,Ujjain
+madhya-pradesh,umaria,umaria,Umaria
+madhya-pradesh,vidisha,vidisha,Vidisha
+maharashtra,ahmednagar,ahmednagar,Ahmednagar
+maharashtra,akola,akola,Akola
+maharashtra,amravati,amravati,Amravati
+maharashtra,aurangabad,aurangabad-maharashtra,Aurangabad
+maharashtra,beed,beed,Beed
+maharashtra,bhandara,bhandara,Bhandara
+maharashtra,buldhana,buldhana,Buldhana
+maharashtra,chandrapur,chandrapur,Chandrapur
+maharashtra,dhule,dhule,Dhule
+maharashtra,gadchiroli,gadchiroli,Gadchiroli
+maharashtra,gondia,gondia,Gondia
+maharashtra,hingoli,hingoli,Hingoli
+maharashtra,jalgaon,jalgaon,Jalgaon
+maharashtra,jalna,jalna,Jalna
+maharashtra,kolhapur,kolhapur,Kolhapur
+maharashtra,latur,latur,Latur
+maharashtra,mumbai-city,mumbai-city,Mumbai City
+maharashtra,mumbai-suburban,mumbai-suburban,Mumbai Suburban
+maharashtra,nagpur,nagpur,Nagpur
+maharashtra,nanded,nanded,Nanded
+maharashtra,nandurbar,nandurbar,Nandurbar
+maharashtra,nashik,nashik,Nashik
+maharashtra,osmanabad,osmanabad,Osmanabad
+maharashtra,palghar,palghar,Palghar
+maharashtra,parbhani,parbhani,Parbhani
+maharashtra,pune,pune,Pune
+maharashtra,raigad,raigad,Raigad
+maharashtra,ratnagiri,ratnagiri,Ratnagiri
+maharashtra,sangli,sangli,Sangli
+maharashtra,satara,satara,Satara
+maharashtra,sindhudurg,sindhudurg,Sindhudurg
+maharashtra,solapur,solapur,Solapur
+maharashtra,thane,thane,Thane
+maharashtra,wardha,wardha,Wardha
+maharashtra,washim,washim,Washim
+maharashtra,yavatmal,yavatmal,Yavatmal
+manipur,bishnupur,bishnupur,Bishnupur
+manipur,chandel,chandel,Chandel
+manipur,churachandpur,churachandpur,Churachandpur
+manipur,imphal-east,imphal-east,Imphal East
+manipur,imphal-west,imphal-west,Imphal West
+manipur,jiribam,jiribam,Jiribam
+manipur,kakching,kakching,Kakching
+manipur,kamjong,kamjong,Kamjong
+manipur,kangpokpi,kangpokpi,Kangpokpi
+manipur,noney,noney,Noney
+manipur,pherzawl,pherzawl,Pherzawl
+manipur,senapati,senapati,Senapati
+manipur,tamenglong,tamenglong,Tamenglong
+manipur,tengnoupal,tengnoupal,Tengnoupal
+manipur,thoubal,thoubal,Thoubal
+manipur,ukhrul,ukhrul,Ukhrul
+meghalaya,east-garo-hills,east-garo-hills,East Garo Hills
+meghalaya,east-jaintia-hills,east-jaintia-hills,East Jaintia Hills
+meghalaya,east-khasi-hills,east-khasi-hills,East Khasi Hills
+meghalaya,north-garo-hills,north-garo-hills,North Garo Hills
+meghalaya,ri-bhoi,ri-bhoi,Ri Bhoi
+meghalaya,south-garo-hills,south-garo-hills,South Garo Hills
+meghalaya,south-west-garo-hills,south-west-garo-hills,South West Garo Hills
+meghalaya,south-west-khasi-hills,south-west-khasi-hills,South West Khasi Hills
+meghalaya,west-garo-hills,west-garo-hills,West Garo Hills
+meghalaya,west-jaintia-hills,west-jaintia-hills,West Jaintia Hills
+meghalaya,west-khasi-hills,west-khasi-hills,West Khasi Hills
+mizoram,aizawl,aizawl,Aizawl
+mizoram,champhai,champhai,Champhai
+mizoram,kolasib,kolasib,Kolasib
+mizoram,lawngtlai,lawngtlai,Lawngtlai
+mizoram,lunglei,lunglei,Lunglei
+mizoram,mamit,mamit,Mamit
+mizoram,saiha,saiha,Saiha
+mizoram,serchhip,serchhip,Serchhip
+nagaland,dimapur,dimapur,Dimapur
+nagaland,kiphire,kiphire,Kiphire
+nagaland,kohima,kohima,Kohima
+nagaland,longleng,longleng,Longleng
+nagaland,mokokchung,mokokchung,Mokokchung
+nagaland,mon,mon,Mon
+nagaland,peren,peren,Peren
+nagaland,phek,phek,Phek
+nagaland,tuensang,tuensang,Tuensang
+nagaland,wokha,wokha,Wokha
+nagaland,zunheboto,zunheboto,Zunheboto
+odisha,angul,angul,Angul
+odisha,balangir,balangir,Balangir
+odisha,balasore,balasore,Balasore
+odisha,bargarh,bargarh,Bargarh
+odisha,bhadrak,bhadrak,Bhadrak
+odisha,boudh,boudh,Boudh
+odisha,cuttack,cuttack,Cuttack
+odisha,deogarh,deogarh,Deogarh
+odisha,dhenkanal,dhenkanal,Dhenkanal
+odisha,gajapati,gajapati,Gajapati
+odisha,ganjam,ganjam,Ganjam
+odisha,jagatsinghapur,jagatsinghapur,Jagatsinghapur
+odisha,jajpur,jajpur,Jajpur
+odisha,jharsuguda,jharsuguda,Jharsuguda
+odisha,kalahandi,kalahandi,Kalahandi
+odisha,kandhamal,kandhamal,Kandhamal
+odisha,kendrapara,kendrapara,Kendrapara
+odisha,kendujhar-keonjhar,kendujhar-keonjhar,Kendujhar (Keonjhar)
+odisha,khordha,khordha,Khordha
+odisha,koraput,koraput,Koraput
+odisha,malkangiri,malkangiri,Malkangiri
+odisha,mayurbhanj,mayurbhanj,Mayurbhanj
+odisha,nabarangpur,nabarangpur,Nabarangpur
+odisha,nayagarh,nayagarh,Nayagarh
+odisha,nuapada,nuapada,Nuapada
+odisha,puri,puri,Puri
+odisha,rayagada,rayagada,Rayagada
+odisha,sambalpur,sambalpur,Sambalpur
+odisha,sonepur,sonepur,Sonepur
+odisha,sundargarh,sundargarh,Sundargarh
+punjab,amritsar,amritsar,Amritsar
+punjab,barnala,barnala,Barnala
+punjab,bathinda,bathinda,Bathinda
+punjab,faridkot,faridkot,Faridkot
+punjab,fatehgarh-sahib,fatehgarh-sahib,Fatehgarh Sahib
+punjab,fazilka,fazilka,Fazilka
+punjab,ferozepur,ferozepur,Ferozepur
+punjab,gurdaspur,gurdaspur,Gurdaspur
+punjab,hoshiarpur,hoshiarpur,Hoshiarpur
+punjab,jalandhar,jalandhar,Jalandhar
+punjab,kapurthala,kapurthala,Kapurthala
+punjab,ludhiana,ludhiana,Ludhiana
+punjab,mansa,mansa,Mansa
+punjab,moga,moga,Moga
+punjab,muktsar,muktsar,Muktsar
+punjab,nawanshahr-shahid-bhagat-singh-nagar,nawanshahr-shahid-bhagat-singh-nagar,Nawanshahr (Shahid Bhagat Singh Nagar)
+punjab,pathankot,pathankot,Pathankot
+punjab,patiala,patiala,Patiala
+punjab,rupnagar,rupnagar,Rupnagar
+punjab,sahibzada-ajit-singh-nagar-mohali,sahibzada-ajit-singh-nagar-mohali,Sahibzada Ajit Singh Nagar (Mohali)
+punjab,sangrur,sangrur,Sangrur
+punjab,tarn-taran,tarn-taran,Tarn Taran
+rajasthan,ajmer,ajmer,Ajmer
+rajasthan,alwar,alwar,Alwar
+rajasthan,banswara,banswara,Banswara
+rajasthan,baran,baran,Baran
+rajasthan,barmer,barmer,Barmer
+rajasthan,bharatpur,bharatpur,Bharatpur
+rajasthan,bhilwara,bhilwara,Bhilwara
+rajasthan,bikaner,bikaner,Bikaner
+rajasthan,bundi,bundi,Bundi
+rajasthan,chittorgarh,chittorgarh,Chittorgarh
+rajasthan,churu,churu,Churu
+rajasthan,dausa,dausa,Dausa
+rajasthan,dholpur,dholpur,Dholpur
+rajasthan,dungarpur,dungarpur,Dungarpur
+rajasthan,hanumangarh,hanumangarh,Hanumangarh
+rajasthan,jaipur,jaipur,Jaipur
+rajasthan,jaisalmer,jaisalmer,Jaisalmer
+rajasthan,jalore,jalore,Jalore
+rajasthan,jhalawar,jhalawar,Jhalawar
+rajasthan,jhunjhunu,jhunjhunu,Jhunjhunu
+rajasthan,jodhpur,jodhpur,Jodhpur
+rajasthan,karauli,karauli,Karauli
+rajasthan,kota,kota,Kota
+rajasthan,nagaur,nagaur,Nagaur
+rajasthan,pali,pali,Pali
+rajasthan,pratapgarh,pratapgarh,Pratapgarh
+rajasthan,rajsamand,rajsamand,Rajsamand
+rajasthan,sawai-madhopur,sawai-madhopur,Sawai Madhopur
+rajasthan,sikar,sikar,Sikar
+rajasthan,sirohi,sirohi,Sirohi
+rajasthan,sri-ganganagar,sri-ganganagar,Sri Ganganagar
+rajasthan,tonk,tonk,Tonk
+rajasthan,udaipur,udaipur,Udaipur
+sikkim,east-sikkim,east-sikkim,East Sikkim
+sikkim,north-sikkim,north-sikkim,North Sikkim
+sikkim,south-sikkim,south-sikkim,South Sikkim
+sikkim,west-sikkim,west-sikkim,West Sikkim
+tamil-nadu,ariyalur,ariyalur,Ariyalur
+tamil-nadu,chennai,chennai,Chennai
+tamil-nadu,coimbatore,coimbatore,Coimbatore
+tamil-nadu,cuddalore,cuddalore,Cuddalore
+tamil-nadu,dharmapuri,dharmapuri,Dharmapuri
+tamil-nadu,dindigul,dindigul,Dindigul
+tamil-nadu,erode,erode,Erode
+tamil-nadu,kanchipuram,kanchipuram,Kanchipuram
+tamil-nadu,kanyakumari,kanyakumari,Kanyakumari
+tamil-nadu,karur,karur,Karur
+tamil-nadu,krishnagiri,krishnagiri,Krishnagiri
+tamil-nadu,madurai,madurai,Madurai
+tamil-nadu,nagapattinam,nagapattinam,Nagapattinam
+tamil-nadu,namakkal,namakkal,Namakkal
+tamil-nadu,nilgiris,nilgiris,Nilgiris
+tamil-nadu,perambalur,perambalur,Perambalur
+tamil-nadu,pudukkottai,pudukkottai,Pudukkottai
+tamil-nadu,ramanathapuram,ramanathapuram,Ramanathapuram
+tamil-nadu,salem,salem,Salem
+tamil-nadu,sivaganga,sivaganga,Sivaganga
+tamil-nadu,thanjavur,thanjavur,Thanjavur
+tamil-nadu,theni,theni,Theni
+tamil-nadu,thoothukudi-tuticorin,thoothukudi-tuticorin,Thoothukudi (Tuticorin)
+tamil-nadu,tiruchirappalli,tiruchirappalli,Tiruchirappalli
+tamil-nadu,tirunelveli,tirunelveli,Tirunelveli
+tamil-nadu,tiruppur,tiruppur,Tiruppur
+tamil-nadu,tiruvallur,tiruvallur,Tiruvallur
+tamil-nadu,tiruvannamalai,tiruvannamalai,Tiruvannamalai
+tamil-nadu,tiruvarur,tiruvarur,Tiruvarur
+tamil-nadu,vellore,vellore,Vellore
+tamil-nadu,viluppuram,viluppuram,Viluppuram
+tamil-nadu,virudhunagar,virudhunagar,Virudhunagar
+telangana,adilabad,adilabad,Adilabad
+telangana,bhadradri-kothagudem,bhadradri-kothagudem,Bhadradri Kothagudem
+telangana,hyderabad,hyderabad,Hyderabad
+telangana,jagtial,jagtial,Jagtial
+telangana,jangaon,jangaon,Jangaon
+telangana,jayashankar-bhoopalpally,jayashankar-bhoopalpally,Jayashankar Bhoopalpally
+telangana,jogulamba-gadwal,jogulamba-gadwal,Jogulamba Gadwal
+telangana,kamareddy,kamareddy,Kamareddy
+telangana,karimnagar,karimnagar,Karimnagar
+telangana,khammam,khammam,Khammam
+telangana,komaram-bheem-asifabad,komaram-bheem-asifabad,Komaram Bheem Asifabad
+telangana,mahabubabad,mahabubabad,Mahabubabad
+telangana,mahabubnagar,mahabubnagar,Mahabubnagar
+telangana,mancherial,mancherial,Mancherial
+telangana,medak,medak,Medak
+telangana,medchal,medchal,Medchal
+telangana,nagarkurnool,nagarkurnool,Nagarkurnool
+telangana,nalgonda,nalgonda,Nalgonda
+telangana,nirmal,nirmal,Nirmal
+telangana,nizamabad,nizamabad,Nizamabad
+telangana,peddapalli,peddapalli,Peddapalli
+telangana,rajanna-sircilla,rajanna-sircilla,Rajanna Sircilla
+telangana,rangareddy,rangareddy,Rangareddy
+telangana,sangareddy,sangareddy,Sangareddy
+telangana,siddipet,siddipet,Siddipet
+telangana,suryapet,suryapet,Suryapet
+telangana,vikarabad,vikarabad,Vikarabad
+telangana,wanaparthy,wanaparthy,Wanaparthy
+telangana,warangal-rural,warangal-rural,Warangal (Rural)
+telangana,warangal-urban,warangal-urban,Warangal (Urban)
+telangana,yadadri-bhuvanagiri,yadadri-bhuvanagiri,Yadadri Bhuvanagiri
+tripura,dhalai,dhalai,Dhalai
+tripura,gomati,gomati,Gomati
+tripura,khowai,khowai,Khowai
+tripura,north-tripura,north-tripura,North Tripura
+tripura,sepahijala,sepahijala,Sepahijala
+tripura,south-tripura,south-tripura,South Tripura
+tripura,unakoti,unakoti,Unakoti
+tripura,west-tripura,west-tripura,West Tripura
+uttar-pradesh,agra,agra,Agra
+uttar-pradesh,aligarh,aligarh,Aligarh
+uttar-pradesh,allahabad,allahabad,Allahabad
+uttar-pradesh,ambedkar-nagar,ambedkar-nagar,Ambedkar Nagar
+uttar-pradesh,amethi-chatrapati-sahuji-mahraj-nagar,amethi-chatrapati-sahuji-mahraj-nagar,Amethi (Chatrapati Sahuji Mahraj Nagar)
+uttar-pradesh,amroha-jp-nagar,amroha-jp-nagar,Amroha (J.P. Nagar)
+uttar-pradesh,auraiya,auraiya,Auraiya
+uttar-pradesh,azamgarh,azamgarh,Azamgarh
+uttar-pradesh,baghpat,baghpat,Baghpat
+uttar-pradesh,bahraich,bahraich,Bahraich
+uttar-pradesh,ballia,ballia,Ballia
+uttar-pradesh,balrampur,balrampur-uttar,Balrampur
+uttar-pradesh,banda,banda,Banda
+uttar-pradesh,barabanki,barabanki,Barabanki
+uttar-pradesh,bareilly,bareilly,Bareilly
+uttar-pradesh,basti,basti,Basti
+uttar-pradesh,bhadohi,bhadohi,Bhadohi
+uttar-pradesh,bijnor,bijnor,Bijnor
+uttar-pradesh,budaun,budaun,Budaun
+uttar-pradesh,bulandshahr,bulandshahr,Bulandshahr
+uttar-pradesh,chandauli,chandauli,Chandauli
+uttar-pradesh,chitrakoot,chitrakoot,Chitrakoot
+uttar-pradesh,deoria,deoria,Deoria
+uttar-pradesh,etah,etah,Etah
+uttar-pradesh,etawah,etawah,Etawah
+uttar-pradesh,faizabad,faizabad,Faizabad
+uttar-pradesh,farrukhabad,farrukhabad,Farrukhabad
+uttar-pradesh,fatehpur,fatehpur,Fatehpur
+uttar-pradesh,firozabad,firozabad,Firozabad
+uttar-pradesh,gautam-buddha-nagar,gautam-buddha-nagar,Gautam Buddha Nagar
+uttar-pradesh,ghaziabad,ghaziabad,Ghaziabad
+uttar-pradesh,ghazipur,ghazipur,Ghazipur
+uttar-pradesh,gonda,gonda,Gonda
+uttar-pradesh,gorakhpur,gorakhpur,Gorakhpur
+uttar-pradesh,hamirpur,hamirpur-uttar,Hamirpur
+uttar-pradesh,hapur-panchsheel-nagar,hapur-panchsheel-nagar,Hapur (Panchsheel Nagar)
+uttar-pradesh,hardoi,hardoi,Hardoi
+uttar-pradesh,hathras,hathras,Hathras
+uttar-pradesh,jalaun,jalaun,Jalaun
+uttar-pradesh,jaunpur,jaunpur,Jaunpur
+uttar-pradesh,jhansi,jhansi,Jhansi
+uttar-pradesh,kannauj,kannauj,Kannauj
+uttar-pradesh,kanpur-dehat,kanpur-dehat,Kanpur Dehat
+uttar-pradesh,kanpur-nagar,kanpur-nagar,Kanpur Nagar
+uttar-pradesh,kanshiram-nagar-kasganj,kanshiram-nagar-kasganj,Kanshiram Nagar (Kasganj)
+uttar-pradesh,kaushambi,kaushambi,Kaushambi
+uttar-pradesh,kushinagar-padrauna,kushinagar-padrauna,Kushinagar (Padrauna)
+uttar-pradesh,lakhimpur-kheri,lakhimpur-kheri,Lakhimpur - Kheri
+uttar-pradesh,lalitpur,lalitpur,Lalitpur
+uttar-pradesh,lucknow,lucknow,Lucknow
+uttar-pradesh,maharajganj,maharajganj,Maharajganj
+uttar-pradesh,mahoba,mahoba,Mahoba
+uttar-pradesh,mainpuri,mainpuri,Mainpuri
+uttar-pradesh,mathura,mathura,Mathura
+uttar-pradesh,mau,mau,Mau
+uttar-pradesh,meerut,meerut,Meerut
+uttar-pradesh,mirzapur,mirzapur,Mirzapur
+uttar-pradesh,moradabad,moradabad,Moradabad
+uttar-pradesh,muzaffarnagar,muzaffarnagar,Muzaffarnagar
+uttar-pradesh,pilibhit,pilibhit,Pilibhit
+uttar-pradesh,pratapgarh,pratapgarh-uttar,Pratapgarh
+uttar-pradesh,raebareli,raebareli,RaeBareli
+uttar-pradesh,rampur,rampur,Rampur
+uttar-pradesh,saharanpur,saharanpur,Saharanpur
+uttar-pradesh,sambhal-bhim-nagar,sambhal-bhim-nagar,Sambhal (Bhim Nagar)
+uttar-pradesh,sant-kabir-nagar,sant-kabir-nagar,Sant Kabir Nagar
+uttar-pradesh,shahjahanpur,shahjahanpur,Shahjahanpur
+uttar-pradesh,shamali-prabuddh-nagar,shamali-prabuddh-nagar,Shamali (Prabuddh Nagar)
+uttar-pradesh,shravasti,shravasti,Shravasti
+uttar-pradesh,siddharth-nagar,siddharth-nagar,Siddharth Nagar
+uttar-pradesh,sitapur,sitapur,Sitapur
+uttar-pradesh,sonbhadra,sonbhadra,Sonbhadra
+uttar-pradesh,sultanpur,sultanpur,Sultanpur
+uttar-pradesh,unnao,unnao,Unnao
+uttar-pradesh,varanasi,varanasi,Varanasi
+uttarakhand,almora,almora,Almora
+uttarakhand,bageshwar,bageshwar,Bageshwar
+uttarakhand,chamoli,chamoli,Chamoli
+uttarakhand,champawat,champawat,Champawat
+uttarakhand,dehradun,dehradun,Dehradun
+uttarakhand,haridwar,haridwar,Haridwar
+uttarakhand,nainital,nainital,Nainital
+uttarakhand,pauri-garhwal,pauri-garhwal,Pauri Garhwal
+uttarakhand,pithoragarh,pithoragarh,Pithoragarh
+uttarakhand,rudraprayag,rudraprayag,Rudraprayag
+uttarakhand,tehri-garhwal,tehri-garhwal,Tehri Garhwal
+uttarakhand,udham-singh-nagar,udham-singh-nagar,Udham Singh Nagar
+uttarakhand,uttarkashi,uttarkashi,Uttarkashi
+west-bengal,alipurduar,alipurduar,Alipurduar
+west-bengal,bankura,bankura,Bankura
+west-bengal,birbhum,birbhum,Birbhum
+west-bengal,burdwan-bardhaman,burdwan-bardhaman,Burdwan (Bardhaman)
+west-bengal,cooch-behar,cooch-behar,Cooch Behar
+west-bengal,dakshin-dinajpur-south-dinajpur,dakshin-dinajpur-south-dinajpur,Dakshin Dinajpur (South Dinajpur)
+west-bengal,darjeeling,darjeeling,Darjeeling
+west-bengal,hooghly,hooghly,Hooghly
+west-bengal,howrah,howrah,Howrah
+west-bengal,jalpaiguri,jalpaiguri,Jalpaiguri
+west-bengal,kalimpong,kalimpong,Kalimpong
+west-bengal,kolkata,kolkata,Kolkata
+west-bengal,malda,malda,Malda
+west-bengal,murshidabad,murshidabad,Murshidabad
+west-bengal,nadia,nadia,Nadia
+west-bengal,north-24-parganas,north-24-parganas,North 24 Parganas
+west-bengal,paschim-medinipur-west-medinipur,paschim-medinipur-west-medinipur,Paschim Medinipur (West Medinipur)
+west-bengal,purba-medinipur-east-medinipur,purba-medinipur-east-medinipur,Purba Medinipur (East Medinipur)
+west-bengal,purulia,purulia,Purulia
+west-bengal,south-24-parganas,south-24-parganas,South 24 Parganas
+west-bengal,uttar-dinajpur-north-dinajpur,uttar-dinajpur-north-dinajpur,Uttar Dinajpur (North Dinajpur)
+andaman-and-nicobar-islands,nicobar,nicobar,Nicobar
+andaman-and-nicobar-islands,north-and-middle-andaman,north-and-middle-andaman,North and Middle Andaman
+andaman-and-nicobar-islands,south-andaman,south-andaman,South Andaman
+chandigarh,chandigarh,chandigarh,Chandigarh
+dadra-and-nagar-haveli-and-daman-and-diu,dadra-and-nagar-haveli,dadra-and-nagar-haveli,Dadra & Nagar Haveli
+dadra-and-nagar-haveli-and-daman-and-diu,daman,daman,Daman
+dadra-and-nagar-haveli-and-daman-and-diu,diu,diu,Diu
+delhi,central-delhi,central-delhi,Central Delhi
+delhi,east-delhi,east-delhi,East Delhi
+delhi,new-delhi,new-delhi,New Delhi
+delhi,north-delhi,north-delhi,North Delhi
+delhi,north-east-delhi,north-east-delhi,North East  Delhi
+delhi,north-west-delhi,north-west-delhi,North West  Delhi
+delhi,shahdara,shahdara,Shahdara
+delhi,south-delhi,south-delhi,South Delhi
+delhi,south-east-delhi,south-east-delhi,South East Delhi
+delhi,south-west-delhi,south-west-delhi,South West  Delhi
+delhi,west-delhi,west-delhi,West Delhi
+jammu-and-kashmir,anantnag,anantnag,Anantnag
+jammu-and-kashmir,bandipore,bandipore,Bandipore
+jammu-and-kashmir,baramulla,baramulla,Baramulla
+jammu-and-kashmir,budgam,budgam,Budgam
+jammu-and-kashmir,doda,doda,Doda
+jammu-and-kashmir,ganderbal,ganderbal,Ganderbal
+jammu-and-kashmir,jammu,jammu,Jammu
+jammu-and-kashmir,kathua,kathua,Kathua
+jammu-and-kashmir,kishtwar,kishtwar,Kishtwar
+jammu-and-kashmir,kulgam,kulgam,Kulgam
+jammu-and-kashmir,kupwara,kupwara,Kupwara
+jammu-and-kashmir,poonch,poonch,Poonch
+jammu-and-kashmir,pulwama,pulwama,Pulwama
+jammu-and-kashmir,rajouri,rajouri,Rajouri
+jammu-and-kashmir,ramban,ramban,Ramban
+jammu-and-kashmir,reasi,reasi,Reasi
+jammu-and-kashmir,samba,samba,Samba
+jammu-and-kashmir,shopian,shopian,Shopian
+jammu-and-kashmir,srinagar,srinagar,Srinagar
+jammu-and-kashmir,udhampur,udhampur,Udhampur
+ladakh,kargil,kargil,Kargil
+ladakh,leh,leh,Leh
+lakshadweep,agatti,agatti,Agatti
+lakshadweep,amini,amini,Amini
+lakshadweep,androth,androth,Androth
+lakshadweep,bithra,bithra,Bithra
+lakshadweep,chethlath,chethlath,Chethlath
+lakshadweep,kadmath,kadmath,Kadmath
+lakshadweep,kalpeni,kalpeni,Kalpeni
+lakshadweep,kavaratti,kavaratti,Kavaratti
+lakshadweep,kilthan,kilthan,Kilthan
+lakshadweep,minicoy,minicoy,Minicoy
+puducherry,karaikal,karaikal,Karaikal
+puducherry,mahe,mahe,Mahe
+puducherry,pondicherry,pondicherry,Pondicherry
+puducherry,yanam,yanam,Yanam

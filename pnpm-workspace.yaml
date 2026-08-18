@@ -1,0 +1,11 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# pnpm blocks postinstall scripts by default. sharp silently failing to build
+# is a Payload image-resize failure that only surfaces much later, in a place
+# that looks unrelated.
+allowBuilds:
+  sharp: true
+  esbuild: true
+  "@swc/core": true

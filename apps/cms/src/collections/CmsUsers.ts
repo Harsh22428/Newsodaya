@@ -1,0 +1,48 @@
+import type { CollectionConfig } from 'payload'
+import { isAdmin, isAdminOrSelf, isAdminField, ROLES } from '../access'
+
+/**
+ * Newsroom staff only. Readers live in app.app_user and authenticate against
+ * the NestJS API -- they must never appear here.
+ */
+export const CmsUsers: CollectionConfig = {
+  slug: 'cms-users',
+  labels: { singular: 'Staff User', plural: 'उपयोगकर्ता व भूमिकाएँ' },
+  auth: {
+    tokenExpiration: 60 * 60 * 8,
+    maxLoginAttempts: 8,
+    lockTime: 10 * 60 * 1000,
+  },
+  admin: {
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'email', 'roles'],
+    group: 'Admin',
+  },
+  access: {
+    read: isAdminOrSelf,
+    create: isAdmin,
+    update: isAdminOrSelf,
+    delete: isAdmin,
+    admin: () => true,
+  },
+  fields: [
+    { name: 'name', type: 'text', required: true },
+    {
+      name: 'roles',
+      type: 'select',
+      hasMany: true,
+      required: true,
+      defaultValue: ['reporter'],
+      options: ROLES.map((r) => ({ label: r, value: r })),
+      // Self-service role escalation is the obvious hole here. Field-level
+      // admin-only closes it even though the document is self-editable.
+      access: { create: isAdminField, update: isAdminField },
+    },
+    {
+      name: 'city',
+      type: 'relationship',
+      relationTo: 'cities',
+      admin: { description: 'District correspondents: their beat.' },
+    },
+  ],
+}

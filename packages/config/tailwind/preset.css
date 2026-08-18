@@ -1,0 +1,124 @@
+/**
+ * Newsodaya Tailwind v4 preset.
+ *
+ * `@theme inline` is load-bearing: it makes `bg-surface` compile to
+ * `background: var(--surface)` so the value re-resolves when [data-theme]
+ * flips. Plain `@theme` would bake in the light hex and dark mode would break.
+ */
+@import 'tailwindcss';
+@import '@newsodaya/ui-tokens/css';
+
+@theme inline {
+  /* Semantic -- what components should use */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-fg-soft: var(--fg-soft);
+  --color-fg-faint: var(--fg-faint);
+
+  /* In-app chrome (always light, matches the design deck's phone/web frames) */
+  --color-app-bg: var(--app-bg);
+  --color-app-line: var(--app-line);
+  --color-app-text: var(--app-text);
+  --color-app-soft: var(--app-soft);
+
+  /* Brand */
+  --color-dawn-1: var(--dawn1);
+  --color-dawn-2: var(--dawn2);
+  --color-dawn-3: var(--dawn3);
+  --color-indigo: var(--indigo);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink2);
+
+  /* Semantic status -- never decorative */
+  --color-breaking: var(--breaking);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-whatsapp: var(--whatsapp);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  --text-xs: var(--text-xs);
+  --text-sm: var(--text-sm);
+  --text-base: var(--text-base);
+  --text-lg: var(--text-lg);
+  --text-xl: var(--text-xl);
+  --text-2xl: var(--text-2xl);
+  --text-3xl: var(--text-3xl);
+  --text-4xl: var(--text-4xl);
+  --text-5xl: var(--text-5xl);
+
+  --leading-tight: var(--leading-tight);
+  --leading-snug: var(--leading-snug);
+  --leading-normal: var(--leading-normal);
+  --leading-body: var(--leading-body);
+
+  --tracking-display: var(--tracking-display);
+  --tracking-label: var(--tracking-label);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-3xl: var(--radius-3xl);
+
+  --shadow-card: var(--shadow);
+
+  --container-wrap: var(--wrap);
+
+  --breakpoint-sm: 560px;
+  --breakpoint-md: 620px;
+  --breakpoint-lg: 720px;
+  --breakpoint-xl: 860px;
+}
+
+/* next-themes writes data-theme on <html>; the media query above covers the
+   pre-hydration paint. Both paths must work. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    /* 16px / 1.65 is the Devanagari floor -- see tokens.ts lineHeight.body */
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--dawn2);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Timestamps and counts must not jitter as digits change. */
+  time,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

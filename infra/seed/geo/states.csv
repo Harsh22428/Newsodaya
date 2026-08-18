@@ -1,0 +1,37 @@
+slug,name_en,name_hi,is_union_territory
+andhra-pradesh,Andhra Pradesh,आंध्र प्रदेश,false
+arunachal-pradesh,Arunachal Pradesh,अरुणाचल प्रदेश,false
+assam,Assam,असम,false
+bihar,Bihar,बिहार,false
+chhattisgarh,Chhattisgarh,छत्तीसगढ़,false
+goa,Goa,गोवा,false
+gujarat,Gujarat,गुजरात,false
+haryana,Haryana,हरियाणा,false
+himachal-pradesh,Himachal Pradesh,हिमाचल प्रदेश,false
+jharkhand,Jharkhand,झारखंड,false
+karnataka,Karnataka,कर्नाटक,false
+kerala,Kerala,केरल,false
+madhya-pradesh,Madhya Pradesh,मध्य प्रदेश,false
+maharashtra,Maharashtra,महाराष्ट्र,false
+manipur,Manipur,मणिपुर,false
+meghalaya,Meghalaya,मेघालय,false
+mizoram,Mizoram,मिज़ोरम,false
+nagaland,Nagaland,नगालैंड,false
+odisha,Odisha,ओडिशा,false
+punjab,Punjab,पंजाब,false
+rajasthan,Rajasthan,राजस्थान,false
+sikkim,Sikkim,सिक्किम,false
+tamil-nadu,Tamil Nadu,तमिलनाडु,false
+telangana,Telangana,तेलंगाना,false
+tripura,Tripura,त्रिपुरा,false
+uttar-pradesh,Uttar Pradesh,उत्तर प्रदेश,false
+uttarakhand,Uttarakhand,उत्तराखंड,false
+west-bengal,West Bengal,पश्चिम बंगाल,false
+andaman-and-nicobar-islands,Andaman and Nicobar Islands,अंडमान और निकोबार द्वीपसमूह,true
+chandigarh,Chandigarh,चंडीगढ़,true
+dadra-and-nagar-haveli-and-daman-and-diu,Dadra and Nagar Haveli and Daman and Diu,दादरा और नगर हवेली और दमन और दीव,true
+delhi,Delhi,दिल्ली,true
+jammu-and-kashmir,Jammu and Kashmir,जम्मू और कश्मीर,true
+ladakh,Ladakh,लद्दाख,true
+lakshadweep,Lakshadweep,लक्षद्वीप,true
+puducherry,Puducherry,पुदुच्चेरी,true

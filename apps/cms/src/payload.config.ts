@@ -1,0 +1,105 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { buildConfig } from 'payload'
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { s3Storage } from '@payloadcms/storage-s3'
+import sharp from 'sharp'
+
+import { CmsUsers } from './collections/CmsUsers'
+import { Media } from './collections/Media'
+import { Sections } from './collections/Sections'
+import { Tags } from './collections/Tags'
+import { Authors } from './collections/Authors'
+import { States, Districts, Cities } from './collections/Geo'
+import { Articles } from './collections/Articles'
+import { ShortNews } from './collections/ShortNews'
+import { PublicReports } from './collections/PublicReports'
+import {
+  AbuseReports,
+  AdSlots,
+  AdhyatmPosts,
+  Horoscope,
+  JobPosts,
+  Pages,
+  Redirects,
+} from './collections/Misc'
+import { SiteConfig } from './globals/SiteConfig'
+
+const dirname = path.dirname(fileURLToPath(import.meta.url))
+
+/**
+ * Object storage is opt-in by env.
+ *
+ * Local disk is fine for development, but it will NOT work on Cloud Run or any
+ * multi-instance host -- the filesystem is ephemeral and not shared. Setting
+ * S3_BUCKET switches to S3-compatible storage; the same four vars point at
+ * Cloudflare R2, AWS S3, or GCS's S3 interoperability endpoint, so the
+ * deployment target stays an open question (see docs/adr).
+ */
+const storagePlugins = process.env.S3_BUCKET
+  ? [
+      s3Storage({
+        collections: { media: { prefix: 'media' } },
+        bucket: process.env.S3_BUCKET,
+        config: {
+          region: process.env.S3_REGION ?? 'auto',
+          endpoint: process.env.S3_ENDPOINT,
+          forcePathStyle: true,
+          credentials: {
+            accessKeyId: process.env.S3_ACCESS_KEY_ID ?? '',
+            secretAccessKey: process.env.S3_SECRET_ACCESS_KEY ?? '',
+          },
+        },
+      }),
+    ]
+  : []
+
+export default buildConfig({
+  serverURL: process.env.PAYLOAD_PUBLIC_SERVER_URL ?? 'http://localhost:3001',
+  admin: {
+    user: CmsUsers.slug,
+    meta: {
+      titleSuffix: ' — Newsodaya CMS',
+    },
+  },
+  collections: [
+    Articles,
+    ShortNews,
+    PublicReports,
+    AbuseReports,
+    Media,
+    Authors,
+    Sections,
+    Tags,
+    States,
+    Districts,
+    Cities,
+    Horoscope,
+    AdhyatmPosts,
+    JobPosts,
+    Pages,
+    Redirects,
+    AdSlots,
+    CmsUsers,
+  ],
+  globals: [SiteConfig],
+  editor: lexicalEditor({}),
+  secret: process.env.PAYLOAD_SECRET ?? '',
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
+  db: postgresAdapter({
+    pool: { connectionString: process.env.DATABASE_URI ?? '' },
+    // Payload owns this schema and nothing else. NestJS owns `app`, migrated
+    // separately by Drizzle -- see infra/docker/initdb/01-schemas.sql.
+    schemaName: 'payload',
+    // `push` diffs the live database against the collection configs and will
+    // DROP anything it does not recognise. Safe in dev, catastrophic anywhere
+    // a real database exists.
+    push: process.env.NODE_ENV === 'development',
+    migrationDir: path.resolve(dirname, 'migrations'),
+  }),
+  sharp,
+  plugins: [...storagePlugins],
+  upload: { limits: { fileSize: 12_000_000 } },
+  graphQL: { disable: false },
+})

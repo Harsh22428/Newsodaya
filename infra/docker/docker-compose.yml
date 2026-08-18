@@ -1,0 +1,40 @@
+name: newsodaya
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: newsodaya-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-newsodaya}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-newsodaya_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-newsodaya}
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-newsodaya} -d ${POSTGRES_DB:-newsodaya}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Catches outbound mail in dev (password reset, moderation notices).
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: newsodaya-mailpit
+    restart: unless-stopped
+    ports:
+      - '8025:8025'   # web UI
+      - '1025:1025'   # SMTP
+
+  # Un-comment when Redis stops being deferred (feed cache, BullMQ).
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: newsodaya-redis
+  #   restart: unless-stopped
+  #   ports: ['6379:6379']
+
+volumes:
+  pgdata:

@@ -1,0 +1,50 @@
+# deps
+node_modules/
+.pnpm-store/
+
+# build
+dist/
+build/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+coverage/
+
+# env & secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.p8
+*.keystore
+gha-creds-*.json
+google-services.json
+GoogleService-Info.plist
+
+# payload / uploads
+apps/cms/media/
+apps/cms/src/app/\(payload\)/admin/importMap.js
+
+# mobile
+apps/mobile/.expo/
+
+# infra
+infra/terraform/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Next.js AI agent files (generated per-app)
+apps/*/AGENTS.md
+apps/*/CLAUDE.md

@@ -1,0 +1,1401 @@
+﻿<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0}
+  h1,h2,h3,h4,h5,h6,p,figure,blockquote,dl,dd{margin:0}
+  ul[class],ol[class]{list-style:none;margin:0;padding:0}
+  img,picture,svg,video{display:block;max-width:100%}
+  button,input,select,textarea{font:inherit;color:inherit}
+  table{border-collapse:collapse}
+</style>
+</head>
+<body><title>Newsodaya — UI Design Presentation</title>
+
+<style>
+:root {
+  /* Ground: warm ink and paper, biased toward the dawn accent */
+  --ink:        #16121c;
+  --ink-2:      #241d2e;
+  --paper:      #faf7f2;
+  --paper-2:    #f1ece3;
+  --line:       #ded6c9;
+  --text:       #1d1822;
+  --text-soft:  #5d5464;
+  --text-faint: #8b8194;
+
+  /* Dawn: the tagline is "Sach Ki Pahli Kiran" — first ray. */
+  --dawn-1:     #f7c948;   /* first light */
+  --dawn-2:     #ef8a2b;   /* horizon */
+  --dawn-3:     #c2410c;   /* deep sun */
+  --indigo:     #2a2350;   /* night still on the page */
+
+  /* Semantic — never used decoratively */
+  --breaking:   #d61f26;
+  --ok:         #1f7a4d;
+  --warn:       #b26a00;
+
+  --app-bg:     #ffffff;
+  --app-line:   #e7e3dc;
+  --app-text:   #14121a;
+  --app-soft:   #6b6572;
+
+  --bg:         var(--paper);
+  --surface:    #ffffff;
+  --surface-2:  var(--paper-2);
+  --border:     var(--line);
+  --fg:         var(--text);
+  --fg-soft:    var(--text-soft);
+  --fg-faint:   var(--text-faint);
+  --shadow:     0 1px 2px rgba(22,18,28,.06), 0 12px 32px -12px rgba(22,18,28,.18);
+
+  --display: "Noto Serif Devanagari", "Nirmala UI", Georgia, "Times New Roman", serif;
+  --body: "Noto Sans Devanagari", "Nirmala UI", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+
+  --wrap: 1180px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:        var(--ink);
+    --surface:   var(--ink-2);
+    --surface-2: #1c1626;
+    --border:    #3a3147;
+    --fg:        #f3eee9;
+    --fg-soft:   #b6adbf;
+    --fg-faint:  #837a8e;
+    --shadow:    0 1px 2px rgba(0,0,0,.5), 0 16px 40px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"] {
+  --bg:        var(--ink);
+  --surface:   var(--ink-2);
+  --surface-2: #1c1626;
+  --border:    #3a3147;
+  --fg:        #f3eee9;
+  --fg-soft:   #b6adbf;
+  --fg-faint:  #837a8e;
+  --shadow:    0 1px 2px rgba(0,0,0,.5), 0 16px 40px -16px rgba(0,0,0,.7);
+}
+:root[data-theme="light"] {
+  --bg:        var(--paper);
+  --surface:   #ffffff;
+  --surface-2: var(--paper-2);
+  --border:    var(--line);
+  --fg:        var(--text);
+  --fg-soft:   var(--text-soft);
+  --fg-faint:  var(--text-faint);
+  --shadow:    0 1px 2px rgba(22,18,28,.06), 0 12px 32px -12px rgba(22,18,28,.18);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--dawn-2); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Masthead ---------- */
+.masthead {
+  position: relative;
+  overflow: hidden;
+  background: var(--indigo);
+  color: #f6f1ea;
+  border-bottom: 1px solid var(--border);
+}
+.masthead::after {
+  /* the first ray */
+  content: "";
+  position: absolute; inset: auto -10% -60% -10%;
+  height: 60%;
+  background: radial-gradient(60% 100% at 50% 100%, var(--dawn-1) 0%, var(--dawn-2) 38%, transparent 72%);
+  opacity: .55;
+  pointer-events: none;
+}
+.masthead .wrap { position: relative; z-index: 1; padding-top: 56px; padding-bottom: 72px; }
+.brandline { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.wordmark {
+  font-family: var(--display);
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1;
+  letter-spacing: -.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+.wordmark span { color: var(--dawn-1); }
+.tagline {
+  font-family: var(--display);
+  font-size: clamp(16px, 2vw, 22px);
+  color: #f0d9a8;
+}
+.masthead p.lede {
+  max-width: 62ch;
+  margin: 22px 0 0;
+  font-size: 17px;
+  color: #ddd3e4;
+}
+.metastrip {
+  display: flex; flex-wrap: wrap; gap: 8px 10px;
+  margin-top: 28px;
+}
+.metastrip span {
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  padding: 5px 10px; border: 1px solid rgba(246,241,234,.28); border-radius: 999px;
+  color: #ece2f2;
+}
+
+/* ---------- Sections ---------- */
+section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+.eyebrow {
+  font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--dawn-3); font-weight: 700; margin: 0 0 10px;
+}
+@media (prefers-color-scheme: dark) { .eyebrow { color: var(--dawn-1); } }
+:root[data-theme="dark"] .eyebrow { color: var(--dawn-1); }
+:root[data-theme="light"] .eyebrow { color: var(--dawn-3); }
+
+h2 {
+  font-family: var(--display);
+  font-size: clamp(26px, 3.4vw, 40px);
+  line-height: 1.15; margin: 0 0 12px; letter-spacing: -.015em;
+  text-wrap: balance;
+}
+h3 { font-family: var(--display); font-size: 21px; margin: 0 0 6px; line-height: 1.25; }
+.section-note { max-width: 68ch; color: var(--fg-soft); margin: 0 0 36px; }
+.ref { font-family: var(--mono); font-size: 11px; color: var(--fg-faint); }
+
+/* ---------- Phone frame ---------- */
+.stage { display: grid; grid-template-columns: minmax(0,340px) minmax(0,1fr); gap: 44px; align-items: start; }
+@media (max-width: 860px) { .stage { grid-template-columns: 1fr; } }
+
+.phone {
+  width: 340px; max-width: 100%;
+  border-radius: 34px;
+  padding: 10px;
+  background: linear-gradient(160deg, #3b3350, #191325);
+  box-shadow: var(--shadow);
+  position: sticky; top: 20px;
+}
+@media (max-width: 860px) { .phone { position: static; margin: 0 auto; } }
+.screen {
+  background: var(--app-bg);
+  color: var(--app-text);
+  border-radius: 26px;
+  overflow: hidden;
+  height: 700px;
+  display: flex; flex-direction: column;
+  font-size: 13px;
+}
+.statusbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 16px 4px; font-size: 10px; color: var(--app-soft);
+  font-variant-numeric: tabular-nums; letter-spacing: .04em;
+}
+
+/* app header */
+.appbar { border-bottom: 1px solid var(--app-line); }
+.appbar-row1 {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+}
+.hamburger { width: 16px; display: grid; gap: 3px; }
+.hamburger i { display: block; height: 2px; background: var(--app-text); border-radius: 2px; }
+.applogo {
+  font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: -.01em;
+  margin-right: auto;
+}
+.applogo em { font-style: normal; color: var(--dawn-3); }
+.iconbtn {
+  font-size: 10px; border: 1px solid var(--app-line); border-radius: 999px;
+  padding: 3px 8px; color: var(--app-soft); white-space: nowrap; background: none;
+  font-family: var(--body);
+}
+.navrow {
+  display: flex; gap: 14px; padding: 0 12px 7px; overflow-x: auto;
+  font-size: 12px; color: var(--app-soft); scrollbar-width: none;
+}
+.navrow::-webkit-scrollbar { display: none; }
+.navrow b { color: var(--app-text); border-bottom: 2px solid var(--dawn-3); padding-bottom: 3px; }
+.tickerbar {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--breaking); color: #fff; padding: 5px 12px; font-size: 11.5px;
+}
+.tickerbar .tag {
+  font-size: 9px; font-weight: 700; letter-spacing: .08em;
+  background: rgba(255,255,255,.2); padding: 2px 6px; border-radius: 3px;
+}
+.tickerbar .msg { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.chiprow { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; scrollbar-width: none; }
+.chiprow::-webkit-scrollbar { display: none; }
+.chip {
+  font-size: 11px; padding: 3px 9px; border-radius: 999px;
+  background: var(--paper-2); color: #4a4350; white-space: nowrap;
+}
+
+.scroll { flex: 1; overflow-y: auto; scrollbar-width: thin; }
+.scroll::-webkit-scrollbar { width: 4px; }
+.scroll::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
+
+.pane { display: none; padding-bottom: 12px; }
+.pane.on { display: block; }
+
+/* home blocks */
+.breakingbox { margin: 10px 12px; border: 1.5px solid var(--breaking); border-radius: 8px; overflow: hidden; }
+.breakingbox header {
+  background: var(--breaking); color: #fff; font-size: 10.5px; font-weight: 700;
+  letter-spacing: .1em; padding: 4px 9px; display: flex; justify-content: space-between;
+}
+.breakingbox ol { margin: 0; padding: 4px 0; list-style: none; }
+.breakingbox li {
+  font-size: 12px; padding: 5px 10px; border-bottom: 1px dashed var(--app-line);
+  display: flex; gap: 7px; align-items: baseline;
+}
+.breakingbox li:last-child { border-bottom: 0; }
+.breakingbox li s { color: var(--breaking); font-weight: 700; text-decoration: none; font-size: 10px; }
+.breakingbox li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.adslot {
+  margin: 10px 12px; height: 74px; border: 1px dashed var(--border);
+  border-radius: 6px; display: grid; place-items: center;
+  color: var(--fg-faint); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+  background: repeating-linear-gradient(135deg, transparent 0 7px, rgba(140,130,150,.06) 7px 14px);
+}
+.adslot small { display: block; text-align: center; text-transform: none; letter-spacing: 0; font-size: 9px; }
+
+.hero { margin: 4px 12px 0; }
+.imgph {
+  border-radius: 7px; background: linear-gradient(135deg, #4a4266, #8a6a52 55%, #d99a4e);
+  position: relative; overflow: hidden;
+}
+.imgph::after {
+  content: attr(data-label);
+  position: absolute; left: 7px; bottom: 6px;
+  font-size: 8.5px; color: rgba(255,255,255,.82); letter-spacing: .06em;
+}
+.hero .imgph { aspect-ratio: 16/9; }
+.hero h4 {
+  font-family: var(--display); font-size: 16.5px; line-height: 1.3; margin: 8px 0 4px;
+  text-wrap: balance;
+}
+.hero p { margin: 0; font-size: 11.5px; color: var(--app-soft); line-height: 1.5; }
+.kicker { font-size: 10px; color: var(--app-soft); margin-top: 6px; display: flex; gap: 6px; }
+.kicker b { color: var(--dawn-3); font-weight: 700; }
+
+.blocktitle {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin: 18px 12px 8px; padding-bottom: 5px; border-bottom: 2px solid var(--app-text);
+}
+.blocktitle h5 { font-family: var(--display); font-size: 14px; margin: 0; }
+.blocktitle a { font-size: 10.5px; color: var(--dawn-3); text-decoration: none; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 12px; }
+.card .imgph { aspect-ratio: 4/3; }
+.card h6 { font-family: var(--display); font-size: 12.5px; line-height: 1.3; margin: 6px 0 3px; font-weight: 600; }
+.card .kicker { font-size: 9px; margin-top: 0; }
+
+.cityprompt {
+  margin: 0 12px; padding: 10px; border-radius: 8px;
+  background: linear-gradient(100deg, rgba(247,201,72,.22), rgba(239,138,43,.14));
+  border: 1px solid rgba(194,65,12,.25);
+  display: flex; align-items: center; gap: 10px;
+}
+.cityprompt div { flex: 1; }
+.cityprompt strong { display: block; font-size: 12.5px; }
+.cityprompt small { color: var(--app-soft); font-size: 10.5px; }
+.btn-sm {
+  background: var(--dawn-3); color: #fff; border: 0; border-radius: 6px;
+  font-size: 11px; padding: 6px 11px; font-family: var(--body); white-space: nowrap;
+}
+
+/* short news */
+.flashhead {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 12px 8px;
+}
+.flashhead h5 { font-family: var(--display); font-size: 15px; margin: 0; }
+.flashhead small { color: var(--app-soft); font-size: 10.5px; }
+.flash { display: flex; gap: 10px; padding: 11px 12px; border-bottom: 1px solid var(--app-line); }
+.flash .time {
+  font-family: var(--mono); font-size: 10px; color: var(--dawn-3);
+  min-width: 52px; font-variant-numeric: tabular-nums; padding-top: 2px;
+}
+.flash p { margin: 0 0 6px; font-size: 12px; line-height: 1.55; }
+.flash .share { display: flex; gap: 6px; font-size: 9px; color: var(--app-soft); }
+.flash .share b {
+  font-weight: 500; border: 1px solid var(--app-line); border-radius: 4px; padding: 1px 6px;
+}
+.flash .share b.wa { border-color: #25d366; color: #12813d; }
+.badge-ed {
+  font-size: 8.5px; letter-spacing: .06em; background: var(--indigo); color: #fff;
+  border-radius: 3px; padding: 1px 5px; margin-left: 6px; vertical-align: 2px;
+}
+
+/* public report */
+.pr-intro {
+  margin: 12px; padding: 11px; border-radius: 8px; background: var(--paper-2);
+  font-size: 11px; color: var(--app-soft); border-left: 3px solid var(--dawn-2);
+}
+.pr-item { display: flex; gap: 10px; padding: 12px; border-bottom: 1px solid var(--app-line); }
+.pr-item .imgph { width: 82px; height: 82px; flex: none; border-radius: 6px; }
+.pr-meta { font-size: 9.5px; color: var(--app-soft); display: flex; gap: 8px; flex-wrap: wrap; }
+.pr-item h6 { font-family: var(--display); font-size: 13px; margin: 4px 0 3px; line-height: 1.3; }
+.pr-item p { margin: 0 0 6px; font-size: 11px; color: var(--app-soft); line-height: 1.45; }
+.pr-actions { display: flex; gap: 6px; font-size: 9.5px; }
+.pr-actions b {
+  font-weight: 500; border: 1px solid var(--app-line); border-radius: 999px; padding: 2px 8px;
+}
+.pr-actions b.metoo { border-color: var(--dawn-3); color: var(--dawn-3); }
+.status { font-size: 9px; padding: 1px 6px; border-radius: 3px; font-weight: 600; }
+.status.live { background: rgba(31,122,77,.12); color: var(--ok); }
+.status.queue { background: rgba(178,106,0,.14); color: var(--warn); }
+.fab {
+  position: absolute; right: 16px; bottom: 74px;
+  background: var(--dawn-3); color: #fff; border: 0; border-radius: 999px;
+  padding: 9px 15px; font-size: 12px; font-family: var(--body);
+  box-shadow: 0 6px 18px -4px rgba(194,65,12,.7);
+}
+.disclaimer {
+  margin: 10px 12px; font-size: 9.5px; color: var(--app-soft);
+  border: 1px solid var(--app-line); border-radius: 6px; padding: 7px 9px; line-height: 1.45;
+}
+
+/* rashifal */
+.zodiac { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 12px; }
+.sign {
+  border: 1px solid var(--app-line); border-radius: 9px; padding: 9px 4px; text-align: center;
+  background: linear-gradient(170deg, #fffdf8, #f6efe2);
+}
+.sign .glyph { font-family: var(--display); font-size: 17px; color: var(--dawn-3); line-height: 1; }
+.sign small { display: block; font-size: 10px; margin-top: 4px; }
+.sign.sel { border-color: var(--dawn-3); box-shadow: 0 0 0 1.5px var(--dawn-3) inset; }
+.predict { margin: 4px 12px 0; border: 1px solid var(--app-line); border-radius: 9px; padding: 11px; }
+.predict h6 { font-family: var(--display); font-size: 14px; margin: 0 0 2px; }
+.predict > small { color: var(--app-soft); font-size: 10px; }
+.predict p { font-size: 11.5px; line-height: 1.55; margin: 8px 0 10px; }
+.attrs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.attrs div { background: var(--paper-2); border-radius: 6px; padding: 6px; text-align: center; }
+.attrs span { display: block; font-size: 9px; color: var(--app-soft); }
+.attrs b { font-size: 11.5px; }
+
+/* profile */
+.auth { padding: 18px 16px; }
+.auth h5 { font-family: var(--display); font-size: 19px; margin: 0 0 4px; }
+.auth > p { font-size: 11.5px; color: var(--app-soft); margin: 0 0 18px; }
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: 10.5px; color: var(--app-soft); margin-bottom: 3px; }
+.field .box {
+  border: 1px solid var(--app-line); border-radius: 7px; padding: 9px 10px;
+  font-size: 12px; color: var(--app-soft); background: #fcfbf9;
+}
+.btn-primary {
+  width: 100%; background: var(--dawn-3); color: #fff; border: 0; border-radius: 8px;
+  padding: 11px; font-size: 13px; font-family: var(--body); margin-top: 4px;
+}
+.btn-ghost {
+  width: 100%; background: none; color: var(--app-text); border: 1px solid var(--app-line);
+  border-radius: 8px; padding: 11px; font-size: 13px; font-family: var(--body); margin-top: 8px;
+}
+.consent {
+  display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 4px;
+  font-size: 10.5px; color: var(--app-soft); line-height: 1.45;
+}
+.consent i {
+  flex: none; width: 14px; height: 14px; border: 1.5px solid var(--dawn-3); border-radius: 3px;
+  margin-top: 1px;
+}
+.divider-or {
+  display: flex; align-items: center; gap: 10px; margin: 16px 0;
+  font-size: 10px; color: var(--app-soft);
+}
+.divider-or::before, .divider-or::after {
+  content: ""; flex: 1; height: 1px; background: var(--app-line);
+}
+
+/* tab bar */
+.tabbar {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--app-line); background: #fff;
+}
+.tabbar button {
+  background: none; border: 0; padding: 8px 2px 10px; font-family: var(--body);
+  font-size: 9.5px; color: var(--app-soft); display: grid; gap: 3px; justify-items: center;
+  cursor: pointer;
+}
+.tabbar button .g { font-size: 15px; line-height: 1; }
+.tabbar button[aria-selected="true"] { color: var(--dawn-3); font-weight: 600; }
+.tabbar button[aria-selected="true"] .g { transform: translateY(-1px); }
+
+.phone-body { position: relative; }
+
+/* ---------- annotation panel ---------- */
+.notes { display: grid; gap: 20px; }
+.note {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 18px 20px; box-shadow: var(--shadow);
+  display: none;
+}
+.note.on { display: block; }
+.note h3 { margin-bottom: 4px; }
+.note .ref { display: block; margin-bottom: 12px; }
+.note ul { margin: 0; padding-left: 18px; display: grid; gap: 7px; }
+.note li { font-size: 14.5px; color: var(--fg-soft); }
+.note li strong { color: var(--fg); font-weight: 600; }
+.callout {
+  margin-top: 14px; padding: 11px 13px; border-radius: 8px;
+  background: var(--surface-2); border-left: 3px solid var(--dawn-2);
+  font-size: 13.5px; color: var(--fg-soft);
+}
+.callout b { color: var(--fg); }
+
+/* ---------- static frame row ---------- */
+.frames {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 28px;
+}
+.frame-card { display: grid; gap: 12px; }
+.mini {
+  border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+  background: var(--app-bg); color: var(--app-text); box-shadow: var(--shadow);
+  height: 460px; display: flex; flex-direction: column; font-size: 12px;
+}
+.mini .scroll { overflow: hidden; }
+.frame-card h3 { margin-bottom: 2px; }
+.frame-card p { margin: 0; font-size: 13.5px; color: var(--fg-soft); }
+
+/* article mini */
+.art { padding: 12px; }
+.art .sec { font-size: 9.5px; color: var(--dawn-3); letter-spacing: .1em; text-transform: uppercase; }
+.art h4 { font-family: var(--display); font-size: 16px; line-height: 1.28; margin: 5px 0 8px; }
+.byline { display: flex; align-items: center; gap: 8px; font-size: 10px; color: var(--app-soft); }
+.avatar { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(140deg,#6a5c8a,#c98a4a); flex: none; }
+.sharerow { display: flex; gap: 6px; margin: 10px 0; }
+.sharerow b {
+  font-weight: 500; font-size: 10px; padding: 5px 9px; border-radius: 6px;
+  border: 1px solid var(--app-line); color: var(--app-soft);
+}
+.sharerow b.wa { background: #25d366; border-color: #25d366; color: #06331a; flex: 1; text-align: center; font-weight: 600; }
+.art p.body { font-size: 11.5px; line-height: 1.65; margin: 9px 0; }
+.progress { height: 2px; background: var(--app-line); }
+.progress i { display: block; height: 100%; width: 38%; background: var(--dawn-3); }
+
+/* city picker */
+.searchbox {
+  margin: 12px; border: 1px solid var(--app-line); border-radius: 8px; padding: 9px 11px;
+  font-size: 11.5px; color: var(--app-soft);
+}
+.gpsrow {
+  margin: 0 12px 12px; display: flex; align-items: center; gap: 8px;
+  color: var(--dawn-3); font-size: 11.5px; border: 1px dashed var(--dawn-2);
+  border-radius: 8px; padding: 9px 11px;
+}
+.citylist { border-top: 1px solid var(--app-line); }
+.citylist div {
+  padding: 9px 14px; border-bottom: 1px solid var(--app-line); font-size: 12px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.citylist div small { color: var(--app-soft); font-size: 10px; }
+.citylist div.head {
+  background: var(--paper-2); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--app-soft);
+}
+.tick { color: var(--ok); }
+
+/* ---------- web layout ---------- */
+.webframe {
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+  box-shadow: var(--shadow); background: var(--app-bg); color: var(--app-text);
+}
+.chrome {
+  display: flex; align-items: center; gap: 7px; padding: 9px 12px;
+  background: var(--surface-2); border-bottom: 1px solid var(--border);
+}
+.chrome i { width: 9px; height: 9px; border-radius: 50%; background: var(--border); display: block; }
+.chrome span {
+  margin-left: 10px; font-family: var(--mono); font-size: 11px; color: var(--fg-faint);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 3px 10px;
+}
+.webinner { padding: 0 0 20px; }
+.webtop {
+  display: flex; align-items: center; gap: 18px; padding: 14px 22px; border-bottom: 1px solid var(--app-line);
+}
+.webtop .applogo { font-size: 24px; }
+.webtop .city { font-size: 12px; color: var(--dawn-3); border: 1px solid var(--dawn-2); border-radius: 999px; padding: 4px 12px; }
+.webnav {
+  display: flex; gap: 20px; padding: 9px 22px; font-size: 13px; color: var(--app-soft);
+  border-bottom: 1px solid var(--app-line); overflow-x: auto; scrollbar-width: none;
+}
+.webnav b { color: var(--app-text); }
+.weblayout {
+  display: grid; grid-template-columns: 2.1fr 1fr; gap: 26px; padding: 20px 22px;
+}
+@media (max-width: 720px) { .weblayout { grid-template-columns: 1fr; } }
+.weblead .imgph { aspect-ratio: 16/9; }
+.weblead h4 { font-family: var(--display); font-size: clamp(18px,2.6vw,26px); line-height: 1.2; margin: 12px 0 6px; }
+.weblead p { margin: 0; font-size: 13px; color: var(--app-soft); }
+.webgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+@media (max-width: 560px) { .webgrid { grid-template-columns: 1fr 1fr; } }
+.rail { display: grid; gap: 16px; align-content: start; }
+.railbox { border: 1px solid var(--app-line); border-radius: 9px; padding: 12px; }
+.railbox h6 { font-family: var(--display); font-size: 13.5px; margin: 0 0 8px; padding-bottom: 5px; border-bottom: 1.5px solid var(--app-text); }
+.railbox li { font-size: 11.5px; margin-bottom: 7px; color: var(--app-soft); list-style: none; }
+.railbox ul { margin: 0; padding: 0; }
+.railbox li b { color: var(--app-text); font-weight: 500; }
+
+/* ---------- CMS ---------- */
+.cms {
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+  box-shadow: var(--shadow); background: var(--app-bg); color: var(--app-text);
+}
+.cmsbody { display: grid; grid-template-columns: 172px 1fr; }
+@media (max-width: 700px) { .cmsbody { grid-template-columns: 1fr; } }
+.cmsnav {
+  background: var(--indigo); color: #ddd6e8; padding: 16px 0; font-size: 12.5px;
+}
+.cmsnav .brand { font-family: var(--display); color: #fff; padding: 0 16px 14px; font-size: 16px; }
+.cmsnav a { display: block; padding: 7px 16px; color: #c9c1d8; text-decoration: none; }
+.cmsnav a.on { background: rgba(247,201,72,.16); color: #ffd97a; border-left: 3px solid var(--dawn-1); padding-left: 13px; }
+.cmsmain { padding: 18px 20px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px,1fr)); gap: 12px; margin-bottom: 20px; }
+.kpi { border: 1px solid var(--app-line); border-radius: 9px; padding: 11px 13px; }
+.kpi span { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--app-soft); }
+.kpi b { display: block; font-family: var(--display); font-size: 24px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.kpi em { font-style: normal; font-size: 10.5px; color: var(--ok); }
+.kpi em.down { color: var(--breaking); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--app-line); border-radius: 9px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 560px; }
+th {
+  text-align: left; font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--app-soft); font-weight: 600; padding: 9px 12px; background: var(--paper-2);
+  border-bottom: 1px solid var(--app-line);
+}
+td { padding: 9px 12px; border-bottom: 1px solid var(--app-line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+td .act { display: flex; gap: 5px; }
+td .act b {
+  font-weight: 500; font-size: 10px; padding: 3px 8px; border-radius: 5px; cursor: default;
+}
+td .act b.ap { background: rgba(31,122,77,.12); color: var(--ok); }
+td .act b.rj { background: rgba(214,31,38,.1); color: var(--breaking); }
+.sev { display: inline-block; width: 3px; height: 14px; border-radius: 2px; vertical-align: -3px; margin-right: 7px; }
+
+/* ---------- tokens ---------- */
+.tokens { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px,1fr)); gap: 10px; }
+.sw { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+.sw .chipc { height: 46px; }
+.sw div.lbl { padding: 6px 8px; font-size: 10px; }
+.sw code { font-family: var(--mono); font-size: 9.5px; color: var(--fg-faint); display: block; }
+.typespec { display: grid; gap: 14px; }
+.typespec > div { border-bottom: 1px dashed var(--border); padding-bottom: 12px; }
+.typespec .lbl { font-family: var(--mono); font-size: 10.5px; color: var(--fg-faint); }
+.rules { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.rules li {
+  display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start;
+  font-size: 14px; color: var(--fg-soft);
+}
+.rules li i {
+  font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--dawn-3);
+  border: 1px solid var(--border); border-radius: 4px; text-align: center; line-height: 20px;
+}
+:root[data-theme="dark"] .rules li i { color: var(--dawn-1); }
+@media (prefers-color-scheme: dark) { .rules li i { color: var(--dawn-1); } }
+:root[data-theme="light"] .rules li i { color: var(--dawn-3); }
+
+/* ---------- phases ---------- */
+.phases { display: grid; gap: 0; }
+.phase {
+  display: grid; grid-template-columns: 92px 1fr auto; gap: 18px; align-items: baseline;
+  padding: 14px 0; border-top: 1px solid var(--border);
+}
+@media (max-width: 620px) { .phase { grid-template-columns: 1fr; gap: 4px; } }
+.phase .p { font-family: var(--mono); font-size: 11.5px; color: var(--dawn-3); letter-spacing: .04em; }
+:root[data-theme="dark"] .phase .p { color: var(--dawn-1); }
+@media (prefers-color-scheme: dark) { .phase .p { color: var(--dawn-1); } }
+:root[data-theme="light"] .phase .p { color: var(--dawn-3); }
+.phase strong { font-weight: 600; }
+.phase span { display: block; font-size: 13.5px; color: var(--fg-soft); }
+.phase .dur { font-family: var(--mono); font-size: 12px; color: var(--fg-faint); white-space: nowrap; }
+
+footer { padding: 40px 0 64px; color: var(--fg-faint); font-size: 13px; }
+footer p { margin: 0 0 6px; max-width: 70ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brandline">
+      <h1 class="wordmark">News<span>odaya</span></h1>
+      <p class="tagline">सच की पहली किरण</p>
+    </div>
+    <p class="lede">
+      A UI direction for the Hindi-first local news platform described in the PRD. Every screen below is
+      built from the spec — the six-line breaking box, the city-driven feed, शॉर्ट खबरें, पब्लिक रिपोर्ट,
+      राशिफल, and the editorial CMS. Tap the bottom tab bar to move through the app.
+    </p>
+    <div class="metastrip">
+      <span>PRD v1.0 · 29 July 2026</span>
+      <span>Android + iOS + Responsive Web</span>
+      <span>Hindi first, English second</span>
+      <span>Design direction — not final art</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">01 — Mobile app</p>
+    <h2>The five tabs a reader lives in</h2>
+    <p class="section-note">
+      This is a working prototype of the bottom navigation from §6.1. Each tab is a real screen with real
+      Hindi copy at production density, so the client can judge how much fits above the fold on a budget
+      Android phone.
+    </p>
+
+    <div class="stage">
+      <div class="phone">
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span>4G ▮▮▮ 78%</span></div>
+
+          <div class="appbar">
+            <div class="appbar-row1">
+              <span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="applogo">News<em>odaya</em></span>
+              <span class="iconbtn">EN</span>
+              <span class="iconbtn">खोजें</span>
+            </div>
+            <div class="navrow">
+              <b>होम</b><span>देश</span><span>राज्य</span><span>पॉलिटिक्स</span><span>क्राइम</span><span>मनोरंजन</span><span>खेल</span><span>जॉब्स</span>
+            </div>
+            <div class="tickerbar">
+              <span class="tag">ब्रेकिंग</span>
+              <span class="msg" id="ticker">गोंडा में तेज़ बारिश से सरयू का जलस्तर बढ़ा</span>
+            </div>
+            <div class="chiprow">
+              <span class="chip">मानसून सत्र</span><span class="chip">यूपी बोर्ड रिज़ल्ट</span><span class="chip">सरयू जलस्तर</span><span class="chip">पंचायत चुनाव</span>
+            </div>
+          </div>
+
+          <div class="phone-body scroll" style="flex:1; overflow-y:auto;">
+
+            <!-- HOME -->
+            <div class="pane on" id="p-home">
+              <div class="breakingbox">
+                <header><span>ब्रेकिंग न्यूज़</span><span>अभी</span></header>
+                <ol>
+                  <li><s>1</s><span>सरयू खतरे के निशान से 40 सेमी ऊपर</span></li>
+                  <li><s>2</s><span>लखनऊ में स्कूल कल बंद रहेंगे</span></li>
+                  <li><s>3</s><span>पंचायत चुनाव की तारीख़ घोषित</span></li>
+                  <li><s>4</s><span>बहराइच हाइवे पर 6 घंटे जाम</span></li>
+                  <li><s>5</s><span>गेहूँ ख़रीद केंद्रों पर भुगतान शुरू</span></li>
+                  <li><s>6</s><span>यूपी बोर्ड रिज़ल्ट 12 बजे आएगा</span></li>
+                </ol>
+              </div>
+
+              <div class="adslot">300 × 250 <small>reserved height — no layout shift</small></div>
+
+              <div class="hero">
+                <div class="imgph" data-label="1200 × 675 · 16:9"></div>
+                <h4>सरयू का जलस्तर बढ़ा, गोंडा के 14 गाँवों में बाढ़ का पानी घुसा</h4>
+                <p>प्रशासन ने 9 राहत शिविर बनाए, NDRF की दो टीमें तैनात। तहसीलदार ने कहा — रात तक स्थिति नियंत्रण में।</p>
+                <div class="kicker"><b>क्राइम</b><span>·</span><span>गोंडा</span><span>·</span><span>18 मिनट पहले</span></div>
+              </div>
+
+              <div class="blocktitle"><h5>आपके शहर की खबरें</h5><a href="#0">और भी ▸</a></div>
+              <div class="cityprompt">
+                <div>
+                  <strong>अपना शहर चुनें</strong>
+                  <small>शहर चुनते ही पूरी फ़ीड बदल जाएगी</small>
+                </div>
+                <button class="btn-sm" type="button">चुनें</button>
+              </div>
+
+              <div class="blocktitle"><h5>ताज़ा ख़बरें</h5><a href="#0">सभी ▸</a></div>
+              <div class="grid2">
+                <div class="card">
+                  <div class="imgph" data-label="4:3"></div>
+                  <h6>नगर पालिका ने 42 वार्डों में सफाई अभियान शुरू किया</h6>
+                  <div class="kicker"><b>शहर</b><span>·</span><span>1 घंटा</span></div>
+                </div>
+                <div class="card">
+                  <div class="imgph" data-label="4:3"></div>
+                  <h6>यूपी पुलिस भर्ती: 4,300 पदों पर आवेदन 20 अगस्त तक</h6>
+                  <div class="kicker"><b>जॉब्स</b><span>·</span><span>2 घंटे</span></div>
+                </div>
+                <div class="card">
+                  <div class="imgph" data-label="4:3"></div>
+                  <h6>देवीपाटन मंदिर में सावन का पहला सोमवार, भारी भीड़</h6>
+                  <div class="kicker"><b>अध्यात्म</b><span>·</span><span>3 घंटे</span></div>
+                </div>
+                <div class="card">
+                  <div class="imgph" data-label="4:3"></div>
+                  <h6>ज़िला अस्पताल में डेंगू वार्ड तैयार, 30 बेड आरक्षित</h6>
+                  <div class="kicker"><b>हेल्थ</b><span>·</span><span>4 घंटे</span></div>
+                </div>
+              </div>
+
+              <div class="adslot" style="margin-top:16px;">Native ad — every 6th card <small>labelled प्रायोजित</small></div>
+            </div>
+
+            <!-- SHORT NEWS -->
+            <div class="pane" id="p-short">
+              <div class="flashhead">
+                <div>
+                  <h5>शॉर्ट खबरें</h5>
+                  <small>26 जुलाई 2026 · हर 60 सेकंड अपडेट</small>
+                </div>
+                <span class="iconbtn">↻ रिफ़्रेश</span>
+              </div>
+              <div class="flash">
+                <div class="time">9:12 AM</div>
+                <div>
+                  <p>गोंडा ज़िले के 14 गाँवों में सरयू का पानी घुसा। प्रशासन ने 9 राहत शिविर बनाए हैं, NDRF की दो टीमें मौके पर तैनात कर दी गई हैं।</p>
+                  <div class="share"><b class="wa">WhatsApp</b><b>FB</b><b>X</b><b>कॉपी</b></div>
+                </div>
+              </div>
+              <div class="flash">
+                <div class="time">8:47 AM</div>
+                <div>
+                  <p>यूपी बोर्ड का रिज़ल्ट आज दोपहर 12 बजे जारी होगा। छात्र आधिकारिक वेबसाइट पर रोल नंबर डालकर देख सकेंगे।</p>
+                  <div class="share"><b class="wa">WhatsApp</b><b>FB</b><b>X</b><b>कॉपी</b></div>
+                </div>
+              </div>
+              <div class="flash">
+                <div class="time">8:20 AM</div>
+                <div>
+                  <p>बाढ़ की ख़बरों में अफ़वाह से बचें — ज़िला प्रशासन का आधिकारिक आँकड़ा ही अंतिम है।<span class="badge-ed">संपादकीय</span></p>
+                  <div class="share"><b class="wa">WhatsApp</b><b>FB</b><b>X</b><b>कॉपी</b></div>
+                </div>
+              </div>
+              <div class="flash">
+                <div class="time">7:57 AM</div>
+                <div>
+                  <p>बहराइच हाइवे पर ट्रक पलटने से छह घंटे जाम रहा। सुबह 7 बजे यातायात सामान्य हुआ, कोई हताहत नहीं।</p>
+                  <div class="share"><b class="wa">WhatsApp</b><b>FB</b><b>X</b><b>कॉपी</b></div>
+                </div>
+              </div>
+              <div class="flash">
+                <div class="time">7:15 AM</div>
+                <div>
+                  <p>गेहूँ ख़रीद केंद्रों पर किसानों का भुगतान शुरू। ज़िले में अब तक 1,842 किसानों को राशि भेजी गई।</p>
+                  <div class="share"><b class="wa">WhatsApp</b><b>FB</b><b>X</b><b>कॉपी</b></div>
+                </div>
+              </div>
+              <div class="flash">
+                <div class="time">6:40 AM</div>
+                <div>
+                  <p>सावन के पहले सोमवार पर देवीपाटन मंदिर में सुबह चार बजे से क़तार। पुलिस ने रूट डायवर्ज़न लागू किया।</p>
+                  <div class="share"><b class="wa">WhatsApp</b><b>FB</b><b>X</b><b>कॉपी</b></div>
+                </div>
+              </div>
+              <div class="adslot">पिछले दिनों की खबरें — तारीख़ चुनें <small>/short-news/2026-07-25/</small></div>
+            </div>
+
+            <!-- PUBLIC REPORT -->
+            <div class="pane" id="p-report">
+              <div class="pr-intro">
+                <b>पब्लिक रिपोर्ट</b> — आपके इलाक़े की समस्या, आपकी आवाज़ में। पढ़ना सबके लिए खुला है; पोस्ट करने के लिए अकाउंट ज़रूरी है। हर पोस्ट 7 दिन तक दिखती है।
+              </div>
+              <div class="pr-item">
+                <div class="imgph" data-label=""></div>
+                <div>
+                  <div class="pr-meta"><span>सुरेश यादव</span><span>⏱ 2 घंटे</span><span class="status live">प्रकाशित</span></div>
+                  <h6>वार्ड 12 की मुख्य सड़क तीन महीने से खुदी पड़ी है</h6>
+                  <p>बारिश में पूरा रास्ता कीचड़ बन जाता है। स्कूल जाने वाले बच्चों को रोज़ दिक्कत होती है। दो बार शिकायत दी, कोई जवाब नहीं।</p>
+                  <div class="pr-actions"><b class="metoo">मैं भी प्रभावित हूँ · 128</b><b>शेयर</b><b>रिपोर्ट</b></div>
+                </div>
+              </div>
+              <div class="pr-item">
+                <div class="imgph" data-label=""></div>
+                <div>
+                  <div class="pr-meta"><span>अनीता सिंह</span><span>⏱ 5 घंटे</span><span class="status live">प्रकाशित</span></div>
+                  <h6>मोहल्ले में चार दिन से पानी की सप्लाई बंद</h6>
+                  <p>टैंकर सुबह आता है पर सबको नहीं मिल पाता। जल निगम का नंबर लगातार व्यस्त बता रहा है।</p>
+                  <div class="pr-actions"><b class="metoo">मैं भी प्रभावित हूँ · 64</b><b>शेयर</b><b>रिपोर्ट</b></div>
+                </div>
+              </div>
+              <div class="pr-item">
+                <div class="imgph" data-label=""></div>
+                <div>
+                  <div class="pr-meta"><span>आपकी पोस्ट</span><span>⏱ 20 मिनट</span><span class="status queue">समीक्षा में</span></div>
+                  <h6>बिजली के खुले तार, कभी भी हादसा हो सकता है</h6>
+                  <p>मॉडरेशन के बाद प्रकाशित होगी। आमतौर पर 30 मिनट में।</p>
+                  <div class="pr-actions"><b>संपादित करें</b><b>हटाएँ</b></div>
+                </div>
+              </div>
+              <div class="disclaimer">
+                यह उपयोगकर्ता द्वारा प्रकाशित सामग्री है, समाचार नहीं। आपत्ति होने पर हर पोस्ट पर मौजूद
+                <b>रिपोर्ट</b> बटन दबाएँ या शिकायत अधिकारी से संपर्क करें।
+              </div>
+              <button class="fab" type="button">＋ समस्या पोस्ट करें</button>
+            </div>
+
+            <!-- RASHIFAL -->
+            <div class="pane" id="p-rashi">
+              <div class="flashhead">
+                <div>
+                  <h5>आज का राशिफल</h5>
+                  <small>26 जुलाई 2026 · रोज़ सुबह 5 बजे अपडेट</small>
+                </div>
+              </div>
+              <div class="zodiac">
+                <div class="sign sel"><span class="glyph">मे</span><small>मेष</small></div>
+                <div class="sign"><span class="glyph">वृ</span><small>वृषभ</small></div>
+                <div class="sign"><span class="glyph">मि</span><small>मिथुन</small></div>
+                <div class="sign"><span class="glyph">कr</span><small>कर्क</small></div>
+                <div class="sign"><span class="glyph">सिं</span><small>सिंह</small></div>
+                <div class="sign"><span class="glyph">कn</span><small>कन्या</small></div>
+                <div class="sign"><span class="glyph">तु</span><small>तुला</small></div>
+                <div class="sign"><span class="glyph">वृश</span><small>वृश्चिक</small></div>
+                <div class="sign"><span class="glyph">ध</span><small>धनु</small></div>
+                <div class="sign"><span class="glyph">म</span><small>मकर</small></div>
+                <div class="sign"><span class="glyph">कुं</span><small>कुंभ</small></div>
+                <div class="sign"><span class="glyph">मी</span><small>मीन</small></div>
+              </div>
+              <div class="predict">
+                <h6>मेष — आज का दिन</h6>
+                <small>21 मार्च – 19 अप्रैल</small>
+                <p>रुका हुआ काम आज गति पकड़ेगा। दोपहर के बाद किसी पुराने परिचित से मुलाक़ात लाभदायक रहेगी। खर्च पर नियंत्रण रखें, वाहन सावधानी से चलाएँ।</p>
+                <div class="attrs">
+                  <div><span>शुभ रंग</span><b>लाल</b></div>
+                  <div><span>शुभ अंक</span><b>9</b></div>
+                  <div><span>दिशा</span><b>पूर्व</b></div>
+                </div>
+              </div>
+              <div class="blocktitle"><h5>अध्यात्म</h5><a href="#0">और भी ▸</a></div>
+              <div class="grid2">
+                <div class="card">
+                  <div class="imgph" data-label="4:3"></div>
+                  <h6>सावन सोमवार व्रत विधि और शुभ मुहूर्त</h6>
+                  <div class="kicker"><b>पूजा विधि</b></div>
+                </div>
+                <div class="card">
+                  <div class="imgph" data-label="4:3"></div>
+                  <h6>देवीपाटन शक्तिपीठ: दर्शन का पूरा मार्गदर्शन</h6>
+                  <div class="kicker"><b>धार्मिक स्थल</b></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROFILE -->
+            <div class="pane" id="p-profile">
+              <div class="auth">
+                <h5>अकाउंट बनाएँ</h5>
+                <p>पब्लिक रिपोर्ट पर पोस्ट करने के लिए अकाउंट ज़रूरी है। पढ़ने के लिए नहीं।</p>
+
+                <div class="field">
+                  <label>मोबाइल नंबर</label>
+                  <div class="box">+91 · 98••• •••••</div>
+                </div>
+                <button class="btn-primary" type="button">OTP भेजें</button>
+
+                <div class="divider-or">या</div>
+
+                <div class="field">
+                  <label>ईमेल आईडी</label>
+                  <div class="box">name@example.com</div>
+                </div>
+                <div class="field">
+                  <label>पासवर्ड</label>
+                  <div class="box">••••••••</div>
+                </div>
+                <div class="field">
+                  <label>शहर</label>
+                  <div class="box">गोंडा, उत्तर प्रदेश</div>
+                </div>
+
+                <div class="consent">
+                  <i aria-hidden="true"></i>
+                  <span>मैं <u>नियम व शर्तों</u> और <u>गोपनीयता की नीति</u> से सहमत हूँ। सहमति का समय और IP सुरक्षित रखा जाएगा।</span>
+                </div>
+
+                <button class="btn-primary" type="button">अकाउंट बनाएँ</button>
+                <button class="btn-ghost" type="button">पहले से अकाउंट है? लॉगिन करें</button>
+              </div>
+            </div>
+
+          </div>
+
+          <nav class="tabbar" role="tablist" aria-label="ऐप नेविगेशन">
+            <button type="button" role="tab" aria-selected="true"  data-pane="p-home"><span class="g">⌂</span>होम</button>
+            <button type="button" role="tab" aria-selected="false" data-pane="p-rashi"><span class="g">☼</span>राशिफल</button>
+            <button type="button" role="tab" aria-selected="false" data-pane="p-short"><span class="g">≡</span>शॉर्ट खबरें</button>
+            <button type="button" role="tab" aria-selected="false" data-pane="p-report"><span class="g">◈</span>पब्लिक रिपोर्ट</button>
+            <button type="button" role="tab" aria-selected="false" data-pane="p-profile"><span class="g">◎</span>प्रोफाइल</button>
+          </nav>
+        </div>
+      </div>
+
+      <div class="notes">
+        <article class="note on" data-note="p-home">
+          <h3>होम — the city drives everything</h3>
+          <span class="ref">PRD §6.2 · block order 1–8</span>
+          <ul>
+            <li><strong>Six breaking lines, exactly.</strong> Bordered red card, one tappable headline per line, auto-refresh every 60s — the client's sketch note "6 लाइन होगी" taken literally.</li>
+            <li><strong>The ad slot has a reserved height</strong> before it loads. Ad-driven layout shift is the single biggest CWV killer for Indian publishers (§10).</li>
+            <li><strong>अपना शहर चुनें is a prompt, not a setting</strong> buried in a menu. Until a city is picked, the feed keeps asking — because city selection is what makes the rest of the product work.</li>
+            <li><strong>Cards carry section · city · time-ago</strong> in one line. Nothing else. Every extra element costs scroll depth on a 5-inch screen.</li>
+          </ul>
+          <div class="callout">
+            <b>Ranking is visible, not magic.</b> The v1 score in §6.2 is deterministic — breaking, then city match, then state, then freshness. An editor can predict what the home page will look like, which matters more than accuracy at this stage.
+          </div>
+        </article>
+
+        <article class="note" data-note="p-rashi">
+          <h3>राशिफल + अध्यात्म — the morning ritual</h3>
+          <span class="ref">PRD §6.6 · daily 05:00 IST</span>
+          <ul>
+            <li><strong>Twelve signs in a 4×3 grid</strong>, all visible without scrolling. A ritual reader should reach their prediction in one tap, every morning, from muscle memory.</li>
+            <li><strong>शुभ रंग / शुभ अंक / दिशा</strong> get their own tiles — these are the parts people screenshot and forward.</li>
+            <li><strong>अध्यात्म sits below</strong>, not in a separate tab: पूजा विधि, व्रत कैलेंडर, temple guides. Same visit, more time on page.</li>
+          </ul>
+          <div class="callout">
+            <b>Open question Q4 still applies.</b> The screen works identically whether the content comes from an in-house astrologer typing into the CMS or a licensed API. Nothing here needs to be decided before build starts.
+          </div>
+        </article>
+
+        <article class="note" data-note="p-short">
+          <h3>शॉर्ट खबरें — built for ninety seconds</h3>
+          <span class="ref">PRD §6.4 · ≤60 words per item</span>
+          <ul>
+            <li><strong>Timestamp is the anchor</strong>, set in a monospaced column so the eye scans down the times, not the text. Reverse chronological, dividers between, no images required.</li>
+            <li><strong>Share sits on every item</strong> with WhatsApp first and widest. In this market the forward is the distribution channel.</li>
+            <li><strong>Editorial short takes share the feed</strong> with a संपादकीय badge, per the sketch's "सत्यापन/संपादकीय" note — one publishing pipeline, two labels.</li>
+          </ul>
+          <div class="callout">
+            <b>This is the cheapest content to produce</b> and the fastest to publish — the CMS quick-composer is one text box and a publish button, ≤10 seconds. It is what keeps the app alive on a slow news day (§14).
+          </div>
+        </article>
+
+        <article class="note" data-note="p-report">
+          <h3>पब्लिक रिपोर्ट — the moat, and the legal exposure</h3>
+          <span class="ref">PRD §6.5 · §11 IT Rules 2021</span>
+          <ul>
+            <li><strong>Anyone reads, only registered users post.</strong> The account wall sits at the post button, never at the read.</li>
+            <li><strong>Status is visible to the author</strong> — समीक्षा में while queued, प्रकाशित when approved. Pre-moderation is slower, so the wait must be legible or users assume it broke.</li>
+            <li><strong>मैं भी प्रभावित हूँ</strong> replaces a like. It counts affected people, which is both a better civic signal and a story lead for the newsroom.</li>
+            <li><strong>The UGC disclaimer and report button</strong> are on the screen, not in a settings page. Under IT Rules 2021 they are compliance surface, not polish.</li>
+          </ul>
+          <div class="callout">
+            <b>7-day lifetime, admin-overridable</b>, exactly as specified. After that the post leaves the feed but stays in the database with its full audit trail — user, IP, device, timestamp.
+          </div>
+        </article>
+
+        <article class="note" data-note="p-profile">
+          <h3>प्रोफाइल — OTP first, email second</h3>
+          <span class="ref">PRD §6.7 · open question Q5</span>
+          <ul>
+            <li><strong>Mobile + OTP is the primary path</strong>, email/password kept below the divider. The PRD's recommendation, shown as a design so the trade-off is concrete rather than theoretical.</li>
+            <li><strong>The consent checkbox is unticked by default</strong> and names both documents. DPDP Act 2023 requires the consent record; the timestamp and IP are stored with it.</li>
+            <li><strong>Signed-in profile</strong> carries my reports, bookmarks, notification settings, language, city — and account deletion, which Play Store has required since 2024.</li>
+          </ul>
+          <div class="callout">
+            <b>If the client prefers email-only</b> as originally sketched, nothing above the divider ships and the screen still works. That is the whole reason it is laid out in this order.
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">02 — Supporting screens</p>
+    <h2>Article, city picker, and the reading experience</h2>
+    <p class="section-note">
+      The article page is where the SEO strategy and the reader's patience meet. Everything on it is
+      budgeted: under 400KB total transfer, under 120KB of JavaScript, LCP under two seconds on 4G.
+    </p>
+
+    <div class="frames">
+      <div class="frame-card">
+        <div class="mini">
+          <div class="progress"><i></i></div>
+          <div class="scroll">
+            <div class="art">
+              <div class="sec">क्राइम · गोंडा</div>
+              <h4>सरयू का जलस्तर बढ़ा, 14 गाँवों में बाढ़ का पानी घुसा</h4>
+              <div class="byline">
+                <span class="avatar"></span>
+                <span><b>रमेश कुमार वर्मा</b> · ज़िला संवाददाता<br>26 जुलाई 2026, 9:12 AM · अपडेट 10:40 AM</span>
+              </div>
+              <div class="sharerow"><b class="wa">WhatsApp पर भेजें</b><b>FB</b><b>X</b><b>⧉</b></div>
+              <div class="imgph" data-label="1200 × 675" style="aspect-ratio:16/9;"></div>
+              <p class="body">गोंडा। सरयू नदी का जलस्तर खतरे के निशान से 40 सेंटीमीटर ऊपर पहुँच गया है। ज़िले के 14 गाँवों में पानी घुस चुका है और प्रशासन ने नौ राहत शिविर बनाए हैं।</p>
+              <p class="body">एनडीआरएफ की दो टीमें तैनात की गई हैं। ज़िलाधिकारी ने बताया कि निचले इलाक़ों से 600 से ज़्यादा लोगों को सुरक्षित स्थानों पर पहुँचाया जा चुका है।</p>
+            </div>
+            <div class="adslot">In-article ad — after paragraph 2</div>
+          </div>
+        </div>
+        <div>
+          <h3>Article screen</h3>
+          <p>Author photo and byline link to a real author page — <span class="ref">Person</span> schema is a Discover requirement, not polish (§4.3). Text-size control and reading progress persist across articles.</p>
+        </div>
+      </div>
+
+      <div class="frame-card">
+        <div class="mini">
+          <div class="appbar">
+            <div class="appbar-row1">
+              <span class="applogo" style="font-size:14px;">अपना शहर चुनें</span>
+              <span class="iconbtn">✕</span>
+            </div>
+          </div>
+          <div class="scroll">
+            <div class="searchbox">शहर, ज़िला या राज्य खोजें…</div>
+            <div class="gpsrow">◎ मेरी लोकेशन इस्तेमाल करें</div>
+            <div class="citylist">
+              <div class="head">उत्तर प्रदेश</div>
+              <div><span>गोंडा</span><span class="tick">✓</span></div>
+              <div><span>बहराइच</span><small>देवीपाटन मंडल</small></div>
+              <div><span>बलरामपुर</span><small>देवीपाटन मंडल</small></div>
+              <div><span>लखनऊ</span><small>लखनऊ मंडल</small></div>
+              <div><span>अयोध्या</span><small>अयोध्या मंडल</small></div>
+              <div class="head">हाल में चुने गए</div>
+              <div><span>वाराणसी</span><small>वाराणसी मंडल</small></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>City picker</h3>
+          <p>State → district → city, searchable, with GPS as a shortcut rather than a requirement. The chosen city re-filters the entire home feed — this control is the product's core promise.</p>
+        </div>
+      </div>
+
+      <div class="frame-card">
+        <div class="mini">
+          <div class="appbar">
+            <div class="appbar-row1">
+              <span class="applogo" style="font-size:14px;">समस्या पोस्ट करें</span>
+              <span class="iconbtn">रद्द</span>
+            </div>
+          </div>
+          <div class="scroll">
+            <div class="auth" style="padding:14px;">
+              <div class="field"><label>शीर्षक</label><div class="box">वार्ड 12 की सड़क तीन महीने से खुदी है</div></div>
+              <div class="field"><label>विवरण · अधिकतम 500 अक्षर</label><div class="box" style="min-height:56px;">बारिश में पूरा रास्ता कीचड़ बन जाता है…</div></div>
+              <div class="field">
+                <label>श्रेणी</label>
+                <div class="chiprow" style="padding:0; gap:5px;">
+                  <span class="chip" style="background:var(--dawn-3); color:#fff;">सड़क</span>
+                  <span class="chip">पानी</span><span class="chip">बिजली</span><span class="chip">सफाई</span><span class="chip">अन्य</span>
+                </div>
+              </div>
+              <div class="field"><label>फ़ोटो · 1 से 4 तक</label>
+                <div style="display:flex; gap:7px;">
+                  <div class="imgph" data-label="" style="width:52px;height:52px;border-radius:6px;"></div>
+                  <div class="box" style="width:52px;height:52px;display:grid;place-items:center;">＋</div>
+                </div>
+              </div>
+              <div class="field"><label>स्थान</label><div class="box">गोंडा · वार्ड 12 (GPS से)</div></div>
+              <button class="btn-primary" type="button">समीक्षा के लिए भेजें</button>
+              <p style="font-size:10px;color:var(--app-soft);margin:8px 0 0;line-height:1.5;">पोस्ट मॉडरेशन के बाद प्रकाशित होगी और 7 दिन तक दिखेगी।</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Post a report</h3>
+          <p>Six fields, one screen, no scrolling on a mid-range phone. Photos are stripped of EXIF on upload and the geotag is shown to the user before submit — consent, not surveillance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">03 — Responsive web</p>
+    <h2>The web build is the SEO engine, so it ships first</h2>
+    <p class="section-note">
+      Phases 0–2 of the release plan are web-only for a reason: Google indexing takes months, app installs
+      don't. The desktop layout keeps the same hierarchy as the app — breaking, lead, grid, city — with a
+      rail for the verticals that earn repeat visits.
+    </p>
+
+    <div class="webframe">
+      <div class="chrome"><i></i><i></i><i></i><span>newsodaya.com/gonda/</span></div>
+      <div class="webinner">
+        <div class="webtop">
+          <span class="applogo">News<em>odaya</em></span>
+          <span class="city">◎ गोंडा — बदलें</span>
+          <span style="margin-left:auto;" class="iconbtn">English</span>
+          <span class="iconbtn">खोजें</span>
+          <span class="iconbtn">लॉगिन</span>
+        </div>
+        <div class="webnav"><b>होम</b><span>देश</span><span>राज्य</span><span>पॉलिटिक्स</span><span>क्राइम</span><span>मनोरंजन</span><span>खेल</span><span>राशिफल</span><span>जॉब्स</span><span>पब्लिक रिपोर्ट</span><span>शॉर्ट खबरें</span></div>
+        <div class="tickerbar"><span class="tag">ब्रेकिंग</span><span class="msg">सरयू खतरे के निशान से 40 सेमी ऊपर — 14 गाँवों में पानी</span></div>
+        <div class="weblayout">
+          <div>
+            <div class="weblead">
+              <div class="imgph" data-label="1200 × 675 · 16:9 · WebP + AVIF"></div>
+              <h4>सरयू का जलस्तर बढ़ा, गोंडा के 14 गाँवों में बाढ़ का पानी घुसा</h4>
+              <p>प्रशासन ने नौ राहत शिविर बनाए, NDRF की दो टीमें तैनात। 600 से ज़्यादा लोग सुरक्षित स्थानों पर पहुँचाए गए।</p>
+              <div class="kicker"><b>गोंडा</b><span>·</span><span>रमेश कुमार वर्मा</span><span>·</span><span>18 मिनट पहले</span></div>
+            </div>
+            <div class="webgrid">
+              <div class="card"><div class="imgph" data-label="4:3"></div><h6>नगर पालिका ने 42 वार्डों में सफाई अभियान शुरू किया</h6><div class="kicker"><b>शहर</b><span>1 घंटा</span></div></div>
+              <div class="card"><div class="imgph" data-label="4:3"></div><h6>यूपी पुलिस भर्ती: 4,300 पदों पर आवेदन 20 अगस्त तक</h6><div class="kicker"><b>जॉब्स</b><span>2 घंटे</span></div></div>
+              <div class="card"><div class="imgph" data-label="4:3"></div><h6>देवीपाटन मंदिर में सावन का पहला सोमवार, भारी भीड़</h6><div class="kicker"><b>अध्यात्म</b><span>3 घंटे</span></div></div>
+            </div>
+          </div>
+          <aside class="rail">
+            <div class="adslot" style="margin:0; height:210px;">300 × 250</div>
+            <div class="railbox">
+              <h6>शॉर्ट खबरें</h6>
+              <ul>
+                <li><b>9:12 AM</b> — गोंडा के 14 गाँवों में सरयू का पानी घुसा</li>
+                <li><b>8:47 AM</b> — यूपी बोर्ड रिज़ल्ट आज दोपहर 12 बजे</li>
+                <li><b>7:57 AM</b> — बहराइच हाइवे पर छह घंटे जाम, अब खुला</li>
+                <li><b>7:15 AM</b> — गेहूँ ख़रीद का भुगतान शुरू</li>
+              </ul>
+            </div>
+            <div class="railbox">
+              <h6>आज का राशिफल</h6>
+              <ul>
+                <li><b>मेष</b> — रुका काम गति पकड़ेगा</li>
+                <li><b>वृषभ</b> — खर्च पर नियंत्रण रखें</li>
+                <li><b>मिथुन</b> — यात्रा का योग है</li>
+              </ul>
+            </div>
+            <div class="railbox">
+              <h6>पब्लिक रिपोर्ट</h6>
+              <ul>
+                <li><b>वार्ड 12</b> — सड़क तीन महीने से खुदी · 128 प्रभावित</li>
+                <li><b>शिवपुरी मोहल्ला</b> — चार दिन से पानी नहीं · 64 प्रभावित</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">04 — Editorial CMS</p>
+    <h2>Half the build is the tool nobody outside the newsroom will ever see</h2>
+    <p class="section-note">
+      A district correspondent files from a phone with one hand. The moderation queue decides the platform's
+      legal exposure. Both get the same design attention as the reader-facing app.
+    </p>
+
+    <div class="cms">
+      <div class="chrome"><i></i><i></i><i></i><span>admin.newsodaya.com/moderation</span></div>
+      <div class="cmsbody">
+        <nav class="cmsnav">
+          <div class="brand">Newsodaya <span style="opacity:.6;font-size:11px;">CMS</span></div>
+          <a href="#0">डैशबोर्ड</a>
+          <a href="#0">लेख</a>
+          <a href="#0">शॉर्ट खबरें</a>
+          <a href="#0" class="on">पब्लिक रिपोर्ट क्यू</a>
+          <a href="#0">पुश नोटिफिकेशन</a>
+          <a href="#0">होम लेआउट</a>
+          <a href="#0">मीडिया</a>
+          <a href="#0">लेखक</a>
+          <a href="#0">विज्ञापन स्लॉट</a>
+          <a href="#0">उपयोगकर्ता व भूमिकाएँ</a>
+        </nav>
+        <div class="cmsmain">
+          <div class="kpis">
+            <div class="kpi"><span>अभी पढ़ रहे हैं</span><b>3,418</b><em>▲ 12% बनाम कल</em></div>
+            <div class="kpi"><span>आज प्रकाशित</span><b>11</b><em>लक्ष्य 8 लेख + 20 फ़्लैश</em></div>
+            <div class="kpi"><span>क्यू में लंबित</span><b>7</b><em class="down">सबसे पुराना 34 मिनट</em></div>
+            <div class="kpi"><span>पुश CTR</span><b>6.4%</b><em>▲ 0.8 पॉइंट</em></div>
+          </div>
+
+          <h3 style="margin-bottom:10px;">पब्लिक रिपोर्ट — मॉडरेशन क्यू</h3>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr><th>पोस्ट</th><th>उपयोगकर्ता</th><th>शहर</th><th>प्रतीक्षा</th><th>कार्रवाई</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="sev" style="background:var(--breaking);"></span>बिजली के खुले तार, कभी भी हादसा हो सकता है</td>
+                  <td>सुरेश यादव<br><small style="color:var(--app-soft);">सत्यापित · 4 पोस्ट</small></td>
+                  <td>गोंडा</td>
+                  <td>34 मि</td>
+                  <td><div class="act"><b class="ap">स्वीकार</b><b class="rj">अस्वीकार</b></div></td>
+                </tr>
+                <tr>
+                  <td><span class="sev" style="background:var(--warn);"></span>नाली का पानी सड़क पर बह रहा है</td>
+                  <td>अनीता सिंह<br><small style="color:var(--app-soft);">सत्यापित · 1 पोस्ट</small></td>
+                  <td>बहराइच</td>
+                  <td>22 मि</td>
+                  <td><div class="act"><b class="ap">स्वीकार</b><b class="rj">अस्वीकार</b></div></td>
+                </tr>
+                <tr>
+                  <td><span class="sev" style="background:var(--breaking);"></span>नाम सहित आरोप — कीवर्ड फ़्लैग</td>
+                  <td>अज्ञात उपयोगकर्ता<br><small style="color:var(--app-soft);">नया खाता · 0 पोस्ट</small></td>
+                  <td>लखनऊ</td>
+                  <td>18 मि</td>
+                  <td><div class="act"><b class="rj">अस्वीकार — मानहानि</b></div></td>
+                </tr>
+                <tr>
+                  <td><span class="sev" style="background:var(--ok);"></span>पार्क में स्ट्रीट लाइट बंद पड़ी हैं</td>
+                  <td>मोहन लाल<br><small style="color:var(--app-soft);">सत्यापित · 9 पोस्ट</small></td>
+                  <td>गोंडा</td>
+                  <td>9 मि</td>
+                  <td><div class="act"><b class="ap">स्वीकार</b><b class="rj">अस्वीकार</b></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:12.5px;color:var(--app-soft);margin:12px 0 0;">
+            The severity stripe is the whole point of this screen — a keyword-flagged defamation risk must
+            read differently from a broken street light before anyone opens it. Rejections carry a canned
+            reason, which becomes the message the user sees and the record the audit log keeps.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">05 — Design system</p>
+    <h2>Why it looks like this</h2>
+    <p class="section-note">
+      The name means "the rising of news" and the tagline is "the first ray of truth." The palette takes
+      that literally: indigo night at the top of the page, dawn light as the accent, and red reserved so
+      strictly for breaking news that its appearance means something.
+    </p>
+
+    <div class="tokens">
+      <div>
+        <h3>Palette</h3>
+        <p class="section-note" style="margin-bottom:16px;">Six values. Red is semantic — it is never used for decoration, only for live breaking news and rejection.</p>
+        <div class="swatches">
+          <div class="sw"><div class="chipc" style="background:#2a2350;"></div><div class="lbl">Indigo<code>#2A2350</code></div></div>
+          <div class="sw"><div class="chipc" style="background:#f7c948;"></div><div class="lbl">First light<code>#F7C948</code></div></div>
+          <div class="sw"><div class="chipc" style="background:#ef8a2b;"></div><div class="lbl">Horizon<code>#EF8A2B</code></div></div>
+          <div class="sw"><div class="chipc" style="background:#c2410c;"></div><div class="lbl">Deep sun<code>#C2410C</code></div></div>
+          <div class="sw"><div class="chipc" style="background:#d61f26;"></div><div class="lbl">Breaking<code>#D61F26</code></div></div>
+          <div class="sw"><div class="chipc" style="background:#faf7f2;"></div><div class="lbl">Paper<code>#FAF7F2</code></div></div>
+        </div>
+      </div>
+
+      <div>
+        <h3>Typography</h3>
+        <p class="section-note" style="margin-bottom:16px;">Devanagari leads every decision. Headlines set in a serif for authority, body in a humanist sans for screen legibility at 16px.</p>
+        <div class="typespec">
+          <div>
+            <div style="font-family:var(--display); font-size:24px; line-height:1.25;">सरयू का जलस्तर बढ़ा</div>
+            <div class="lbl">Headline · Noto Serif Devanagari · 700 · −0.015em</div>
+          </div>
+          <div>
+            <div style="font-size:15px; line-height:1.65; max-width:34ch;">प्रशासन ने नौ राहत शिविर बनाए हैं और NDRF की दो टीमें तैनात की गई हैं।</div>
+            <div class="lbl">Body · Noto Sans Devanagari · 400 · 16px min, 1.65</div>
+          </div>
+          <div style="border-bottom:0;">
+            <div style="font-family:var(--mono); font-size:13px;">9:12 AM · 26 जुलाई 2026</div>
+            <div class="lbl">Data · tabular numerals for times and counts</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3>Non-negotiables</h3>
+        <p class="section-note" style="margin-bottom:16px;">Rules the design enforces because the PRD's targets depend on them.</p>
+        <ul class="rules">
+          <li><i>1</i><span>Every ad container has a <strong>reserved fixed height</strong>. No exceptions — ad CLS is why Indian publishers fail Core Web Vitals.</span></li>
+          <li><i>2</i><span>WhatsApp share is the <strong>largest, left-most</strong> action on every shareable surface.</span></li>
+          <li><i>3</i><span>Body text never drops below <strong>16px</strong>, and the reader can raise it further.</span></li>
+          <li><i>4</i><span><strong>No interstitial</strong> on article open, in the app or on the web.</span></li>
+          <li><i>5</i><span>Red appears <strong>only</strong> for breaking news and moderation rejection.</span></li>
+          <li><i>6</i><span>Every UGC post carries its disclaimer and report button <strong>on the post</strong>, not in a policy page.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">06 — Sequence</p>
+    <h2>What gets designed, and when</h2>
+    <p class="section-note">
+      Design work mapped onto the release phases from §12. The phases are a real sequence — each one
+      depends on the last — so they are numbered.
+    </p>
+    <div class="phases">
+      <div class="phase"><span class="p">Phase 0</span><div><strong>Foundation</strong><span>Design system, Hindi type scale, component library, icon set, both themes</span></div><span class="dur">3 weeks</span></div>
+      <div class="phase"><span class="p">Phase 1</span><div><strong>Editorial core</strong><span>Article page, home feed, section listings, city picker, search, author pages</span></div><span class="dur">4 weeks</span></div>
+      <div class="phase"><span class="p">Phase 2</span><div><strong>Web launch</strong><span>Responsive breakpoints, ad slot specs, Discover image ratios, app-install banner</span></div><span class="dur">2 weeks</span></div>
+      <div class="phase"><span class="p">Phase 3</span><div><strong>App</strong><span>Native tab bar, offline and empty states, push permission flow, bookmarks</span></div><span class="dur">4 weeks</span></div>
+      <div class="phase"><span class="p">Phase 4</span><div><strong>Differentiators</strong><span>शॉर्ट खबरें, पब्लिक रिपोर्ट + moderation queue, राशिफल, जॉब्स, legal pages</span></div><span class="dur">4 weeks</span></div>
+      <div class="phase"><span class="p">Phase 5</span><div><strong>Hardening</strong><span>Performance passes, accessibility audit, English layer, iOS review</span></div><span class="dur">3 weeks</span></div>
+      <div class="phase" style="border-bottom:1px solid var(--border);"><span class="p">Total</span><div><strong>To v1</strong><span>Web-only MVP possible at Phase 2 — nine weeks, with शॉर्ट खबरें included</span></div><span class="dur">~20 weeks</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>
+      Newsodaya — UI design direction, drawn from PRD v1.0 (29 July 2026). Screens are interactive mockups
+      built in HTML; images are placeholders at their specified aspect ratios. Section references point back
+      to the PRD.
+    </p>
+    <p class="ref">Open questions still blocking design sign-off: Q1 launch city · Q4 horoscope source · Q5 login method · Q10 scope of the English layer.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.tabbar button');
+  var panes = document.querySelectorAll('.pane');
+  var notes = document.querySelectorAll('.note');
+  var scroller = document.querySelector('.phone-body');
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var id = tab.getAttribute('data-pane');
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
+      panes.forEach(function (p) { p.classList.toggle('on', p.id === id); });
+      notes.forEach(function (n) { n.classList.toggle('on', n.getAttribute('data-note') === id); });
+      if (scroller) { scroller.scrollTop = 0; }
+    });
+  });
+
+  var headlines = [
+    'गोंडा में तेज़ बारिश से सरयू का जलस्तर बढ़ा',
+    'यूपी बोर्ड रिज़ल्ट आज दोपहर 12 बजे जारी होगा',
+    'बहराइच हाइवे पर छह घंटे जाम के बाद यातायात सामान्य',
+    'पंचायत चुनाव की तारीख़ घोषित, अधिसूचना कल'
+  ];
+  var el = document.getElementById('ticker');
+  var i = 0;
+  if (el && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(function () {
+      i = (i + 1) % headlines.length;
+      el.textContent = headlines[i];
+    }, 4000);
+  }
+
+  document.querySelectorAll('.zodiac .sign').forEach(function (s) {
+    s.addEventListener('click', function () {
+      document.querySelectorAll('.zodiac .sign').forEach(function (x) { x.classList.remove('sel'); });
+      s.classList.add('sel');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
