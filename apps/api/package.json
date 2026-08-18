@@ -11,7 +11,8 @@
     "test": "vitest run",
     "db:generate": "drizzle-kit generate && node scripts/patch-migration.mjs",
     "db:migrate": "node scripts/patch-migration.mjs && drizzle-kit migrate && node --env-file=.env scripts/verify-migration.mjs",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "test:e2e": "node test/auth-flow.mjs && node test/content-flow.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.6",

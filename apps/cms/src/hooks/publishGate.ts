@@ -21,7 +21,13 @@ export const publishGate: CollectionBeforeChangeHook = async ({
   originalDoc,
   operation,
 }) => {
-  const roles = ((req.user as { roles?: Role[] } | null)?.roles ?? []) as Role[]
+  // No user means this is trusted server code -- a seed, a migration, or a
+  // scheduled job going through Payload's Local API. It cannot be an
+  // unauthenticated HTTP request: `access.create: isStaff` rejects those
+  // before any hook runs, so there is nothing to gate here.
+  if (!req.user) return data
+
+  const roles = ((req.user as { roles?: Role[] }).roles ?? []) as Role[]
   const privileged = roles.includes('admin') || roles.includes('editor')
   if (privileged) return data
 

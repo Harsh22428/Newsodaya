@@ -225,6 +225,16 @@ export interface Cursor {
   i: number
   /** Optional score, for the ranked home feed. */
   s?: number
+  /**
+   * Reference time the score was computed against, for ranked feeds.
+   *
+   * The home-feed score has a recency term, so scores computed against now()
+   * drift downward between requests. That breaks the keyset boundary: a row
+   * that scored exactly S on page 1 scores S-epsilon by page 2 and satisfies
+   * "score < S" again, so it appears twice. Pinning the reference time for the
+   * whole scroll makes the sort key stable.
+   */
+  r?: string
 }
 
 export const encodeCursor = (c: Cursor): string =>

@@ -126,8 +126,8 @@ export class ArticlesController {
       href: `/${row.sectionSlug ?? 'news'}/${row.slug ?? ''}-${row.id}`,
       title: row.title ?? '',
       standfirst: row.standfirst,
-      // Lexical rich-text JSON, rendered server-side by the web app.
-      body: row.body ? safeJson(row.body) : null,
+      // Lexical rich-text, already an object -- the column is jsonb.
+      body: row.body ?? null,
       heroImage: row.mediaUrl
         ? {
             url: row.mediaUrl,
@@ -425,15 +425,6 @@ export class ArticlesController {
       .limit(20)
 
     return { author: a, articles: recent.map((r) => this.feed.toCard(r)) }
-  }
-}
-
-/** Payload stores rich text as a JSON string column; callers want the object. */
-function safeJson(value: string): unknown {
-  try {
-    return JSON.parse(value)
-  } catch {
-    return null
   }
 }
 

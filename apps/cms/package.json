@@ -15,7 +15,8 @@
     "db:migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "db:migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/index.ts",
-    "seed:geo": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/geo.ts"
+    "seed:geo": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/geo.ts",
+    "seed:demo": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/demo.ts"
   },
   "dependencies": {
     "@newsodaya/types": "workspace:*",

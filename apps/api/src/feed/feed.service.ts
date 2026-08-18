@@ -146,20 +146,37 @@ export class FeedService {
       stateId = c?.stateId ?? null
     }
 
+    const cur = decodeCursor(opts.cursor)
+
+    /**
+     * Reference time the recency term is measured from.
+     *
+     * It has to be pinned for the whole scroll rather than re-read as now() on
+     * every page. Scores drift downward with real time, so a row that scored
+     * exactly S on page 1 scores slightly less by page 2, satisfies the
+     * "score < S" boundary again, and comes back a second time. Carrying the
+     * reference in the cursor freezes the ranking for that reader's session.
+     */
+    const refTime = cur?.r ?? new Date().toISOString()
+
+    // Cast to double precision explicitly. Without it Postgres types the
+    // expression as numeric, while the cursor value round-trips through JSON
+    // as a JS double -- and numeric vs double comparison is not exact, so the
+    // "score = s" half of the keyset boundary silently never matches and the
+    // boundary row is returned twice.
     const score = sql<number>`(
       100 * (CASE WHEN ${articles.isBreaking} THEN 1 ELSE 0 END)
       + 60 * (CASE WHEN ${cityId ?? -1}::int  = ${articles.cityId}  THEN 1 ELSE 0 END)
       + 30 * (CASE WHEN ${stateId ?? -1}::int = ${articles.stateId} THEN 1 ELSE 0 END)
       + 15 * (CASE WHEN ${articles.isEditorPick} THEN 1 ELSE 0 END)
-      - 5  * (EXTRACT(EPOCH FROM (now() - ${articles.publishedAt})) / 3600.0)
-    )`
-
-    const cur = decodeCursor(opts.cursor)
-    // Keyset on (score, id): score is the sort key and id breaks ties, so a
-    // page boundary can never repeat or skip a row even as new stories land.
+      - 5  * (EXTRACT(EPOCH FROM (${refTime}::timestamptz - ${articles.publishedAt})) / 3600.0)
+    )::double precision`
+    // Keyset on (score, id) as a row comparison, which gives exact
+    // lexicographic ordering in one expression rather than an OR pair that has
+    // to get the tie case right by hand.
     const after =
       cur?.s !== undefined
-        ? sql`(${score} < ${cur.s} OR (${score} = ${cur.s} AND ${articles.id} < ${cur.i}))`
+        ? sql`(${score}, ${articles.id}) < (${cur.s}::double precision, ${cur.i}::int)`
         : undefined
 
     // Select the score alongside the row so the cursor can be built without a
@@ -188,6 +205,7 @@ export class FeedService {
                 t: (last.publishedAt ?? new Date()).toISOString(),
                 i: last.id,
                 s: Number(last.score),
+                r: refTime,
               })
             : null,
         count: page.length,

@@ -18,10 +18,10 @@ import {
   boolean,
   doublePrecision,
   integer,
+  jsonb,
   numeric,
   pgSchema,
   serial,
-  text,
   timestamp,
   varchar,
 } from 'drizzle-orm/pg-core'
@@ -49,7 +49,8 @@ export const articles = payload.table('articles', {
   seoDescription: varchar('seo_description'),
   canonicalUrl: varchar('canonical_url'),
   createdById: integer('created_by_id'),
-  body: text('body'),
+  /** Lexical rich-text. jsonb, so the driver hands back a parsed object. */
+  body: jsonb('body'),
   updatedAt: timestamp('updated_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }),
   /** Payload's draft/published flag. Only ever 'published' for public reads. */
@@ -205,7 +206,7 @@ export const pages = payload.table('pages', {
   title: varchar('title'),
   slug: varchar('slug'),
   language: varchar('language'),
-  body: text('body'),
+  body: jsonb('body'),
   showInFooter: boolean('show_in_footer'),
   status: varchar('_status'),
 })

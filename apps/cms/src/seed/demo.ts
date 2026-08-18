@@ -1,0 +1,317 @@
+/**
+ * Demo content, for development only.
+ *
+ *   pnpm --filter @newsodaya/cms seed:demo
+ *
+ * Enough real-shaped Hindi copy to exercise the whole chain: breaking box,
+ * lead story, city feed, section feed, short news, horoscope, public reports.
+ * Deliberately NOT wired into the production seed -- ADSENSE §3.4 is explicit
+ * that placeholder content on a live site is a rejection risk.
+ */
+import 'dotenv/config'
+import { getPayload } from 'payload'
+import config from '../payload.config'
+
+const hoursAgo = (h: number) => new Date(Date.now() - h * 3600_000).toISOString()
+
+const richText = (paras: string[]) => ({
+  root: {
+    type: 'root',
+    format: '' as const,
+    indent: 0,
+    version: 1,
+    direction: 'ltr' as const,
+    children: paras.map((text) => ({
+      type: 'paragraph',
+      format: '' as const,
+      indent: 0,
+      version: 1,
+      direction: 'ltr' as const,
+      children: [
+        { type: 'text', text, format: 0, style: '', detail: 0, mode: 'normal', version: 1 },
+      ],
+    })),
+  },
+})
+
+const ARTICLES = [
+  {
+    title: 'सरयू का जलस्तर बढ़ा, गोंडा के 14 गाँवों में बाढ़ का पानी घुसा',
+    slug: 'saryu-jalstar-gonda-badh',
+    standfirst:
+      'प्रशासन ने नौ राहत शिविर बनाए, NDRF की दो टीमें तैनात। 600 से ज़्यादा लोग सुरक्षित स्थानों पर पहुँचाए गए।',
+    section: 'news',
+    city: 'gonda',
+    isBreaking: true,
+    isEditorPick: true,
+    hours: 0.3,
+    body: [
+      'गोंडा। सरयू नदी का जलस्तर खतरे के निशान से 40 सेंटीमीटर ऊपर पहुँच गया है, जिससे जिले के 14 गाँवों में बाढ़ का पानी घुस गया है।',
+      'जिलाधिकारी ने बताया कि नौ राहत शिविर बनाए गए हैं और NDRF की दो टीमें तैनात की गई हैं। अब तक 600 से अधिक लोगों को सुरक्षित स्थानों पर पहुँचाया जा चुका है।',
+      'तरबगंज और करनैलगंज तहसील के गाँव सबसे ज़्यादा प्रभावित हैं। ग्रामीणों का कहना है कि पिछले तीन दिन से लगातार पानी बढ़ रहा है।',
+    ],
+  },
+  {
+    title: 'यूपी पुलिस भर्ती: 4,300 पदों पर आवेदन 20 अगस्त तक',
+    slug: 'up-police-bharti-4300-pad',
+    standfirst: 'ऑनलाइन आवेदन की अंतिम तिथि 20 अगस्त। शारीरिक परीक्षा सितंबर में प्रस्तावित।',
+    section: 'jobs',
+    city: 'lucknow',
+    isBreaking: true,
+    hours: 2,
+    body: [
+      'लखनऊ। उत्तर प्रदेश पुलिस भर्ती एवं प्रोन्नति बोर्ड ने 4,300 पदों पर भर्ती के लिए अधिसूचना जारी की है।',
+      'अभ्यर्थी 20 अगस्त तक ऑनलाइन आवेदन कर सकते हैं। शारीरिक दक्षता परीक्षा सितंबर में प्रस्तावित है।',
+    ],
+  },
+  {
+    title: 'नगर पालिका ने 42 वार्डों में विशेष सफाई अभियान शुरू किया',
+    slug: 'nagar-palika-safai-abhiyan-42-ward',
+    standfirst: 'मानसून को देखते हुए नालों की सफाई और फॉगिंग पर ज़ोर।',
+    section: 'news',
+    city: 'gonda',
+    hours: 1,
+    body: [
+      'गोंडा। नगर पालिका परिषद ने शहर के सभी 42 वार्डों में विशेष सफाई अभियान शुरू किया है।',
+      'अधिशासी अधिकारी ने बताया कि मानसून को देखते हुए नालों की सफाई और नियमित फॉगिंग पर विशेष ज़ोर दिया जा रहा है।',
+    ],
+  },
+  {
+    title: 'देवीपाटन मंदिर में सावन का पहला सोमवार, भारी भीड़',
+    slug: 'devipatan-mandir-sawan-somwar',
+    standfirst: 'सुबह चार बजे से ही श्रद्धालुओं की कतार, सुरक्षा के कड़े इंतज़ाम।',
+    section: 'adhyatm',
+    city: 'balrampur',
+    hours: 3,
+    body: [
+      'बलरामपुर। देवीपाटन शक्तिपीठ में सावन के पहले सोमवार को श्रद्धालुओं की भारी भीड़ उमड़ी।',
+      'सुबह चार बजे से ही मंदिर के बाहर श्रद्धालुओं की लंबी कतार लगी रही। प्रशासन ने सुरक्षा के कड़े इंतज़ाम किए हैं।',
+    ],
+  },
+  {
+    title: 'बहराइच हाइवे पर छह घंटे जाम, सैकड़ों वाहन फँसे',
+    slug: 'bahraich-highway-jam-chah-ghante',
+    standfirst: 'ट्रक पलटने से लगा जाम, देर रात यातायात बहाल।',
+    section: 'crime',
+    city: 'bahraich',
+    isBreaking: true,
+    hours: 5,
+    body: [
+      'बहराइच। नेशनल हाइवे पर एक ट्रक पलटने से करीब छह घंटे तक जाम लगा रहा।',
+      'देर रात क्रेन की मदद से ट्रक हटाया गया, जिसके बाद यातायात सामान्य हुआ।',
+    ],
+  },
+  {
+    title: 'गेहूँ ख़रीद का भुगतान शुरू, किसानों के खाते में सीधे पैसा',
+    slug: 'gehun-kharid-bhugtan-shuru',
+    standfirst: 'जिले के 12 हज़ार किसानों को मिलेगा लाभ।',
+    section: 'news',
+    city: 'gonda',
+    isBreaking: true,
+    hours: 7,
+    body: [
+      'गोंडा। गेहूँ ख़रीद का भुगतान शुरू हो गया है। किसानों के खाते में सीधे पैसा भेजा जा रहा है।',
+      'जिला विपणन अधिकारी के अनुसार जिले के करीब 12 हज़ार किसानों को इसका लाभ मिलेगा।',
+    ],
+  },
+  {
+    title: 'यूपी बोर्ड रिज़ल्ट आज दोपहर 12 बजे घोषित होगा',
+    slug: 'up-board-result-aaj-12-baje',
+    standfirst: 'हाईस्कूल और इंटरमीडिएट दोनों के नतीजे एक साथ।',
+    section: 'news',
+    city: 'lucknow',
+    isBreaking: true,
+    hours: 9,
+    body: [
+      'लखनऊ। उत्तर प्रदेश माध्यमिक शिक्षा परिषद हाईस्कूल और इंटरमीडिएट के नतीजे आज दोपहर 12 बजे घोषित करेगा।',
+    ],
+  },
+  {
+    title: 'जिला अस्पताल में डेंगू वार्ड तैयार, 30 बेड आरक्षित',
+    slug: 'jila-aspatal-dengue-ward-taiyar',
+    standfirst: 'मच्छरजनित बीमारियों को लेकर स्वास्थ्य विभाग सतर्क।',
+    section: 'health',
+    city: 'gonda',
+    isBreaking: true,
+    hours: 11,
+    body: [
+      'गोंडा। जिला अस्पताल में डेंगू वार्ड तैयार कर लिया गया है, जिसमें 30 बेड आरक्षित किए गए हैं।',
+    ],
+  },
+]
+
+const SHORT_NEWS = [
+  { text: 'गोंडा के 14 गाँवों में सरयू का पानी घुसा, नौ राहत शिविर बनाए गए।', city: 'gonda', h: 0.5 },
+  { text: 'यूपी बोर्ड रिज़ल्ट आज दोपहर 12 बजे घोषित किया जाएगा।', city: 'lucknow', h: 1.5 },
+  { text: 'बहराइच हाइवे पर छह घंटे जाम के बाद यातायात बहाल।', city: 'bahraich', h: 2.5 },
+  { text: 'गेहूँ ख़रीद का भुगतान शुरू, किसानों के खाते में सीधे पैसा भेजा जा रहा है।', city: 'gonda', h: 3.5 },
+  {
+    text: 'संपादकीय: बाढ़ राहत में देरी हर साल दोहराई जाने वाली चूक है। तैयारी जून में होनी चाहिए, अगस्त में नहीं।',
+    city: 'gonda',
+    h: 4.5,
+    editorial: true,
+  },
+  { text: 'देवीपाटन मंदिर में सावन के पहले सोमवार पर भारी भीड़ उमड़ी।', city: 'balrampur', h: 5.5 },
+]
+
+const SIGNS = [
+  ['aries', 'रुका काम गति पकड़ेगा। दोपहर बाद कोई शुभ समाचार मिल सकता है।', 'लाल', '9'],
+  ['taurus', 'खर्च पर नियंत्रण रखें। परिवार के साथ समय बिताने का योग है।', 'सफ़ेद', '6'],
+  ['gemini', 'यात्रा का योग है। नए संपर्क लाभदायक सिद्ध होंगे।', 'हरा', '5'],
+  ['cancer', 'स्वास्थ्य का ध्यान रखें। कार्यक्षेत्र में सराहना मिलेगी।', 'चाँदी', '2'],
+  ['leo', 'आत्मविश्वास बढ़ेगा। रुके धन की प्राप्ति के योग हैं।', 'सुनहरा', '1'],
+  ['virgo', 'व्यवस्थित रहें। किसी पुराने मित्र से भेंट संभव है।', 'नीला', '5'],
+  ['libra', 'संतुलन बनाए रखें। साझेदारी में लाभ के संकेत।', 'गुलाबी', '6'],
+  ['scorpio', 'धैर्य रखें। कोई गुप्त बात सामने आ सकती है।', 'मैरून', '9'],
+  ['sagittarius', 'शिक्षा के क्षेत्र में सफलता। लंबी यात्रा का योग।', 'पीला', '3'],
+  ['capricorn', 'मेहनत रंग लाएगी। वरिष्ठों का सहयोग मिलेगा।', 'काला', '8'],
+  ['aquarius', 'नए विचार फलदायी होंगे। मित्रों से सहयोग मिलेगा।', 'आसमानी', '4'],
+  ['pisces', 'भावनाओं पर नियंत्रण रखें। आध्यात्मिक रुचि बढ़ेगी।', 'समुद्री हरा', '7'],
+] as const
+
+async function main() {
+  const payload = await getPayload({ config })
+  const log = (m: string) => payload.logger.info(`[demo] ${m}`)
+
+  const findId = async (collection: string, slug: string) => {
+    const r = await payload.find({ collection: collection as never, where: { slug: { equals: slug } }, limit: 1, depth: 0 })
+    return r.docs[0]?.id ?? null
+  }
+
+  // --- author ----------------------------------------------------------
+  let authorId = await findId('authors', 'ramesh-kumar-verma')
+  if (!authorId) {
+    const gondaId = await findId('cities', 'gonda')
+    const doc = await payload.create({
+      collection: 'authors',
+      data: {
+        displayName: 'रमेश कुमार वर्मा',
+        slug: 'ramesh-kumar-verma',
+        designation: 'जिला संवाददाता, गोंडा',
+        bio_hi:
+          'रमेश कुमार वर्मा पिछले बारह वर्षों से गोंडा और आसपास के जिलों से रिपोर्टिंग कर रहे हैं। ग्रामीण विकास, कृषि और स्थानीय प्रशासन उनके प्रमुख विषय हैं।',
+        bio_en:
+          'Ramesh Kumar Verma has reported from Gonda and neighbouring districts for twelve years, covering rural development, agriculture and local administration.',
+        ...(gondaId ? { city: gondaId } : {}),
+      } as never,
+    })
+    authorId = doc.id
+    log('created author')
+  }
+
+  // --- tags ------------------------------------------------------------
+  const TAGS = [
+    { slug: 'monsoon-satra', name_hi: 'मानसून सत्र', name_en: 'Monsoon Session' },
+    { slug: 'chunav', name_hi: 'चुनाव', name_en: 'Elections' },
+    { slug: 'saryu-badh', name_hi: 'सरयू बाढ़', name_en: 'Saryu Floods' },
+    { slug: 'up-police', name_hi: 'यूपी पुलिस', name_en: 'UP Police' },
+  ]
+  for (const [i, t] of TAGS.entries()) {
+    if (!(await findId('tags', t.slug))) {
+      await payload.create({
+        collection: 'tags',
+        data: { ...t, isTrending: true, trendingRank: i + 1 } as never,
+      })
+    }
+  }
+  log(`tags: ${TAGS.length} ensured`)
+
+  // --- articles --------------------------------------------------------
+  let created = 0
+  for (const a of ARTICLES) {
+    if (await findId('articles', a.slug)) continue
+    const sectionId = await findId('sections', a.section)
+    const cityId = await findId('cities', a.city)
+    let stateId: number | string | null = null
+    let districtId: number | string | null = null
+    if (cityId) {
+      const c = await payload.findByID({ collection: 'cities', id: cityId, depth: 0 })
+      stateId = (c as { state?: number }).state ?? null
+      districtId = (c as { district?: number }).district ?? null
+    }
+
+    await payload.create({
+      collection: 'articles',
+      data: {
+        title: a.title,
+        slug: a.slug,
+        standfirst: a.standfirst,
+        body: richText(a.body),
+        language: 'hi',
+        ...(sectionId ? { section: sectionId } : {}),
+        ...(authorId ? { author: authorId } : {}),
+        ...(cityId ? { city: cityId } : {}),
+        ...(stateId ? { state: stateId } : {}),
+        ...(districtId ? { district: districtId } : {}),
+        isBreaking: a.isBreaking ?? false,
+        isEditorPick: a.isEditorPick ?? false,
+        publishedAt: hoursAgo(a.hours),
+        _status: 'published',
+      } as never,
+    })
+    created++
+  }
+  log(`articles: ${created} created, ${ARTICLES.length - created} already present`)
+
+  // --- short news ------------------------------------------------------
+  created = 0
+  for (const s of SHORT_NEWS) {
+    const existing = await payload.find({
+      collection: 'short-news',
+      where: { text: { equals: s.text } },
+      limit: 1,
+    })
+    if (existing.totalDocs) continue
+    const cityId = await findId('cities', s.city)
+    await payload.create({
+      collection: 'short-news',
+      data: {
+        text: s.text,
+        language: 'hi',
+        ...(cityId ? { city: cityId } : {}),
+        ...(authorId ? { author: authorId } : {}),
+        isEditorial: s.editorial ?? false,
+        publishedAt: hoursAgo(s.h),
+      } as never,
+    })
+    created++
+  }
+  log(`short news: ${created} created, ${SHORT_NEWS.length - created} already present`)
+
+  // --- horoscope -------------------------------------------------------
+  const today = new Date().toISOString().slice(0, 10)
+  created = 0
+  for (const [sign, text, colour, num] of SIGNS) {
+    const existing = await payload.find({
+      collection: 'horoscope',
+      where: { and: [{ sign: { equals: sign } }, { date: { equals: today } }] },
+      limit: 1,
+    })
+    if (existing.totalDocs) continue
+    await payload.create({
+      collection: 'horoscope',
+      data: {
+        sign,
+        date: today,
+        language: 'hi',
+        text,
+        love: 'साथी के साथ तालमेल अच्छा रहेगा।',
+        career: 'कार्यक्षेत्र में प्रगति के संकेत।',
+        health: 'खानपान का ध्यान रखें।',
+        luckyColor: colour,
+        luckyNumber: num,
+        direction: 'उत्तर',
+      } as never,
+    })
+    created++
+  }
+  log(`horoscope: ${created} created for ${today}`)
+
+  log('done')
+  process.exit(0)
+}
+
+main().catch((err) => {
+  console.error('[demo] failed:', err)
+  process.exit(1)
+})
