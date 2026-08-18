@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { LanguageSchema } from './common'
+import { LanguageSchema } from './common.js'
 
 /**
  * Indian mobile numbers. Stored E.164 (+91XXXXXXXXXX); accepted with or

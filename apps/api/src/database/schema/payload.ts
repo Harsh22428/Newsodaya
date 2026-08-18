@@ -1,0 +1,253 @@
+/**
+ * Read-models for Payload-owned tables.
+ *
+ * These are hand-written to match the columns Payload generates. They exist so
+ * NestJS can query articles, sections and geo with Drizzle instead of going
+ * over HTTP to the CMS on every feed request.
+ *
+ * THEY WILL DRIFT. Adding a field to a Payload collection changes the real
+ * table and nothing here. The guard is the schema-drift test
+ * (src/database/schema-drift.spec.ts), which SELECTs every column named below
+ * and fails CI when one disappears. That is cheaper than generating these and
+ * more honest than assuming they stay correct.
+ *
+ * Everything here is read-only except the narrow writes the Postgres grants
+ * allow: articles.view_count, and inserts into public_reports.
+ */
+import {
+  boolean,
+  doublePrecision,
+  integer,
+  numeric,
+  pgSchema,
+  serial,
+  text,
+  timestamp,
+  varchar,
+} from 'drizzle-orm/pg-core'
+
+export const payload = pgSchema('payload')
+
+export const articles = payload.table('articles', {
+  id: serial('id').primaryKey(),
+  title: varchar('title'),
+  slug: varchar('slug'),
+  standfirst: varchar('standfirst'),
+  heroImageId: integer('hero_image_id'),
+  sectionId: integer('section_id'),
+  authorId: integer('author_id'),
+  stateId: integer('state_id'),
+  districtId: integer('district_id'),
+  cityId: integer('city_id'),
+  language: varchar('language'),
+  translationOfId: integer('translation_of_id'),
+  isBreaking: boolean('is_breaking'),
+  isEditorPick: boolean('is_editor_pick'),
+  publishedAt: timestamp('published_at', { withTimezone: true }),
+  viewCount: numeric('view_count'),
+  seoTitle: varchar('seo_title'),
+  seoDescription: varchar('seo_description'),
+  canonicalUrl: varchar('canonical_url'),
+  createdById: integer('created_by_id'),
+  body: text('body'),
+  updatedAt: timestamp('updated_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }),
+  /** Payload's draft/published flag. Only ever 'published' for public reads. */
+  status: varchar('_status'),
+})
+
+export const shortNews = payload.table('short_news', {
+  id: serial('id').primaryKey(),
+  text: varchar('text'),
+  imageId: integer('image_id'),
+  sectionId: integer('section_id'),
+  authorId: integer('author_id'),
+  stateId: integer('state_id'),
+  districtId: integer('district_id'),
+  cityId: integer('city_id'),
+  language: varchar('language'),
+  isEditorial: boolean('is_editorial'),
+  publishedAt: timestamp('published_at', { withTimezone: true }),
+  createdById: integer('created_by_id'),
+  updatedAt: timestamp('updated_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }),
+})
+
+export const sections = payload.table('sections', {
+  id: serial('id').primaryKey(),
+  nameHi: varchar('name_hi'),
+  nameEn: varchar('name_en'),
+  slug: varchar('slug'),
+  parentId: integer('parent_id'),
+  sortOrder: numeric('sort_order'),
+  isInBottomNav: boolean('is_in_bottom_nav'),
+  isInTopNav: boolean('is_in_top_nav'),
+  description: varchar('description'),
+})
+
+export const tags = payload.table('tags', {
+  id: serial('id').primaryKey(),
+  nameHi: varchar('name_hi'),
+  nameEn: varchar('name_en'),
+  slug: varchar('slug'),
+  isTrending: boolean('is_trending'),
+  trendingRank: numeric('trending_rank'),
+})
+
+export const authors = payload.table('authors', {
+  id: serial('id').primaryKey(),
+  displayName: varchar('display_name'),
+  slug: varchar('slug'),
+  photoId: integer('photo_id'),
+  designation: varchar('designation'),
+  bioHi: varchar('bio_hi'),
+  bioEn: varchar('bio_en'),
+  cityId: integer('city_id'),
+  userId: integer('user_id'),
+})
+
+export const media = payload.table('media', {
+  id: serial('id').primaryKey(),
+  altHi: varchar('alt_hi'),
+  altEn: varchar('alt_en'),
+  credit: varchar('credit'),
+  url: varchar('url'),
+  filename: varchar('filename'),
+  mimeType: varchar('mime_type'),
+  filesize: numeric('filesize'),
+  width: numeric('width'),
+  height: numeric('height'),
+  // Payload flattens image sizes into sizes_<name>_<prop> columns rather than
+  // a JSON blob, which is why ARCHITECTURE.md §4's `variants_json` was dropped.
+  sizesOgUrl: varchar('sizes_og_url'),
+  sizesW16x9Url: varchar('sizes_w16x9_url'),
+  sizesW4x3Url: varchar('sizes_w4x3_url'),
+  sizesW1x1Url: varchar('sizes_w1x1_url'),
+  sizesCardUrl: varchar('sizes_card_url'),
+  sizesThumbUrl: varchar('sizes_thumb_url'),
+})
+
+export const states = payload.table('states', {
+  id: serial('id').primaryKey(),
+  nameHi: varchar('name_hi'),
+  nameEn: varchar('name_en'),
+  slug: varchar('slug'),
+  lgdCode: numeric('lgd_code'),
+  isUnionTerritory: boolean('is_union_territory'),
+})
+
+export const districts = payload.table('districts', {
+  id: serial('id').primaryKey(),
+  nameHi: varchar('name_hi'),
+  nameEn: varchar('name_en'),
+  slug: varchar('slug'),
+  lgdCode: numeric('lgd_code'),
+  stateId: integer('state_id'),
+})
+
+export const cities = payload.table('cities', {
+  id: serial('id').primaryKey(),
+  nameHi: varchar('name_hi'),
+  nameEn: varchar('name_en'),
+  slug: varchar('slug'),
+  lgdCode: numeric('lgd_code'),
+  districtId: integer('district_id'),
+  stateId: integer('state_id'),
+  lat: doublePrecision('lat'),
+  lng: doublePrecision('lng'),
+  isPopular: boolean('is_popular'),
+})
+
+export const publicReports = payload.table('public_reports', {
+  id: serial('id').primaryKey(),
+  title: varchar('title'),
+  description: varchar('description'),
+  category: varchar('category'),
+  status: varchar('status'),
+  rejectReason: varchar('reject_reason'),
+  rejectNote: varchar('reject_note'),
+  cityId: integer('city_id'),
+  stateId: integer('state_id'),
+  lat: doublePrecision('lat'),
+  lng: doublePrecision('lng'),
+  expiresAt: timestamp('expires_at', { withTimezone: true }),
+  pinnedByAdmin: boolean('pinned_by_admin'),
+  publishedAt: timestamp('published_at', { withTimezone: true }),
+  authorUserId: varchar('author_user_id'),
+  authorName: varchar('author_name'),
+  authorPhone: varchar('author_phone'),
+  createdIp: varchar('created_ip'),
+  createdDevice: varchar('created_device'),
+  moderatedById: integer('moderated_by_id'),
+  moderatedAt: timestamp('moderated_at', { withTimezone: true }),
+  viewCount: numeric('view_count'),
+  metooCount: numeric('metoo_count'),
+  createdAt: timestamp('created_at', { withTimezone: true }),
+  updatedAt: timestamp('updated_at', { withTimezone: true }),
+})
+
+export const horoscope = payload.table('horoscope', {
+  id: serial('id').primaryKey(),
+  sign: varchar('sign'),
+  date: timestamp('date', { withTimezone: true }),
+  language: varchar('language'),
+  text: varchar('text'),
+  love: varchar('love'),
+  career: varchar('career'),
+  health: varchar('health'),
+  luckyColor: varchar('lucky_color'),
+  luckyNumber: varchar('lucky_number'),
+  direction: varchar('direction'),
+})
+
+export const pages = payload.table('pages', {
+  id: serial('id').primaryKey(),
+  title: varchar('title'),
+  slug: varchar('slug'),
+  language: varchar('language'),
+  body: text('body'),
+  showInFooter: boolean('show_in_footer'),
+  status: varchar('_status'),
+})
+
+/** Payload's polymorphic join table -- replaces ARCHITECTURE.md's article_tag. */
+export const articlesRels = payload.table('articles_rels', {
+  id: serial('id').primaryKey(),
+  order: integer('order'),
+  parentId: integer('parent_id'),
+  path: varchar('path'),
+  tagsId: integer('tags_id'),
+})
+
+export const siteConfig = payload.table('site_config', {
+  id: serial('id').primaryKey(),
+  adsTxt: varchar('ads_txt'),
+  adsEnabled: boolean('ads_enabled'),
+  adsensePublisherId: varchar('adsense_publisher_id'),
+  minAppVersion: varchar('min_app_version'),
+  appStoreUrl: varchar('app_store_url'),
+  playStoreUrl: varchar('play_store_url'),
+  ugcDisclaimer: varchar('ugc_disclaimer'),
+  grievanceOfficerName: varchar('grievance_officer_name'),
+  grievanceOfficerEmail: varchar('grievance_officer_email'),
+  grievanceOfficerPhone: varchar('grievance_officer_phone'),
+  grievanceOfficerAddress: varchar('grievance_officer_address'),
+  leadStoryId: integer('lead_story_id'),
+})
+
+export const payloadSchema = {
+  articles,
+  articlesRels,
+  shortNews,
+  sections,
+  tags,
+  authors,
+  media,
+  states,
+  districts,
+  cities,
+  publicReports,
+  horoscope,
+  pages,
+  siteConfig,
+}

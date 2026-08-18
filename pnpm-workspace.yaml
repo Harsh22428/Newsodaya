@@ -4,8 +4,10 @@ packages:
 
 # pnpm blocks postinstall scripts by default. sharp silently failing to build
 # is a Payload image-resize failure that only surfaces much later, in a place
-# that looks unrelated.
+# that looks unrelated; argon2 is a native addon that password hashing needs.
 allowBuilds:
   sharp: true
+  argon2: true
   esbuild: true
   "@swc/core": true
+  "@scarf/scarf": false

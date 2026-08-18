@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { SectionRefSchema, TagRefSchema } from './common'
+import { SectionRefSchema, TagRefSchema } from './common.js'
 
 /**
  * /v1/config — everything the clients need to render chrome without a deploy.

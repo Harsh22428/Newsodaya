@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { CityRefSchema, CursorQuerySchema, ImageVariantsSchema } from './common'
+import { CityRefSchema, CursorQuerySchema, ImageVariantsSchema } from './common.js'
 
 export const REPORT_CATEGORIES = ['road', 'water', 'electricity', 'sanitation', 'other'] as const
 export const ReportCategorySchema = z.enum(REPORT_CATEGORIES)

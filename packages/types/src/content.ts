@@ -7,7 +7,7 @@ import {
   LanguageSchema,
   SectionRefSchema,
   TagRefSchema,
-} from './common'
+} from './common.js'
 
 /** Card-shaped article, what feeds return. Never carries the body. */
 export const ArticleCardSchema = z.object({

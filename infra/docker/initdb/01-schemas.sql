@@ -50,3 +50,8 @@ ALTER ROLE newsodaya_api SET search_path = app, payload, public;
 -- Latin queries match.
 CREATE EXTENSION IF NOT EXISTS unaccent;
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
+-- Each role may create its own schema, so a migration run against an EMPTY
+-- database (Cloud SQL, CI) is self-sufficient and does not depend on this
+-- bootstrap script having run first.
+GRANT CREATE ON DATABASE newsodaya TO newsodaya_cms, newsodaya_api;

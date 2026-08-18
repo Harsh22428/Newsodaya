@@ -1,7 +1,4 @@
 {
   "extends": "./base.json",
-  "compilerOptions": {
-    "outDir": "dist",
-    "rootDir": "src"
-  }
+  "compilerOptions": {}
 }

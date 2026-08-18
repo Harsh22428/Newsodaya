@@ -2,7 +2,9 @@
   "extends": "./base.json",
   "compilerOptions": {
     "target": "ES2023",
-    "lib": ["ES2023"],
+    "lib": [
+      "ES2023"
+    ],
     "module": "CommonJS",
     "moduleResolution": "node",
     "isolatedModules": false,
@@ -10,8 +12,6 @@
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "strictPropertyInitialization": false,
-    "outDir": "dist",
-    "rootDir": "src",
     "declaration": false,
     "declarationMap": false
   }

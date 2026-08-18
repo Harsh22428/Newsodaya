@@ -48,3 +48,4 @@ Thumbs.db
 # Next.js AI agent files (generated per-app)
 apps/*/AGENTS.md
 apps/*/CLAUDE.md
+packages/*/dist/
