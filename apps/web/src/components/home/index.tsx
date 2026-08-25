@@ -22,8 +22,15 @@ export function BreakingBox({ items, lang }: { items: BreakingLine[]; lang: Lang
   return (
     <section className="breakingbox" aria-labelledby="breaking-heading">
       <header>
-        <h2 id="breaking-heading">ब्रेकिंग न्यूज़</h2>
-        <span aria-hidden>●</span>
+        <h2 id="breaking-heading" className="flex items-center gap-2">
+          <span className="livedot" aria-hidden />
+          ब्रेकिंग न्यूज़
+        </h2>
+        {/* Count, not a bare bullet. It tells the reader whether the box is
+            worth scanning before they scan it. */}
+        <span className="tabular text-[11px] opacity-90">
+          {items.length > 0 ? `${items.length} लाइव` : 'शांत'}
+        </span>
       </header>
       <ol className="px-1 py-1">
         {rows.map((item, i) => (
@@ -50,27 +57,45 @@ export function BreakingBox({ items, lang }: { items: BreakingLine[]; lang: Lang
   )
 }
 
-/** Full-width hero. `priority` on the image because this is the LCP element. */
+/**
+ * Full-width hero. `priority` on the image because this is the LCP element.
+ *
+ * The section label sits ON the photo rather than above the headline. It is
+ * the only place on the page where an overlay is worth the contrast risk: the
+ * lead is the one story whose "which desk is this from" the reader wants
+ * before they have read a word, and putting it inline would add a fourth
+ * horizontal band between the image and the headline.
+ */
 export function LeadStory({ article, lang }: { article: Card; lang: Lang }) {
+  const section = article.section?.name_hi
+
   return (
     <article>
       <Link href={localePath(article.href, lang)} className="group block">
-        <ArticleImage
-          image={article.heroImage}
-          ratio="16/9"
-          priority
-          sizes="(max-width: 720px) 100vw, 760px"
-        />
-        <h2 className="mt-3 font-display text-2xl leading-snug font-bold tracking-[-0.015em] text-balance group-hover:text-[var(--dawn3)] md:text-3xl">
+        <div className="relative">
+          <ArticleImage
+            image={article.heroImage}
+            ratio="16/9"
+            priority
+            sizes="(max-width: 720px) 100vw, 760px"
+          />
+          {section && (
+            <span className="absolute top-3 left-3 rounded-xs bg-[var(--dawn3)] px-2 py-1 text-xs font-bold tracking-[var(--tracking-label)] text-white uppercase">
+              {section}
+            </span>
+          )}
+        </div>
+        <h2 className="mt-3 font-display text-3xl leading-tight font-bold tracking-[-0.015em] text-balance group-hover:text-[var(--dawn3)] md:text-4xl">
           {article.title}
         </h2>
       </Link>
       {article.standfirst && (
-        <p className="mt-2 line-clamp-2 text-[var(--fg-soft)]">{article.standfirst}</p>
+        <p className="mt-2 line-clamp-2 text-lg text-[var(--fg-soft)]">{article.standfirst}</p>
       )}
-      <div className="mt-2">
+      <div className="mt-2.5">
+        {/* No `section` here -- it is already on the photo above, and the same
+            word twice in 40px of vertical space reads as a bug. */}
         <Kicker
-          section={article.section?.name_hi}
           city={article.city?.name_hi ?? article.city?.name_en}
           author={article.author?.displayName}
           publishedAt={article.publishedAt}
@@ -162,14 +187,20 @@ export function CityPrompt({ lang }: { lang: Lang }) {
   return (
     <Link
       href={localePath('/city', lang)}
-      className="block rounded-lg bg-linear-[135deg,var(--indigo),var(--dawn3)] px-5 py-6 text-white"
+      className="group relative block overflow-hidden rounded-lg bg-linear-[135deg,var(--indigo),var(--dawn3)] px-5 py-6 text-white"
     >
-      <p className="font-display text-xl font-bold">अपना शहर चुनें</p>
-      <p className="mt-1 text-sm opacity-90">
+      {/* A sunrise arc, echoing the सच की पहली किरण tagline. Pure CSS, so it
+          costs nothing and never fails to load. */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -right-10 -bottom-16 h-44 w-44 rounded-full bg-[var(--dawn1)]/25 blur-xl"
+      />
+      <p className="relative font-display text-xl font-bold">अपना शहर चुनें</p>
+      <p className="relative mt-1 text-sm opacity-90">
         अपने शहर और ज़िले की खबरें सबसे ऊपर देखें।
       </p>
-      <span className="mt-3 inline-block rounded-md bg-white/20 px-3 py-1.5 text-sm font-semibold">
-        शहर चुनें ▸
+      <span className="relative mt-3 inline-block rounded-md bg-white/20 px-3 py-1.5 text-sm font-semibold transition-colors group-hover:bg-white/30">
+        शहर चुनें <span aria-hidden>▸</span>
       </span>
     </Link>
   )

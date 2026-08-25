@@ -62,6 +62,19 @@ export default buildConfig({
     meta: {
       titleSuffix: ' — Newsodaya CMS',
     },
+    // `dd/MM/yyyy` is how dates are read in India; Payload defaults to the US
+    // order, which silently makes 04/07 ambiguous on every timestamp.
+    dateFormat: 'dd/MM/yyyy h:mm a',
+    components: {
+      // "आज का डेस्क" work queue, above the stock collection cards.
+      beforeDashboard: ['/components/admin/BeforeDashboard#BeforeDashboard'],
+      beforeLogin: ['/components/admin/BeforeLogin#BeforeLogin'],
+    },
+    importMap: {
+      // Component paths above resolve against src/, not process.cwd(). Without
+      // this, `/components/...` would be looked for at apps/cms/components.
+      baseDir: dirname,
+    },
   },
   collections: [
     Articles,

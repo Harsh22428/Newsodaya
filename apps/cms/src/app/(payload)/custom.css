@@ -1,0 +1,479 @@
+/**
+ * Newsodaya admin theme.
+ *
+ * Payload ships a neutral grey shell. A newsroom desk is used for six hours a
+ * day by people whose first language is Hindi, so this file does three jobs:
+ *
+ *   1. Puts Devanagari on a real Devanagari stack -- Payload's default
+ *      (Inter / system-ui) renders मात्राएँ with a clipped shirorekha at 13px,
+ *      which is why a list of Hindi headlines currently reads as mush.
+ *   2. Repaints the chrome in the Newsodaya palette (paper + dawn) so staff
+ *      can tell at a glance whether they are on the CMS or the live site.
+ *   3. Adds STATE COLOUR where the default shell has none: draft vs published,
+ *      pending vs approved, open vs actioned. Those are the decisions a desk
+ *      editor makes all day and none of them were visible before.
+ *
+ * Everything here is either a CSS custom property Payload already reads, or a
+ * rule scoped to a Payload class. No layout is overridden -- an upgrade that
+ * renames a class degrades to "looks stock", never to "broken".
+ */
+
+/* --------------------------------------------------------------- palette ---
+ * Payload derives its entire surface scale from --color-base-0..1000.
+ * Re-tinting that scale warm (paper, not blue-grey) themes the whole admin in
+ * one move: inputs, cards, borders, tables and popups all follow.
+ */
+:root {
+  --nd-dawn-1: #f7c948;
+  --nd-dawn-2: #ef8a2b;
+  --nd-dawn-3: #c2410c;
+  --nd-indigo: #2a2350;
+  --nd-breaking: #d61f26;
+  --nd-ok: #1f7a4d;
+  --nd-warn: #b26a00;
+
+  --nd-font-body: 'Noto Sans Devanagari', 'Nirmala UI', -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --nd-font-display: 'Noto Serif Devanagari', 'Nirmala UI', Georgia, serif;
+
+  /* Warm base scale. 0 = page, 1000 = text. */
+  --color-base-0: #ffffff;
+  --color-base-50: #faf7f2;
+  --color-base-100: #f4efe7;
+  --color-base-150: #ece5da;
+  --color-base-200: #e3dace;
+  --color-base-250: #d9cfc1;
+  --color-base-300: #cfc4b4;
+  --color-base-350: #bdb0a0;
+  --color-base-400: #a89b8c;
+  --color-base-450: #948779;
+  --color-base-500: #7f7367;
+  --color-base-550: #6b6058;
+  --color-base-600: #584f49;
+  --color-base-650: #4a423d;
+  --color-base-700: #3d3632;
+  --color-base-750: #322c29;
+  --color-base-800: #2a2421;
+  --color-base-850: #221d1b;
+  --color-base-900: #1b1715;
+  --color-base-950: #16121c;
+  --color-base-1000: #100d14;
+
+  /* Payload's semantic accents, re-pointed at the brand. */
+  --color-success-500: var(--nd-ok);
+  --color-warning-500: var(--nd-warn);
+  --color-error-500: var(--nd-breaking);
+}
+
+[data-theme='dark'] {
+  --color-base-0: #16121c;
+  --color-base-50: #1c1626;
+  --color-base-100: #241d2e;
+  --color-base-150: #2c2437;
+  --color-base-200: #342b41;
+  --color-base-250: #3a3147;
+  --color-base-300: #453b53;
+  --color-base-350: #524762;
+  --color-base-400: #635871;
+  --color-base-450: #746982;
+  --color-base-500: #837a8e;
+  --color-base-550: #948b9e;
+  --color-base-600: #a79eb0;
+  --color-base-650: #b6adbf;
+  --color-base-700: #c4bccc;
+  --color-base-750: #d2cbd8;
+  --color-base-800: #ded8e3;
+  --color-base-850: #e8e3ec;
+  --color-base-900: #f0ecf3;
+  --color-base-950: #f3eee9;
+  --color-base-1000: #ffffff;
+}
+
+/* ------------------------------------------------------------ typography ---
+ * The highest-impact rule in this file. Hindi headlines are the content of
+ * nearly every list cell and field in this CMS.
+ */
+html,
+body,
+input,
+textarea,
+select,
+button,
+.payload-richtext {
+  font-family: var(--nd-font-body);
+}
+
+/* Devanagari needs more leading than Latin -- stacked matras collide at 1.4. */
+body {
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+.step-nav,
+.doc-header__title {
+  font-family: var(--nd-font-display);
+  letter-spacing: -0.015em;
+}
+
+/* The editor is where headlines are actually written. Article-scale type here
+   means what the writer sees maps to what the reader gets. */
+.rich-text-lexical .ContentEditable__root,
+.rich-text__editor {
+  font-family: var(--nd-font-body);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.rich-text-lexical h2,
+.rich-text-lexical h3 {
+  font-family: var(--nd-font-display);
+}
+
+/* IDs, slugs and timestamps are scanned, not read. Tabular digits stop them
+   jittering as a list re-sorts. */
+.cell-id,
+.cell-createdAt,
+.cell-updatedAt,
+.cell-publishedAt,
+.cell-slug,
+.cell-expiresAt,
+.cell-date,
+.cell-lastDate {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------- nav --- */
+.nav {
+  border-right: 1px solid var(--theme-elevation-150);
+}
+
+/* Group headings ("Content", "Moderation", "Geo") were near-invisible grey.
+   They are the map of this CMS, so they get eyebrow treatment. */
+.nav-group__toggle,
+.nav-group__label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-500);
+}
+
+.nav__link {
+  border-radius: 6px;
+  padding-block: 7px;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.nav__link:hover {
+  background: var(--theme-elevation-100);
+}
+
+.nav__link.active,
+.nav__link[aria-current='page'] {
+  background: color-mix(in srgb, var(--nd-dawn-3) 12%, transparent);
+  color: var(--nd-dawn-3);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--nd-dawn-3);
+}
+
+/* --------------------------------------------------------------- buttons ---
+ * Publish / Save is the highest-consequence control on the page. It should
+ * read as the brand's action colour, not as generic near-black.
+ */
+.btn--style-primary,
+.btn--style-primary .btn__content {
+  background-color: var(--nd-dawn-3);
+  border-color: var(--nd-dawn-3);
+  color: #fff;
+}
+
+.btn--style-primary:not(.btn--disabled):hover {
+  background-color: color-mix(in srgb, var(--nd-dawn-3) 88%, #000);
+  border-color: color-mix(in srgb, var(--nd-dawn-3) 88%, #000);
+}
+
+.btn--style-secondary:not(.btn--disabled):hover {
+  border-color: var(--nd-dawn-2);
+  color: var(--nd-dawn-3);
+}
+
+a {
+  color: var(--nd-dawn-3);
+}
+
+:focus-visible {
+  outline: 2px solid var(--nd-dawn-2);
+  outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------------- lists ---
+ * Density and hover feedback. A desk editor scans fifty rows looking for one
+ * headline; rows with no hover target make that needlessly hard.
+ */
+.table table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table thead th {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-500);
+  background: var(--theme-elevation-50);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.table tbody tr {
+  transition: background 0.1s ease;
+}
+
+.table tbody tr:hover {
+  background: color-mix(in srgb, var(--nd-dawn-1) 10%, transparent);
+}
+
+/* The title cell is what people aim at. Make it look like the target. */
+.table .cell-title a,
+.table .cell-text a,
+.table .cell-name a,
+.table .cell-displayName a,
+.table .cell-name_hi a,
+.table .cell-name_en a,
+.table .cell-from a,
+.table .cell-reason a,
+.table .cell-sign a {
+  font-weight: 600;
+  color: var(--theme-text);
+}
+
+.table .cell-title a:hover,
+.table .cell-text a:hover,
+.table .cell-name a:hover,
+.table .cell-displayName a:hover,
+.table .cell-name_hi a:hover,
+.table .cell-name_en a:hover,
+.table .cell-from a:hover,
+.table .cell-reason a:hover,
+.table .cell-sign a:hover {
+  color: var(--nd-dawn-3);
+}
+
+/* ---------------------------------------------------------------- status ---
+ * Draft vs published, pending vs approved. Payload renders these as bare
+ * lowercase words; a queue of sixty reports is unreadable that way.
+ */
+.pill,
+.status-cell {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.pill--style-success {
+  background: color-mix(in srgb, var(--nd-ok) 16%, transparent);
+  color: var(--nd-ok);
+}
+
+.pill--style-warning {
+  background: color-mix(in srgb, var(--nd-warn) 18%, transparent);
+  color: var(--nd-warn);
+}
+
+.pill--style-error {
+  background: color-mix(in srgb, var(--nd-breaking) 15%, transparent);
+  color: var(--nd-breaking);
+}
+
+.doc-controls__status {
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------------- cards --- */
+.dashboard__group,
+.card {
+  border-radius: 10px;
+  border-color: var(--theme-elevation-150);
+}
+
+.card {
+  transition: border-color 0.12s ease;
+}
+
+.card:hover {
+  border-color: var(--nd-dawn-2);
+}
+
+.dashboard__label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-500);
+}
+
+/* ----------------------------------------------------------------- login ---
+ * First screen anyone sees. Stock Payload gives a bare form on flat grey.
+ */
+.template-minimal__wrap {
+  background:
+    radial-gradient(
+      1100px 420px at 50% -180px,
+      color-mix(in srgb, var(--nd-dawn-1) 22%, transparent),
+      transparent
+    ),
+    var(--theme-bg);
+}
+
+/* ------------------------------------------------- Newsodaya desk panel ----
+ * Styles for src/components/admin/BeforeDashboard.tsx. Namespaced `nd-` so
+ * nothing here can collide with a Payload class now or after an upgrade.
+ */
+.nd-desk {
+  margin-block-end: 2rem;
+}
+
+.nd-desk__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-block-end: 0.85rem;
+}
+
+.nd-desk__title {
+  font-family: var(--nd-font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.nd-desk__sub {
+  color: var(--theme-elevation-500);
+  font-size: 0.8125rem;
+  margin: 0;
+}
+
+.nd-desk__date {
+  margin-inline-start: auto;
+  font-size: 0.8125rem;
+  color: var(--theme-elevation-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.nd-desk__grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+/* Each tile is a LINK to the pre-filtered list, not just a number. The count
+   says there is work; the link is what lets you start it in one click. */
+.nd-tile {
+  display: block;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 10px;
+  background: var(--theme-elevation-0);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.12s ease,
+    background 0.12s ease;
+}
+
+.nd-tile:hover {
+  border-color: var(--nd-dawn-2);
+  background: var(--theme-elevation-50);
+}
+
+.nd-tile__label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-500);
+}
+
+.nd-tile__value {
+  font-family: var(--nd-font-display);
+  font-size: 2rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  margin-block: 0.35rem 0.15rem;
+}
+
+.nd-tile__hint {
+  font-size: 0.8125rem;
+  color: var(--theme-elevation-500);
+}
+
+/* Urgency, expressed once. A tile only takes colour when it needs a human. */
+.nd-tile--attention {
+  border-color: color-mix(in srgb, var(--nd-warn) 45%, transparent);
+  background: color-mix(in srgb, var(--nd-warn) 7%, var(--theme-elevation-0));
+}
+
+.nd-tile--attention .nd-tile__value {
+  color: var(--nd-warn);
+}
+
+.nd-tile--urgent {
+  border-color: color-mix(in srgb, var(--nd-breaking) 50%, transparent);
+  background: color-mix(in srgb, var(--nd-breaking) 8%, var(--theme-elevation-0));
+}
+
+.nd-tile--urgent .nd-tile__value {
+  color: var(--nd-breaking);
+}
+
+.nd-tile--clear .nd-tile__value {
+  color: var(--nd-ok);
+}
+
+.nd-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.nd-desk__note {
+  margin-block-start: 0.85rem;
+  font-size: 0.8125rem;
+  color: var(--theme-elevation-500);
+}
+
+/* ------------------------------------------------------ login intro card --- */
+.nd-login {
+  text-align: center;
+  margin-block-end: 1.5rem;
+}
+
+.nd-login__mark {
+  font-family: var(--nd-font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.nd-login__mark em {
+  font-style: normal;
+  color: var(--nd-dawn-3);
+}
+
+.nd-login__tag {
+  color: var(--theme-elevation-500);
+  font-size: 0.875rem;
+  margin-block-start: 0.15rem;
+}

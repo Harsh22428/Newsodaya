@@ -36,6 +36,7 @@
     border: 1.5px solid var(--breaking);
     border-radius: var(--radius-lg);
     overflow: hidden;
+    background: var(--surface);
   }
   .breakingbox > header {
     background: var(--breaking);
@@ -43,7 +44,7 @@
     font-size: var(--text-xs);
     font-weight: 700;
     letter-spacing: var(--tracking-label);
-    padding: 6px 12px;
+    padding: 7px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -53,6 +54,34 @@
   }
   .breakingbox li:last-child {
     border-bottom: 0;
+  }
+  /* Hovering a whole row, not just the 1-2 words of a short headline. The row
+     is the target the eye is already on. */
+  .breakingbox li:hover {
+    background: color-mix(in srgb, var(--breaking) 5%, transparent);
+  }
+
+  /* The "live" dot. Motion is the only honest way to say "this is now" -- a
+     static red circle reads as decoration. Respects reduced-motion via the
+     global override in the preset. */
+  .livedot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: nd-pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes nd-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.35;
+      transform: scale(0.8);
+    }
   }
 
   /* ---------------------------------------------------------- ticker ---- */
@@ -93,11 +122,29 @@
     font-size: var(--text-sm);
     color: var(--fg-soft);
     white-space: nowrap;
-    transition: border-color 0.15s, color 0.15s;
+    background: var(--surface);
+    transition:
+      border-color 0.15s,
+      color 0.15s,
+      background 0.15s;
   }
   .chip:hover {
     border-color: var(--dawn2);
     color: var(--fg);
+    background: color-mix(in srgb, var(--dawn1) 12%, var(--surface));
+  }
+  .chip[aria-current='page'] {
+    border-color: var(--dawn3);
+    color: var(--dawn3);
+    background: color-mix(in srgb, var(--dawn3) 9%, transparent);
+    font-weight: 600;
+  }
+  /* A scrolling row with no edge treatment looks like it simply ends. The
+     fade says "there is more" without costing a scrollbar. */
+  .chiprow-fade {
+    position: relative;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
 
   /* ------------------------------------------------------------- nav ---- */
@@ -117,6 +164,13 @@
     color: var(--fg-soft);
     white-space: nowrap;
     border-bottom: 2px solid transparent;
+    transition:
+      color 0.15s,
+      border-color 0.15s;
+  }
+  .navrow a:hover {
+    color: var(--fg);
+    border-bottom-color: var(--border);
   }
   .navrow a[aria-current='page'] {
     color: var(--fg);
@@ -138,13 +192,29 @@
     font-weight: 700;
   }
 
-  /* ------------------------------------------------------ block title --- */
+  /* ------------------------------------------------------ block title ---
+   * Was a full-width 2px rule in body colour, which is the heaviest line on
+   * the page and competes with the headlines under it. A hairline with a
+   * short dawn-coloured lead-in reads as a masthead rule instead: it still
+   * separates blocks, but the eye lands on the headline first.
+   */
   .blocktitle {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    padding-bottom: 6px;
-    border-bottom: 2px solid var(--fg);
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .blocktitle::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 42px;
+    height: 2px;
+    background: var(--dawn3);
   }
 
   /* ------------------------------------------------------------ flash --- */
@@ -309,6 +379,116 @@
     color: var(--dawn3);
     font-weight: 600;
   }
+  /* A 2px cap over the active tab. On a five-item Devanagari bar the label
+     alone is not a strong enough "you are here" -- the weight difference is
+     swallowed by the script's visual density. */
+  .tabbar a[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 26px;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: var(--dawn3);
+  }
+  .tabbar a {
+    position: relative;
+  }
+
+  /* ------------------------------------------------------------- cards ---
+   * The one interaction rule for every clickable story on the site.
+   *
+   * `.card-media` is put on the ArticleImage wrapper and `group` on the link;
+   * the image lifts 2% on hover. It is the cheapest possible signal that a
+   * headline+image pair is a single target, which is otherwise ambiguous when
+   * they are two separate elements.
+   */
+  .card-media img {
+    transition: transform 0.35s ease;
+    will-change: transform;
+  }
+  .group:hover .card-media img {
+    transform: scale(1.03);
+  }
+
+  /* Hairline over every image. Photos from a district stringer are often
+     light at the edges and dissolve into the paper background without it. */
+  .card-media {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 8%, transparent);
+  }
+
+  /* ------------------------------------------------------- ranked list ---
+   * "सबसे ज़्यादा पढ़ी गई" and similar. The numeral is the point, so it is
+   * set large in display face and outdented, the way a print most-read box
+   * does it -- not as a bullet.
+   */
+  .ranklist li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ranklist li:last-child {
+    border-bottom: 0;
+  }
+  .ranklist .rank {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: color-mix(in srgb, var(--dawn3) 45%, transparent);
+    min-width: 1.3em;
+    flex: none;
+  }
+
+  /* ---------------------------------------------------------- skeleton ---
+   * For client-fetched blocks (search, bookmarks). Same heights as the real
+   * content, for the same reason ad slots reserve theirs.
+   */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--surface-2) 25%,
+      color-mix(in srgb, var(--fg) 6%, var(--surface-2)) 37%,
+      var(--surface-2) 63%
+    );
+    background-size: 400% 100%;
+    animation: nd-shimmer 1.4s ease infinite;
+    border-radius: var(--radius-md);
+  }
+  @keyframes nd-shimmer {
+    0% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0 50%;
+    }
+  }
+
+  /* ------------------------------------------------------- icon button ---
+   * 36px is below the 44px touch target guidance on purpose: these are all
+   * desktop-header controls, and the same actions exist at full size in the
+   * bottom tab bar on mobile.
+   */
+  .iconbtn {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    color: var(--fg-soft);
+    transition:
+      background 0.15s,
+      color 0.15s;
+  }
+  .iconbtn:hover {
+    background: var(--surface-2);
+    color: var(--fg);
+  }
+
 
   /* ------------------------------------------------- article typography - */
   .prose-hi {
@@ -336,6 +516,21 @@
     text-decoration: underline;
     text-underline-offset: 2px;
   }
+}
+
+/**
+ * The right column outruns the article on a long read. Sticking it keeps the
+ * second ad and the राशिफल box in view instead of stranding them at the top
+ * of a 4000px page.
+ *
+ * Declared with `@utility` rather than in @layer components so it can carry a
+ * breakpoint variant (`lg:rail-sticky`) -- it must NOT apply on mobile, where
+ * the rail stacks below the feed and sticking it would pin an ad to the
+ * viewport for the rest of the page.
+ */
+@utility rail-sticky {
+  position: sticky;
+  top: 92px;
 }
 
 @layer utilities {

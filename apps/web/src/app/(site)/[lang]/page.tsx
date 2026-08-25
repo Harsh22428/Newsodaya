@@ -96,8 +96,11 @@ export default async function HomePage({
           )}
         </div>
 
-        {/* ------------------------------------------------------- rail --- */}
-        <aside className="space-y-6">
+        {/* ------------------------------------------------------- rail ---
+            Sticky from `lg` up: the main column runs several screens longer
+            than the rail, and without this the शॉर्ट खबरें and राशिफल boxes
+            are stranded at the top of the page after the first scroll. */}
+        <aside className="space-y-6 self-start lg:rail-sticky">
           <AdSlot placement="rail-top" size="300x250" />
 
           <section className="railbox">

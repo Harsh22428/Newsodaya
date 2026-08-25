@@ -98,19 +98,32 @@ export function BlockTitle({
   title,
   href,
   more = 'और भी',
+  eyebrow,
 }: {
   title: string
   href?: string
   more?: string
+  /** Optional uppercase label above the title, e.g. "आपके शहर से". */
+  eyebrow?: string
 }) {
   return (
-    <div className="blocktitle mb-4">
-      <h2 className="font-display text-xl font-bold tracking-[-0.015em]">{title}</h2>
-      {href && (
-        <Link href={href} className="text-sm text-[var(--dawn3)] hover:underline">
-          {more} ▸
-        </Link>
+    <div className="mb-4">
+      {eyebrow && (
+        <p className="mb-1 text-xs font-bold tracking-[var(--tracking-label)] text-[var(--dawn3)] uppercase">
+          {eyebrow}
+        </p>
       )}
+      <div className="blocktitle">
+        <h2 className="font-display text-xl font-bold tracking-[-0.015em]">{title}</h2>
+        {href && (
+          <Link
+            href={href}
+            className="shrink-0 text-sm font-medium text-[var(--dawn3)] hover:underline"
+          >
+            {more} <span aria-hidden>▸</span>
+          </Link>
+        )}
+      </div>
     </div>
   )
 }
@@ -143,7 +156,10 @@ export function ArticleImage({
   priority?: boolean
   className?: string
 }) {
-  const box = `${RATIO_CLASS[ratio]} relative overflow-hidden rounded-md ${className}`
+  // `card-media` carries the hover lift and the hairline inset -- see the
+  // cards section of globals.css. It applies to the placeholder too, so an
+  // image-less card still reads as the same object.
+  const box = `${RATIO_CLASS[ratio]} card-media relative overflow-hidden rounded-md ${className}`
 
   const src =
     ratio === '4/3'
@@ -251,13 +267,52 @@ export function Avatar({ src, name, size = 32 }: { src?: string | null; name: st
   )
 }
 
+// ----------------------------------------------------------------- skeleton
+
+/**
+ * Loading placeholder.
+ *
+ * Sized in the same units as the thing it stands in for, so the block does not
+ * resize when content lands -- the same reserved-height rule that governs ad
+ * slots and the breaking box.
+ */
+export function Skeleton({ className = '' }: { className?: string }) {
+  return <span aria-hidden className={`skeleton block ${className}`} />
+}
+
+/** Card-shaped skeleton, matching ArticleCard's 4:3 + three title lines. */
+export function ArticleCardSkeleton() {
+  return (
+    <div>
+      <Skeleton className="aspect-4/3 w-full" />
+      <Skeleton className="mt-2.5 h-4 w-full" />
+      <Skeleton className="mt-1.5 h-4 w-4/5" />
+      <Skeleton className="mt-2 h-3 w-1/2" />
+    </div>
+  )
+}
+
 // --------------------------------------------------------------- empty state
 
-export function EmptyState({ title, hint }: { title: string; hint?: string }) {
+export function EmptyState({
+  title,
+  hint,
+  action,
+}: {
+  title: string
+  hint?: string
+  /** A way forward. An empty state with no exit is a dead end. */
+  action?: { href: string; label: string }
+}) {
   return (
-    <div className="rounded-lg border border-dashed border-[var(--border)] px-6 py-12 text-center">
+    <div className="rounded-lg border border-dashed border-[var(--border)] bg-[var(--surface-2)]/40 px-6 py-12 text-center">
       <p className="font-display text-lg">{title}</p>
       {hint && <p className="mt-2 text-sm text-[var(--fg-soft)]">{hint}</p>}
+      {action && (
+        <LinkButton href={action.href} size="sm" className="mt-4">
+          {action.label}
+        </LinkButton>
+      )}
     </div>
   )
 }
