@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { ArticleCard as Card, BreakingLine } from '@newsodaya/types'
-import { ArticleImage, Kicker } from '@/components/ui'
+import { ArticleImage, BlockTitle, Kicker } from '@/components/ui'
 import { localePath, type Lang } from '@/lib/i18n'
 
 /**
@@ -168,6 +168,201 @@ export function ArticleRow({ article, lang }: { article: Card; lang: Lang }) {
         </div>
       </div>
     </article>
+  )
+}
+
+/**
+ * The headline stack that sits beside the lead story on desktop.
+ *
+ * This is the oldest layout in newspapers and it is missing here: a hero
+ * carries one story, and the four next-most-important ones need somewhere to
+ * be that is not "a card the same size as story #11". Thumbnails are 1:1 and
+ * small on purpose -- these rows are read as text, and a 16:9 crop each would
+ * make the stack taller than the hero it is meant to sit next to.
+ */
+export function TopStories({
+  articles,
+  lang,
+  title = 'मुख्य खबरें',
+}: {
+  articles: Card[]
+  lang: Lang
+  title?: string
+}) {
+  if (articles.length === 0) return null
+
+  return (
+    <section aria-labelledby="topstories-heading">
+      <div className="blocktitle mb-2">
+        <h2 id="topstories-heading" className="font-display text-lg font-bold">
+          {title}
+        </h2>
+      </div>
+      <ul>
+        {articles.map((a) => (
+          <li key={a.id} className="border-b border-[var(--border)] last:border-0">
+            <Link
+              href={localePath(a.href, lang)}
+              className="group flex items-start gap-3 py-3 hover:bg-[var(--surface-2)]/50"
+            >
+              <div className="w-16 shrink-0">
+                <ArticleImage image={a.heroImage} ratio="1/1" sizes="64px" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h3 className="line-clamp-3 font-display text-[15px] leading-snug font-bold group-hover:text-[var(--dawn3)]">
+                  {a.title}
+                </h3>
+                <div className="mt-1">
+                  <Kicker
+                    section={a.section?.name_hi}
+                    publishedAt={a.publishedAt}
+                    lang={lang}
+                  />
+                </div>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/**
+ * A per-section block: one story with a picture, then three as text.
+ *
+ * A Hindi news home page that is nothing but uniform card grids gives the
+ * reader no way to answer "is there anything from क्राइम today?" without
+ * leaving the page. These strips are how every competitor answers it, and the
+ * mixed weight inside each block (one lead, three headlines) is what stops
+ * the page reading as one undifferentiated wall.
+ */
+export function SectionStrip({
+  title,
+  href,
+  articles,
+  lang,
+}: {
+  title: string
+  href: string
+  articles: Card[]
+  lang: Lang
+}) {
+  const [lead, ...rest] = articles
+  if (!lead) return null
+
+  // A section with only one story so far gets a single full-width lead rather
+  // than a lead plus an empty second column. Newer sections WILL be in this
+  // state, and a half-empty two-column block reads as a rendering bug.
+  const secondary = rest.slice(0, 3)
+
+  return (
+    <section>
+      <BlockTitle title={title} href={href} />
+      <div className={`grid gap-x-6 gap-y-4 ${secondary.length > 0 ? 'sm:grid-cols-2' : ''}`}>
+        <article>
+          <Link href={localePath(lead.href, lang)} className="group block">
+            <ArticleImage
+              image={lead.heroImage}
+              ratio="16/9"
+              sizes="(max-width: 560px) 100vw, 340px"
+            />
+            <h3 className="mt-2.5 line-clamp-3 font-display text-lg leading-snug font-bold group-hover:text-[var(--dawn3)]">
+              {lead.title}
+            </h3>
+          </Link>
+          <div className="mt-1.5">
+            <Kicker
+              city={lead.city?.name_hi ?? lead.city?.name_en}
+              publishedAt={lead.publishedAt}
+              lang={lang}
+            />
+          </div>
+        </article>
+
+        <ul className={secondary.length > 0 ? 'self-start' : 'hidden'}>
+          {secondary.map((a) => (
+            <li key={a.id} className="border-b border-[var(--border)] last:border-0">
+              <Link href={localePath(a.href, lang)} className="group block py-2.5">
+                <h3 className="line-clamp-2 font-display text-[15px] leading-snug font-bold group-hover:text-[var(--dawn3)]">
+                  {a.title}
+                </h3>
+                <div className="mt-1">
+                  <Kicker publishedAt={a.publishedAt} lang={lang} />
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/**
+ * संपादक की पसंद, as a ranked list.
+ *
+ * Deliberately built from `isEditorPick` on the home feed rather than from a
+ * "most read" endpoint -- there isn't one, and inventing a popularity ranking
+ * out of nothing would be a lie in the shape of a number. The numerals are
+ * editorial ordering, and the block is titled so it says exactly that.
+ */
+export function EditorPicks({ articles, lang }: { articles: Card[]; lang: Lang }) {
+  if (articles.length === 0) return null
+
+  return (
+    <section className="railbox">
+      <BlockTitle title="संपादक की पसंद" />
+      <ol className="ranklist">
+        {articles.slice(0, 5).map((a, i) => (
+          <li key={a.id}>
+            <span className="rank" aria-hidden>
+              {i + 1}
+            </span>
+            <Link href={localePath(a.href, lang)} className="group min-w-0 flex-1">
+              <h3 className="line-clamp-3 font-display text-[15px] leading-snug font-bold group-hover:text-[var(--dawn3)]">
+                {a.title}
+              </h3>
+              <div className="mt-1">
+                <Kicker section={a.section?.name_hi} publishedAt={a.publishedAt} lang={lang} />
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+/**
+ * आपके शहर की खबरें — the block the CityPrompt turns into once a city is set.
+ *
+ * PRD §6.2 block 5 has always specified both halves of this; only the prompt
+ * was ever built, so a reader who chose a city got the local-first promise
+ * taken away rather than fulfilled.
+ */
+export function CityStrip({
+  articles,
+  cityName,
+  href,
+  lang,
+}: {
+  articles: Card[]
+  cityName: string
+  href: string
+  lang: Lang
+}) {
+  if (articles.length === 0) return null
+
+  return (
+    <section>
+      <BlockTitle eyebrow="आपके शहर से" title={cityName} href={href} more="सभी खबरें" />
+      <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4">
+        {articles.slice(0, 4).map((a) => (
+          <ArticleCard key={a.id} article={a} lang={lang} />
+        ))}
+      </div>
+    </section>
   )
 }
 
