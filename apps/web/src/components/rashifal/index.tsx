@@ -27,7 +27,8 @@ export const ZODIAC = [
 
 export function ZodiacGrid({ selected, lang }: { selected?: string; lang: Lang }) {
   return (
-    <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-6">
+    // 12 signs, so only 3, 4 or 6 columns leave a full last row.
+    <div className="grid grid-cols-3 gap-2 xs:grid-cols-4 sm:gap-2.5 md:grid-cols-6">
       {ZODIAC.map((z) => (
         <Link
           key={z.key}
@@ -78,7 +79,7 @@ export function PredictionCard({ horoscope }: { horoscope: Horoscope }) {
         <dl className="mt-4 space-y-2 text-sm">
           {detail.map(([k, v]) => (
             <div key={k} className="flex gap-2">
-              <dt className="w-20 shrink-0 font-semibold text-[var(--dawn3)]">{k}</dt>
+              <dt className="w-16 shrink-0 font-semibold text-[var(--dawn3)] sm:w-20">{k}</dt>
               <dd className="text-[var(--fg-soft)]">{v}</dd>
             </div>
           ))}
@@ -86,7 +87,7 @@ export function PredictionCard({ horoscope }: { horoscope: Horoscope }) {
       )}
 
       {attrs.length > 0 && (
-        <div className="mt-5 grid grid-cols-3 gap-2.5">
+        <div className="mt-5 grid grid-cols-2 gap-2.5 xs:grid-cols-3">
           {attrs.map(([k, v]) => (
             <div
               key={k}

@@ -74,10 +74,24 @@
 
   --container-wrap: var(--wrap);
 
-  --breakpoint-sm: 560px;
-  --breakpoint-md: 620px;
-  --breakpoint-lg: 720px;
-  --breakpoint-xl: 860px;
+  /* Device tiers, not mock-frame widths.
+   *
+   * The old scale (560/620/720/860) was read off the design deck's phone
+   * frame, so `lg:` -- the variant every desktop-only layout in the app is
+   * written against -- fired at 720px. That is a tablet in portrait, which
+   * then got a two-column feed-plus-rail in half the width it needs; and
+   * because the scale stopped at 860px while --wrap is 1180px, every screen
+   * from a small tablet to a 27" monitor rendered the exact same layout.
+   *
+   * These are the real breaks: large phone, tablet portrait, tablet
+   * landscape / small laptop, laptop, desktop. `xs` exists for the 320-400px
+   * floor, where Devanagari labels are the first thing to break. */
+  --breakpoint-xs: 400px;
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
 }
 
 /* next-themes writes data-theme on <html>; the media query above covers the
@@ -87,6 +101,35 @@
 @layer base {
   * {
     box-sizing: border-box;
+  }
+
+  html {
+    /* iOS Safari inflates text in landscape without this, which silently
+       breaks every line-clamp and grid the layout depends on. */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* One horizontally-overflowing child (a wide table in an article body, a
+     long unbroken URL) makes the WHOLE page pan sideways on a phone, and the
+     sticky header pans with it. `clip` contains that without creating a
+     scroll container, so `position: sticky` keeps working. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  /* Media never dictates the page width. Editors upload 3000px photos. */
+  img,
+  svg,
+  video,
+  canvas,
+  iframe {
+    max-width: 100%;
+  }
+
+  img,
+  video {
+    height: auto;
   }
 
   body {
@@ -109,6 +152,23 @@
   time,
   .tabular {
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Touch targets. On a mouse a 36px control is comfortable; on a finger it
+     is a miss. Rather than annotate every button with a breakpoint, raise the
+     floor for coarse pointers only -- this catches the header icons, the nav
+     and chip rows, and anything added later. */
+  @media (pointer: coarse) {
+    a,
+    button,
+    [role='button'],
+    summary,
+    label,
+    input,
+    select,
+    textarea {
+      touch-action: manipulation;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -139,12 +139,14 @@ export default async function ArticlePage({
           )}
         </div>
 
-        <h1 className="font-display text-3xl leading-tight font-bold tracking-[-0.015em] text-balance md:text-4xl">
+        <h1 className="font-display text-[1.7rem] leading-tight font-bold tracking-[-0.015em] text-balance sm:text-3xl md:text-4xl">
           {article.title}
         </h1>
 
         {article.standfirst && (
-          <p className="mt-3 text-lg leading-body text-[var(--fg-soft)]">{article.standfirst}</p>
+          <p className="mt-3 text-base leading-body text-[var(--fg-soft)] sm:text-lg">
+            {article.standfirst}
+          </p>
         )}
 
         <div className="mt-5 border-y border-[var(--border)] py-3">
@@ -172,7 +174,7 @@ export default async function ArticlePage({
               image={article.heroImage}
               ratio="16/9"
               priority
-              sizes="(max-width: 760px) 100vw, 760px"
+              sizes="(max-width: 800px) 100vw, 760px"
             />
             {article.heroImage.credit && (
               <figcaption className="mt-1.5 text-xs text-[var(--fg-faint)]">
@@ -204,7 +206,7 @@ export default async function ArticlePage({
       {related.length > 0 && (
         <section className="wrap max-w-[760px] pb-10">
           <BlockTitle title="संबंधित खबरें" />
-          <div className="grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3">
             {related.map((r) => (
               <ArticleCard key={r.id} article={r} lang={lang} />
             ))}

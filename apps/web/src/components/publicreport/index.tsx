@@ -84,7 +84,7 @@ export function ReportFab() {
   return (
     <Link
       href="/public-report/new"
-      className="btn btn-primary fixed right-4 bottom-20 z-30 px-4 py-3 shadow-[var(--shadow)] md:bottom-6"
+      className="btn btn-primary fixed right-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 px-4 py-3 text-sm shadow-[var(--shadow)] sm:text-base md:right-6 md:bottom-6"
     >
       ＋ समस्या पोस्ट करें
     </Link>

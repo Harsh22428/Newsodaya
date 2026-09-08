@@ -10,6 +10,35 @@
  */
 
 @layer components {
+  /* -------------------------------------------------------------- wrap ---
+   * The page gutter.
+   *
+   * This lives in @layer components, NOT utilities, and that is the point: a
+   * dozen pages write `wrap max-w-[760px]` to set a reading measure, and
+   * while .wrap sat in the utilities layer alongside max-w-* it was emitted
+   * last and won on source order -- so every article rendered at the full
+   * 1180px instead of its 760px measure. Hindi body text at 1120px runs to
+   * about 150 characters a line, roughly twice the readable maximum, and it
+   * only ever showed up on a laptop.
+   *
+   * The gutter is fluid: 16px on a 360px phone is the most content we can
+   * show without text touching the bezel; 32px past a laptop stops the page
+   * looking pasted onto the left edge of a wide monitor.
+   */
+  .wrap {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding-inline: clamp(16px, 3.2vw, 32px);
+  }
+
+  /* For a horizontal scroller inside a .wrap that should still run to the
+     physical screen edge, so the last chip is not half-hidden under the
+     gutter and the row reads as scrollable. */
+  .wrap-bleed {
+    margin-inline: calc(-1 * clamp(16px, 3.2vw, 32px));
+    padding-inline: clamp(16px, 3.2vw, 32px);
+  }
+
   /* ---------------------------------------------------------- ad slots ---
    * The single most important rule in this file. Every slot reserves its
    * height whether or not an ad ever loads, because CLS from ads is the #1
@@ -133,6 +162,11 @@
     color: var(--fg);
     background: color-mix(in srgb, var(--dawn1) 12%, var(--surface));
   }
+  @media (pointer: coarse) {
+    .chip {
+      padding-block: 8px;
+    }
+  }
   .chip[aria-current='page'] {
     border-color: var(--dawn3);
     color: var(--dawn3);
@@ -171,6 +205,11 @@
   .navrow a:hover {
     color: var(--fg);
     border-bottom-color: var(--border);
+  }
+  @media (pointer: coarse) {
+    .navrow a {
+      padding-block: 12px;
+    }
   }
   .navrow a[aria-current='page'] {
     color: var(--fg);
@@ -220,17 +259,27 @@
   /* ------------------------------------------------------------ flash --- */
   .flash {
     display: flex;
-    gap: 14px;
+    gap: 10px;
     padding: 14px 0;
     border-bottom: 1px solid var(--border);
   }
   .flash time {
     flex: none;
-    min-width: 74px;
+    /* A 74px time gutter plus a thumbnail leaves ~105px for a 60-word flash
+       on a 320px screen. The gutter is what gives, not the text. */
+    min-width: 56px;
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     color: var(--dawn3);
     font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 480px) {
+    .flash {
+      gap: 14px;
+    }
+    .flash time {
+      min-width: 74px;
+    }
   }
 
   /* ------------------------------------------------------- image slot --- */
@@ -372,8 +421,14 @@
     place-items: center;
     gap: 3px;
     padding: 9px 2px 7px;
-    font-size: 11px;
+    /* Five Devanagari labels across a 320px screen: 11px is the width the
+       longest one (पब्लिक रिपोर्ट) needs before it clips. It scales up with
+       the viewport rather than staying pinned at the smallest case. */
+    font-size: clamp(10px, 3vw, 12px);
+    line-height: 1.25;
+    min-height: 52px;
     color: var(--fg-soft);
+    overflow: hidden;
   }
   .tabbar a[aria-current='page'] {
     color: var(--dawn3);
@@ -469,9 +524,10 @@
   }
 
   /* ------------------------------------------------------- icon button ---
-   * 36px is below the 44px touch target guidance on purpose: these are all
-   * desktop-header controls, and the same actions exist at full size in the
-   * bottom tab bar on mobile.
+   * 36px is comfortable with a mouse. It is not with a thumb -- and these
+   * controls (search, theme) are in the header at EVERY width, so the old
+   * "the bottom tab bar covers mobile" reasoning did not hold for them: the
+   * tab bar has no search and no theme toggle. Coarse pointers get 44px.
    */
   .iconbtn {
     display: grid;
@@ -488,12 +544,38 @@
     background: var(--surface2);
     color: var(--fg);
   }
+  @media (pointer: coarse) {
+    .iconbtn {
+      width: 44px;
+      height: 44px;
+    }
+  }
 
 
   /* ------------------------------------------------- article typography - */
   .prose-hi {
     font-size: calc(var(--text-lg) * var(--reader-scale, 1));
     line-height: var(--leading-body);
+    /* An editor can paste a 60-character URL or a Latin product code. Without
+       this it pushes the article column wider than the phone. */
+    overflow-wrap: break-word;
+  }
+  /* Wide content inside an article body scrolls in its own box rather than
+     widening the page. */
+  .prose-hi table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+  .prose-hi pre {
+    overflow-x: auto;
+  }
+  .prose-hi img,
+  .prose-hi iframe,
+  .prose-hi video {
+    max-width: 100%;
+    height: auto;
   }
   .prose-hi p {
     margin-block: 0 1.1em;
@@ -528,17 +610,23 @@
  * the rail stacks below the feed and sticking it would pin an ad to the
  * viewport for the rest of the page.
  */
+/**
+ * Sticks ONE rail module -- the low ad -- rather than the whole column.
+ *
+ * Sticking the entire aside only works while the rail is shorter than the
+ * viewport; now that it carries five modules it is not, and making it stick
+ * meant giving it its own scrollbar, which traps the wheel. A single 250px
+ * unit sticks cleanly and is what the original note actually wanted: the ad
+ * stays in view while a long main column scrolls past.
+ *
+ * --header-h is published by HeaderOffset; the fallback covers first paint.
+ */
 @utility rail-sticky {
   position: sticky;
-  top: 92px;
+  top: var(--header-h, 132px);
 }
 
 @layer utilities {
-  .wrap {
-    max-width: var(--wrap);
-    margin-inline: auto;
-    padding-inline: 16px;
-  }
   .line-clamp-1,
   .line-clamp-2,
   .line-clamp-3 {

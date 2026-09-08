@@ -90,7 +90,7 @@ export default async function CityPage({
           <h2 className="mb-2 text-sm tracking-[0.1em] text-[var(--fg-faint)] uppercase">
             शहर
           </h2>
-          <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-3 md:grid-cols-4">
             {cities.map((c) => (
               <li key={c.id}>
                 <Link
@@ -109,7 +109,7 @@ export default async function CityPage({
         <h2 className="mb-2 text-sm tracking-[0.1em] text-[var(--fg-faint)] uppercase">
           राज्य चुनें
         </h2>
-        <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-3 md:grid-cols-4">
           {states.map((s) => (
             <li key={s.id}>
               <Link

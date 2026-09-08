@@ -64,8 +64,17 @@ export function Header({
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur">
       {/* row 1 */}
-      <div className="wrap flex items-center gap-3 py-3">
-        <Link href={localePath('/', lang)} className="font-display text-2xl font-bold tracking-[-0.02em]">
+      <div className="wrap flex items-center gap-2 py-2.5 sm:gap-3 sm:py-3">
+        {/* shrink-0 on the masthead and on the controls, min-w-0 on the city
+            chip: this row has six things in it and no wrap, so SOMETHING has
+            to give when a 360px phone cannot hold them all. The chip is the
+            one that can -- it truncates -- and without min-w-0 a flex item's
+            automatic minimum size keeps it at its full label width and pushes
+            लॉगिन off the screen instead. */}
+        <Link
+          href={localePath('/', lang)}
+          className="shrink-0 font-display text-xl font-bold tracking-[-0.02em] whitespace-nowrap xs:text-2xl"
+        >
           News<em className="not-italic text-[var(--dawn3)]">odaya</em>
         </Link>
 
@@ -74,17 +83,19 @@ export function Header({
             "you have not picked yet" is visible without reading the label. */}
         <Link
           href={localePath('/city', lang)}
-          className={`ml-1 hidden items-center gap-1.5 rounded-full border px-3 py-1 text-sm transition-colors sm:inline-flex ${
+          className={`ml-1 hidden min-w-0 shrink items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-sm whitespace-nowrap transition-colors sm:inline-flex sm:px-3 ${
             city
               ? 'border-[color-mix(in_srgb,var(--dawn3)_35%,transparent)] bg-[color-mix(in_srgb,var(--dawn3)_8%,transparent)] font-medium text-[var(--dawn3)]'
               : 'border-[var(--border)] text-[var(--fg-soft)] hover:border-[var(--dawn2)]'
           }`}
         >
-          <PinIcon />
-          {city ? city.name : 'अपना शहर चुनें'}
+          <span className="shrink-0">
+            <PinIcon />
+          </span>
+          <span className="truncate">{city ? city.name : 'अपना शहर चुनें'}</span>
         </Link>
 
-        <div className="ml-auto flex items-center gap-0.5">
+        <div className="ml-auto flex shrink-0 items-center gap-0.5">
           {/* Search is an icon, not the word खोजें. A magnifier is the one
               control every reader already knows without reading it -- and it
               buys back the width Devanagari labels eat in this row. */}
@@ -96,7 +107,7 @@ export function Header({
               guess, and switching language by accident is expensive. */}
           <Link
             href={otherLang === 'en' ? '/en' : '/'}
-            className="rounded-md px-2.5 py-1.5 text-sm font-medium text-[var(--fg-soft)] hover:text-[var(--fg)]"
+            className="rounded-md px-1.5 py-1.5 text-sm font-medium text-[var(--fg-soft)] hover:text-[var(--fg)] sm:px-2.5"
             hrefLang={otherLang}
           >
             {otherLang === 'en' ? 'EN' : 'हिं'}
@@ -120,7 +131,11 @@ export function Header({
               </span>
             </Link>
           ) : (
-            <LinkButton href={localePath('/login', lang)} size="sm" className="ml-1">
+            <LinkButton
+              href={localePath('/login', lang)}
+              size="sm"
+              className="ml-1 shrink-0 px-2.5 whitespace-nowrap sm:px-3"
+            >
               लॉगिन
             </LinkButton>
           )}
@@ -129,7 +144,7 @@ export function Header({
 
       {/* row 2 */}
       <nav className="wrap" aria-label="सेक्शन">
-        <div className="navrow">
+        <div className="navrow wrap-bleed">
           <Link href={localePath('/', lang)} aria-current={!currentSection ? 'page' : undefined}>
             होम
           </Link>
@@ -152,7 +167,7 @@ export function Header({
       {/* row 4 */}
       {config.trendingChips.length > 0 && (
         <div className="wrap border-t border-[var(--border)] py-2">
-          <div className="chiprow chiprow-fade">
+          <div className="chiprow chiprow-fade wrap-bleed">
             <span
               aria-hidden
               className="flex flex-none items-center pr-1 text-xs font-bold tracking-[var(--tracking-label)] text-[var(--fg-faint)] uppercase"
