@@ -61,25 +61,45 @@
   }
 
   /* ------------------------------------------------------ breaking box --- */
+  /* A full red box with six stacked rows stood 180px tall directly above the
+     lead story and simply out-shouted it -- and the same headline was already
+     rotating in the red ticker two rows up. It now reads as a masthead strip:
+     red only on the label rail, rows in two columns from md so it is three
+     rows deep instead of six. */
   .breakingbox {
-    border: 1.5px solid var(--breaking);
-    border-radius: var(--radius-lg);
+    border: 1px solid color-mix(in srgb, var(--breaking) 30%, var(--border));
+    border-left: 3px solid var(--breaking);
+    border-radius: var(--radius-md);
     overflow: hidden;
     background: var(--surface);
   }
   .breakingbox > header {
-    background: var(--breaking);
-    color: #fff;
+    color: var(--breaking);
     font-size: var(--text-xs);
     font-weight: 700;
     letter-spacing: var(--tracking-label);
-    padding: 7px 12px;
+    padding: 8px 12px 6px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    border-bottom: 1px solid var(--border);
   }
   .breakingbox li {
-    border-bottom: 1px dashed var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  /* In two columns the last row of each column is a bottom edge, so the
+     divider has to come off both -- not just the final <li>. */
+  @media (min-width: 768px) {
+    .breakingbox ol {
+      columns: 2;
+      column-gap: 0;
+    }
+    .breakingbox li {
+      break-inside: avoid;
+    }
+    .breakingbox li:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
   }
   .breakingbox li:last-child {
     border-bottom: 0;
@@ -114,13 +134,12 @@
   }
 
   /* ---------------------------------------------------------- ticker ---- */
+  /* Full-bleed band; the flex row lives on an inner .wrap so the content
+     lines up with the gutter. */
   .tickerbar {
     background: var(--breaking);
     color: #fff;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 12px;
+    padding-block: 6px;
     font-size: var(--text-sm);
   }
   .tickerbar .tag {
@@ -221,14 +240,21 @@
   .kicker {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 5px;
     align-items: center;
     font-size: var(--text-xs);
-    color: var(--fg-soft);
+    color: var(--fg-faint);
+    line-height: 1.4;
   }
   .kicker b {
     color: var(--dawn3);
     font-weight: 700;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    font-size: 11px;
+  }
+  .kicker > span[aria-hidden] {
+    opacity: 0.55;
   }
 
   /* ------------------------------------------------------ block title ---
@@ -237,21 +263,25 @@
    * short dawn-coloured lead-in reads as a masthead rule instead: it still
    * separates blocks, but the eye lands on the headline first.
    */
+  /* A section header has one job: say where a block starts, loudly enough to
+     be found while scrolling past. A hairline plus a short colour lead-in did
+     not survive at arm's length, so the rule is now full-weight under the
+     title and the lead-in is a solid tab the eye catches. */
   .blocktitle {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
+    padding-bottom: 9px;
+    border-bottom: 2px solid var(--fg);
     position: relative;
   }
   .blocktitle::after {
     content: '';
     position: absolute;
     left: 0;
-    bottom: -1px;
-    width: 42px;
+    bottom: -2px;
+    width: 64px;
     height: 2px;
     background: var(--dawn3);
   }
@@ -282,14 +312,50 @@
     }
   }
 
-  /* ------------------------------------------------------- image slot --- */
-  /* Placeholder for articles with no hero. Holds the aspect ratio so the
-     card does not resize when a real image lands. */
+  /* ------------------------------------------------------- image slot ---
+   * Placeholder for articles with no hero. Holds the aspect ratio so the card
+   * does not resize when a real image lands.
+   *
+   * The old fill was a full-saturation purple-to-orange gradient. At thumbnail
+   * size that is fine; across a grid of twelve cards it is a wall of neon that
+   * pulls every bit of attention away from the headlines it is supposed to
+   * support -- and on a page where most stories have no photo yet, it made the
+   * whole site read as a mockup. This is the same dawn ramp held down to a
+   * paper tint, with a horizon line and a sun that only resolve if you look.
+   */
   .imgph {
     border-radius: var(--radius-md);
-    background: linear-gradient(135deg, #4a4266, #8a6a52 55%, #d99a4e);
     position: relative;
     overflow: hidden;
+    background:
+      radial-gradient(
+        70% 100% at 50% 112%,
+        color-mix(in srgb, var(--dawn1) 78%, transparent),
+        color-mix(in srgb, var(--dawn2) 30%, transparent) 42%,
+        transparent 72%
+      ),
+      linear-gradient(
+        168deg,
+        color-mix(in srgb, var(--indigo) 34%, var(--surface2)),
+        color-mix(in srgb, var(--indigo) 12%, var(--surface2)) 52%,
+        color-mix(in srgb, var(--dawn2) 22%, var(--surface2))
+      );
+  }
+  /* The horizon. One hairline says "photograph goes here" without drawing an
+     icon that would compete with the real photos beside it. Percentage inset
+     keeps it proportional, so it still reads on a 68px thumbnail. */
+  .imgph::after {
+    content: '';
+    position: absolute;
+    inset-inline: 10%;
+    bottom: 30%;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in srgb, var(--dawn3) 45%, transparent),
+      transparent
+    );
   }
 
   /* ------------------------------------------------------------ badge --- */
@@ -472,6 +538,98 @@
      light at the edges and dissolve into the paper background without it. */
   .card-media {
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 8%, transparent);
+  }
+
+  /* ------------------------------------------------------- lead story ---
+   * The one photo on the page big enough to carry text. A scrim rather than
+   * a flat bar: a district photo can be bright anywhere, and only a gradient
+   * guarantees the kicker stays legible without boxing it in.
+   */
+  .leadmedia {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  /* The wrapper owns the corners; rounding the image inside it too would
+     show a hairline of the wrapper between the two radii. */
+  .leadmedia .card-media {
+    border-radius: 0;
+  }
+  .leadmedia .imgph {
+    background:
+      radial-gradient(
+        75% 105% at 50% 108%,
+        color-mix(in srgb, var(--dawn1) 85%, transparent),
+        color-mix(in srgb, var(--dawn2) 45%, transparent) 40%,
+        transparent 74%
+      ),
+      linear-gradient(
+        168deg,
+        color-mix(in srgb, var(--indigo) 62%, var(--surface2)),
+        color-mix(in srgb, var(--indigo) 26%, var(--surface2)) 55%,
+        color-mix(in srgb, var(--dawn2) 30%, var(--surface2))
+      );
+  }
+  .leadmedia::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgba(12, 9, 16, 0.72) 0%,
+      rgba(12, 9, 16, 0.34) 26%,
+      rgba(12, 9, 16, 0) 52%
+    );
+  }
+  .leadmedia > .leadmeta {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: 16px;
+    color: #fff;
+  }
+  @media (min-width: 768px) {
+    .leadmedia > .leadmeta {
+      padding: 22px 24px;
+    }
+  }
+
+  /* ------------------------------------------------------- story list ---
+   * The workhorse: a stack of headlines separated by hairlines, used in the
+   * hero's companion column, section strips and the rail. One class so the
+   * rhythm is identical everywhere they appear.
+   */
+  .storylist > li {
+    border-bottom: 1px solid var(--border);
+  }
+  .storylist > li:last-child {
+    border-bottom: 0;
+  }
+  .storylist a {
+    display: block;
+    padding-block: 11px;
+  }
+  .storylist > li:first-child a {
+    padding-block-start: 0;
+  }
+  .storylist > li:last-child a {
+    padding-block-end: 0;
+  }
+
+  /* --------------------------------------------------------- section tag ---
+   * The section name on a card. It was plain orange text sitting inside a
+   * row of grey meta, so on a grid of twelve cards the eye read twelve orange
+   * words before it read a single headline. Set small, in caps, at label
+   * tracking, it identifies the desk without competing.
+   */
+  .sectiontag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--dawn3);
   }
 
   /* ------------------------------------------------------- ranked list ---

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { ArticleCard as Card, BreakingLine } from '@newsodaya/types'
 import { ArticleImage, BlockTitle, Kicker } from '@/components/ui'
 import { localePath, type Lang } from '@/lib/i18n'
+import { timeAgo } from '@/lib/format'
 
 /**
  * Home-screen blocks, in the order the sketch specifies (PRD §6.2):
@@ -32,21 +33,21 @@ export function BreakingBox({ items, lang }: { items: BreakingLine[]; lang: Lang
           {items.length > 0 ? `${items.length} लाइव` : 'शांत'}
         </span>
       </header>
-      <ol className="px-1 py-1">
+      <ol>
         {rows.map((item, i) => (
           <li key={item?.id ?? `empty-${i}`} className="flex items-baseline gap-2 px-3 py-2">
-            <span aria-hidden className="text-xs font-bold text-[var(--breaking)]">
-              ▸
+            <span aria-hidden className="text-[10px] font-bold text-[var(--breaking)]">
+              ●
             </span>
             {item ? (
               <Link
                 href={localePath(item.href, lang)}
-                className="line-clamp-1 flex-1 text-[15px] hover:underline"
+                className="line-clamp-1 flex-1 text-[14.5px] leading-snug hover:text-[var(--breaking)]"
               >
                 {item.title}
               </Link>
             ) : (
-              <span className="flex-1 text-[15px] text-[var(--fg-faint)]" aria-hidden>
+              <span className="flex-1 text-[14.5px] text-[var(--fg-faint)]" aria-hidden>
                 —
               </span>
             )}
@@ -72,66 +73,89 @@ export function LeadStory({ article, lang }: { article: Card; lang: Lang }) {
   return (
     <article>
       <Link href={localePath(article.href, lang)} className="group block">
-        <div className="relative">
+        <div className="leadmedia">
           <ArticleImage
             image={article.heroImage}
             ratio="16/9"
             priority
-            sizes="(max-width: 720px) 100vw, 760px"
+            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 60vw, 560px"
           />
-          {section && (
-            <span className="absolute top-3 left-3 rounded-xs bg-[var(--dawn3)] px-2 py-1 text-xs font-bold tracking-[var(--tracking-label)] text-white uppercase">
-              {section}
-            </span>
-          )}
+          {/* Section, city and time ON the photo. The lead is the one story
+              whose desk and dateline the reader wants before they have read a
+              word, and stacking three separate bands between the picture and
+              the headline is what made the old hero feel like a card rather
+              than a front page. */}
+          <div className="leadmeta">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold tracking-[var(--tracking-label)] uppercase">
+              {section && (
+                <span className="rounded-xs bg-[var(--dawn3)] px-2 py-1 text-white">{section}</span>
+              )}
+              {article.city && (
+                <span className="text-white/85">
+                  {article.city.name_hi ?? article.city.name_en}
+                </span>
+              )}
+              {article.publishedAt && (
+                <time dateTime={article.publishedAt} className="font-medium text-white/70 normal-case tracking-normal">
+                  {timeAgo(article.publishedAt, lang)}
+                </time>
+              )}
+            </div>
+          </div>
         </div>
-        <h2 className="mt-3 font-display text-3xl leading-tight font-bold tracking-[-0.015em] text-balance group-hover:text-[var(--dawn3)] md:text-4xl">
+        <h2 className="mt-3.5 font-display text-[1.6rem] leading-[1.18] font-bold tracking-[-0.02em] text-balance group-hover:text-[var(--dawn3)] sm:text-[2rem] md:text-[2.4rem] lg:text-[2.1rem] xl:text-[2.6rem]">
           {article.title}
         </h2>
       </Link>
       {article.standfirst && (
-        <p className="mt-2 line-clamp-2 text-lg text-[var(--fg-soft)]">{article.standfirst}</p>
+        <p className="mt-2.5 line-clamp-3 text-base leading-normal text-[var(--fg-soft)] sm:text-lg">
+          {article.standfirst}
+        </p>
       )}
-      <div className="mt-2.5">
-        {/* No `section` here -- it is already on the photo above, and the same
-            word twice in 40px of vertical space reads as a bug. */}
-        <Kicker
-          city={article.city?.name_hi ?? article.city?.name_en}
-          author={article.author?.displayName}
-          publishedAt={article.publishedAt}
-          lang={lang}
-        />
-      </div>
+      {article.author?.displayName && (
+        <p className="mt-2.5 text-xs text-[var(--fg-faint)]">
+          <span className="font-semibold text-[var(--fg-soft)]">
+            {article.author.displayName}
+          </span>
+        </p>
+      )}
     </article>
   )
 }
 
-/** Feed card. 4:3 on mobile per the sketch's 2-column grid. */
+/**
+ * Feed card.
+ *
+ * 16:9, not 4:3. A grid of squat 4:3 crops reads as a photo gallery; the wider
+ * crop is what makes a row of cards scan as news. The headline is clamped to
+ * two lines rather than three so every card in a row bottoms out at the same
+ * place -- with three, one long Devanagari headline dropped its neighbours'
+ * baselines and the row looked broken.
+ */
 export function ArticleCard({
   article,
   lang,
-  ratio = '4/3',
+  ratio = '16/9',
 }: {
   article: Card
   lang: Lang
   ratio?: '16/9' | '4/3' | '1/1'
 }) {
   return (
-    <article>
-      <Link href={localePath(article.href, lang)} className="group block">
+    <article className="group">
+      <Link href={localePath(article.href, lang)} className="block">
         <ArticleImage
           image={article.heroImage}
           ratio={ratio}
-          sizes="(max-width: 560px) 45vw, (max-width: 960px) 30vw, 300px"
+          sizes="(max-width: 767px) 46vw, (max-width: 1023px) 31vw, 250px"
         />
-        <h3 className="mt-2.5 line-clamp-3 font-display text-base leading-snug font-bold tracking-[-0.01em] group-hover:text-[var(--dawn3)]">
+        <h3 className="mt-2.5 line-clamp-2 font-display text-[1.0625rem] leading-[1.32] font-bold tracking-[-0.01em] group-hover:text-[var(--dawn3)]">
           {article.title}
         </h3>
       </Link>
       <div className="mt-1.5">
         <Kicker
           section={article.section?.name_hi}
-          city={article.city?.name_hi ?? article.city?.name_en}
           publishedAt={article.publishedAt}
           lang={lang}
         />
@@ -144,9 +168,9 @@ export function ArticleCard({
 export function ArticleRow({ article, lang }: { article: Card; lang: Lang }) {
   return (
     <article className="flex gap-3 border-b border-[var(--border)] py-4 last:border-0">
-      <div className="w-28 shrink-0 sm:w-36">
+      <div className="w-24 shrink-0 xs:w-28 sm:w-36">
         <Link href={localePath(article.href, lang)}>
-          <ArticleImage image={article.heroImage} ratio="4/3" sizes="144px" />
+          <ArticleImage image={article.heroImage} ratio="4/3" sizes="(max-width: 480px) 112px, 144px" />
         </Link>
       </div>
       <div className="min-w-0 flex-1">
@@ -193,26 +217,23 @@ export function TopStories({
 
   return (
     <section aria-labelledby="topstories-heading">
-      <div className="blocktitle mb-2">
+      <div className="blocktitle mb-1">
         <h2 id="topstories-heading" className="font-display text-lg font-bold">
           {title}
         </h2>
       </div>
-      <ul>
+      <ul className="storylist">
         {articles.map((a) => (
-          <li key={a.id} className="border-b border-[var(--border)] last:border-0">
-            <Link
-              href={localePath(a.href, lang)}
-              className="group flex items-start gap-3 py-3 hover:bg-[var(--surface-2)]/50"
-            >
-              <div className="w-16 shrink-0">
-                <ArticleImage image={a.heroImage} ratio="1/1" sizes="64px" />
+          <li key={a.id}>
+            <Link href={localePath(a.href, lang)} className="group flex items-start gap-3">
+              <div className="w-[68px] shrink-0">
+                <ArticleImage image={a.heroImage} ratio="1/1" sizes="68px" />
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="line-clamp-3 font-display text-[15px] leading-snug font-bold group-hover:text-[var(--dawn3)]">
+                <h3 className="line-clamp-3 font-display text-[15px] leading-[1.34] font-bold group-hover:text-[var(--dawn3)]">
                   {a.title}
                 </h3>
-                <div className="mt-1">
+                <div className="mt-1.5">
                   <Kicker
                     section={a.section?.name_hi}
                     publishedAt={a.publishedAt}
@@ -251,26 +272,39 @@ export function SectionStrip({
   const [lead, ...rest] = articles
   if (!lead) return null
 
-  // A section with only one story so far gets a single full-width lead rather
-  // than a lead plus an empty second column. Newer sections WILL be in this
-  // state, and a half-empty two-column block reads as a rendering bug.
-  const secondary = rest.slice(0, 3)
+  const secondary = rest.slice(0, 4)
+
+  // A section with a single story used to render that story's photo at the
+  // full width of the main column -- a 700px hero for item #11 on the page,
+  // which read as a second lead and threw the whole hierarchy. Alone, it gets
+  // the horizontal row treatment instead.
+  if (secondary.length === 0) {
+    return (
+      <section>
+        <BlockTitle title={title} href={href} />
+        <ArticleRow article={lead} lang={lang} />
+      </section>
+    )
+  }
 
   return (
     <section>
       <BlockTitle title={title} href={href} />
-      <div className={`grid gap-x-6 gap-y-4 ${secondary.length > 0 ? 'sm:grid-cols-2' : ''}`}>
-        <article>
-          <Link href={localePath(lead.href, lang)} className="group block">
+      <div className="grid gap-x-7 gap-y-5 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <article className="group">
+          <Link href={localePath(lead.href, lang)} className="block">
             <ArticleImage
               image={lead.heroImage}
               ratio="16/9"
-              sizes="(max-width: 560px) 100vw, 340px"
+              sizes="(max-width: 767px) 100vw, (max-width: 1023px) 46vw, 360px"
             />
-            <h3 className="mt-2.5 line-clamp-3 font-display text-lg leading-snug font-bold group-hover:text-[var(--dawn3)]">
+            <h3 className="mt-2.5 line-clamp-3 font-display text-xl leading-[1.3] font-bold tracking-[-0.012em] group-hover:text-[var(--dawn3)]">
               {lead.title}
             </h3>
           </Link>
+          {lead.standfirst && (
+            <p className="mt-1.5 line-clamp-2 text-sm text-[var(--fg-soft)]">{lead.standfirst}</p>
+          )}
           <div className="mt-1.5">
             <Kicker
               city={lead.city?.name_hi ?? lead.city?.name_en}
@@ -280,15 +314,19 @@ export function SectionStrip({
           </div>
         </article>
 
-        <ul className={secondary.length > 0 ? 'self-start' : 'hidden'}>
+        <ul className="storylist self-start">
           {secondary.map((a) => (
-            <li key={a.id} className="border-b border-[var(--border)] last:border-0">
-              <Link href={localePath(a.href, lang)} className="group block py-2.5">
-                <h3 className="line-clamp-2 font-display text-[15px] leading-snug font-bold group-hover:text-[var(--dawn3)]">
+            <li key={a.id}>
+              <Link href={localePath(a.href, lang)} className="group">
+                <h3 className="line-clamp-2 font-display text-[15px] leading-[1.34] font-bold group-hover:text-[var(--dawn3)]">
                   {a.title}
                 </h3>
-                <div className="mt-1">
-                  <Kicker publishedAt={a.publishedAt} lang={lang} />
+                <div className="mt-1.5">
+                  <Kicker
+                    city={a.city?.name_hi ?? a.city?.name_en}
+                    publishedAt={a.publishedAt}
+                    lang={lang}
+                  />
                 </div>
               </Link>
             </li>
@@ -357,7 +395,7 @@ export function CityStrip({
   return (
     <section>
       <BlockTitle eyebrow="आपके शहर से" title={cityName} href={href} more="सभी खबरें" />
-      <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4">
         {articles.slice(0, 4).map((a) => (
           <ArticleCard key={a.id} article={a} lang={lang} />
         ))}
@@ -366,10 +404,16 @@ export function CityStrip({
   )
 }
 
-/** 2 columns on mobile, 3 from tablet up — the sketch's 3×2 grid. */
+/**
+ * 2 columns on a phone, 3 from tablet up — the sketch's 3×2 grid.
+ *
+ * It stays at 3 past lg on purpose. This grid lives in the main column, which
+ * stops growing once the rail appears, so a fourth column there would only
+ * shrink each card; the extra width goes to the rail instead.
+ */
 export function CardGrid({ articles, lang }: { articles: Card[]; lang: Lang }) {
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3">
+    <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-5 md:grid-cols-3">
       {articles.map((a) => (
         <ArticleCard key={a.id} article={a} lang={lang} />
       ))}
@@ -377,25 +421,44 @@ export function CardGrid({ articles, lang }: { articles: Card[]; lang: Lang }) {
   )
 }
 
-/** Inline prompt when no city is chosen — the local-first hook (PRD §6.2). */
+/**
+ * Inline prompt when no city is chosen — the local-first hook (PRD §6.2).
+ *
+ * It used to be a full-bleed orange gradient panel with a blurred sun behind
+ * it, and in a column of news cards that is exactly what a house ad looks
+ * like -- readers' eyes skip it. Now it is an editorial invitation: paper
+ * surface, a dawn rule down the left edge, the ask in display type.
+ */
 export function CityPrompt({ lang }: { lang: Lang }) {
   return (
     <Link
       href={localePath('/city', lang)}
-      className="group relative block overflow-hidden rounded-lg bg-linear-[135deg,var(--indigo),var(--dawn3)] px-5 py-6 text-white"
+      className="group flex items-center gap-4 rounded-md border border-[var(--border)] border-l-[3px] border-l-[var(--dawn3)] bg-[var(--surface)] px-4 py-4 transition-colors hover:border-[var(--dawn2)] hover:border-l-[var(--dawn3)] sm:px-5"
     >
-      {/* A sunrise arc, echoing the सच की पहली किरण tagline. Pure CSS, so it
-          costs nothing and never fails to load. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -right-10 -bottom-16 h-44 w-44 rounded-full bg-[var(--dawn1)]/25 blur-xl"
-      />
-      <p className="relative font-display text-xl font-bold">अपना शहर चुनें</p>
-      <p className="relative mt-1 text-sm opacity-90">
-        अपने शहर और ज़िले की खबरें सबसे ऊपर देखें।
-      </p>
-      <span className="relative mt-3 inline-block rounded-md bg-white/20 px-3 py-1.5 text-sm font-semibold transition-colors group-hover:bg-white/30">
-        शहर चुनें <span aria-hidden>▸</span>
+        className="hidden shrink-0 text-[var(--dawn3)] sm:block"
+      >
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+          />
+          <circle cx="12" cy="10" r="2.4" stroke="currentColor" strokeWidth="1.7" />
+        </svg>
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-display text-lg font-bold tracking-[-0.012em]">
+          अपना शहर चुनें
+        </span>
+        <span className="mt-0.5 block text-sm text-[var(--fg-soft)]">
+          अपने शहर और ज़िले की खबरें सबसे ऊपर देखें।
+        </span>
+      </span>
+      <span className="shrink-0 text-sm font-semibold text-[var(--dawn3)] group-hover:underline">
+        चुनें <span aria-hidden>▸</span>
       </span>
     </Link>
   )

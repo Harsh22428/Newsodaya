@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getCityFeed, getSectionFeed, ApiError } from '@/lib/api'
 import { isLang, localePath, resolveSegment } from '@/lib/routing'
-import { ArticleRow, CardGrid, LeadStory } from '@/components/home'
+import { ArticleRow, CardGrid, LeadStory, TopStories } from '@/components/home'
 import { AdSlot } from '@/components/ads/AdSlot'
 import { BlockTitle, EmptyState } from '@/components/ui'
 import { BreadcrumbLd, ItemListLd } from '@/components/seo/JsonLd'
@@ -88,8 +88,13 @@ export default async function SegmentPage({
   if (!data) notFound()
 
   const [lead, ...rest] = data.articles
-  const grid = rest.slice(0, 6)
-  const list = rest.slice(6)
+  // The lead shares the hero row with the next four headlines, exactly as on
+  // home. Given the full 1180px column to itself it rendered a 1120x630
+  // photograph -- a billboard, not a section front -- and pushed every other
+  // story in the section below the fold.
+  const topStories = rest.slice(0, 4)
+  const grid = rest.slice(4, 10)
+  const list = rest.slice(10)
 
   const heading = data.kind === 'city' ? `${data.title} की खबरें` : data.title
 
@@ -120,7 +125,10 @@ export default async function SegmentPage({
         />
       ) : (
         <>
-          <LeadStory article={lead} lang={lang} />
+          <div className="grid gap-6 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+            <LeadStory article={lead} lang={lang} />
+            <TopStories articles={topStories} lang={lang} title="इस सेक्शन में और" />
+          </div>
 
           <AdSlot placement="section-atf" size="728x90" className="my-8" />
 

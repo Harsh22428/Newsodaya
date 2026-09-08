@@ -25,7 +25,7 @@ import {
 import { ShortNewsPreview } from '@/components/shortnews'
 import { RashifalStrip } from '@/components/rashifal'
 import { AdSlot } from '@/components/ads/AdSlot'
-import { BlockTitle, EmptyState } from '@/components/ui'
+import { BlockTitle, Chip, EmptyState } from '@/components/ui'
 import { ItemListLd } from '@/components/seo/JsonLd'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
@@ -111,17 +111,22 @@ export default async function HomePage({
     cityFeed?.city?.name_hi ?? cityFeed?.city?.name_en ?? city ?? 'आपका शहर'
 
   return (
-    <div className="wrap py-5">
+    <div className="wrap py-4 sm:py-5 lg:py-6">
       <ItemListLd articles={articles} siteUrl={SITE_URL} name="मुख्य खबरें" />
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)]">
+      {/* Two columns only from lg (1024px) up. Below that the rail stacks,
+          because a 300px ad plus a readable feed does not fit in a tablet's
+          portrait width -- and the rail is given a fixed 300px rather than a
+          ratio so the ad slots inside it are never squeezed narrower than the
+          creative they reserve height for. */}
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] xl:gap-10 xl:grid-cols-[minmax(0,1fr)_336px]">
         {/* ------------------------------------------------ main column --- */}
-        <div className="min-w-0 space-y-9">
+        <div className="min-w-0 space-y-8 sm:space-y-9">
           <BreakingBox items={breaking} lang={lang} />
 
           {/* --- the hero block: lead + companion headline stack --------- */}
           {lead ? (
-            <div className="grid gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+            <div className="grid gap-6 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
               <LeadStory article={lead} lang={lang} />
               <TopStories articles={topStories} lang={lang} />
             </div>
@@ -133,7 +138,10 @@ export default async function HomePage({
             />
           )}
 
-          <AdSlot placement="home-atf" size="300x250" />
+          {/* in-article, not 300x250: a fixed 300px creative centred in a
+              700px column leaves ~200px of blank paper on each side and reads
+              as a rendering failure. This unit fills the measure. */}
+          <AdSlot placement="home-atf" size="in-article" />
 
           {grid.length > 0 && (
             <section>
@@ -173,7 +181,7 @@ export default async function HomePage({
               past the entire feed to reach शॉर्ट खबरें -- one of the five
               things in the bottom tab bar. Hidden from lg up so desktop does
               not show them twice. */}
-          <div className="grid gap-6 sm:grid-cols-2 lg:hidden">
+          <div className="grid gap-6 md:grid-cols-2 lg:hidden">
             {shorts.data.length > 0 && (
               <section className="railbox">
                 <BlockTitle title="शॉर्ट खबरें" href={localePath('/short-news', lang)} />
@@ -197,10 +205,10 @@ export default async function HomePage({
         </div>
 
         {/* ------------------------------------------------------- rail ---
-            Sticky from `lg` up: the main column runs several screens longer
-            than the rail, and without this the शॉर्ट खबरें and राशिफल boxes
-            are stranded at the top of the page after the first scroll. */}
-        <aside className="space-y-6 self-start lg:rail-sticky">
+            Flows with the page; only the low ad sticks. The rail carries
+            enough modules now to run most of the main column's length, which
+            is what stops the right half of a laptop screen going blank. */}
+        <aside className="min-w-0 space-y-6 self-start">
           <AdSlot placement="rail-top" size="300x250" />
 
           <EditorPicks articles={picks} lang={lang} />
@@ -252,6 +260,26 @@ export default async function HomePage({
               </p>
             )}
           </section>
+
+          {/* A second unit low in the rail. Without it the rail ended a third
+              of the way down and the right half of a laptop screen was blank
+              paper for the rest of the page. */}
+          <div className="hidden lg:block lg:rail-sticky">
+            <AdSlot placement="rail-mid" size="300x250" />
+          </div>
+
+          {config.trendingChips.length > 0 && (
+            <section className="railbox hidden lg:block">
+              <BlockTitle title="ट्रेंडिंग" />
+              <div className="flex flex-wrap gap-2">
+                {config.trendingChips.map((t) => (
+                  <Chip key={t.slug} href={localePath(`/tag/${t.slug}`, lang)}>
+                    {lang === 'en' ? (t.name_en ?? t.name_hi) : t.name_hi}
+                  </Chip>
+                ))}
+              </div>
+            </section>
+          )}
 
           <p className="text-xs text-[var(--fg-faint)]">
             <Link href={`/short-news/${today}`} className="hover:underline">

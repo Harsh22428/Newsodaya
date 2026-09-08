@@ -11,6 +11,17 @@ import { localePath, type Lang } from '@/lib/i18n'
  * Contact before it will approve a news site (ADSENSE §3.1). All four rules
  * point at the same set of links, so they live here on every page.
  */
+/** The verticals. They have tabs on mobile but were unreachable from the
+ *  footer, which is where a desktop reader looks for them. */
+const FEATURE_LINKS = [
+  { href: '/short-news', label: 'शॉर्ट खबरें' },
+  { href: '/rashifal', label: 'राशिफल' },
+  { href: '/adhyatm', label: 'अध्यात्म' },
+  { href: '/jobs', label: 'जॉब्स' },
+  { href: '/public-report', label: 'पब्लिक रिपोर्ट' },
+  { href: '/city', label: 'अपना शहर चुनें' },
+]
+
 const LEGAL_LINKS = [
   { slug: 'about', label: 'हमारे बारे में' },
   { slug: 'contact', label: 'संपर्क करें' },
@@ -28,14 +39,22 @@ export function Footer({ config, lang }: { config: AppConfig; lang: Lang }) {
 
   return (
     <footer className="mt-16 border-t border-[var(--border)] bg-[var(--surface2)]">
-      <div className="wrap grid gap-8 py-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      {/* Four columns from lg. With three, the brand column was given 1.4fr
+          for three short lines and the footer ended in a wide empty rectangle
+          under the wordmark. */}
+      <div className="wrap grid gap-x-8 gap-y-9 py-9 sm:grid-cols-2 md:py-11 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
           <p className="font-display text-2xl font-bold tracking-[-0.02em]">
             News<em className="not-italic text-[var(--dawn3)]">odaya</em>
           </p>
           <p className="mt-1 text-sm text-[var(--fg-soft)]">सच की पहली किरण</p>
-          <p className="mt-4 max-w-[46ch] text-sm text-[var(--fg-soft)]">
+          <p className="mt-4 max-w-[42ch] text-sm leading-normal text-[var(--fg-soft)]">
             स्थानीय खबरें, शॉर्ट खबरें और पब्लिक रिपोर्ट — एक ही जगह।
+          </p>
+          <p className="mt-4 text-xs text-[var(--fg-faint)]">
+            <Link href={localePath('/short-news', lang)} className="hover:text-[var(--dawn3)]">
+              आज की शॉर्ट खबरें ▸
+            </Link>
           </p>
         </div>
 
@@ -48,6 +67,21 @@ export function Footer({ config, lang }: { config: AppConfig; lang: Lang }) {
               <li key={s.slug}>
                 <Link href={localePath(`/${s.slug}`, lang)} className="hover:text-[var(--dawn3)]">
                   {s.name_hi}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="फ़ीचर्स">
+          <h2 className="mb-3 text-sm font-semibold tracking-[0.1em] uppercase text-[var(--fg-faint)]">
+            फ़ीचर्स
+          </h2>
+          <ul className="space-y-2 text-sm">
+            {FEATURE_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={localePath(l.href, lang)} className="hover:text-[var(--dawn3)]">
+                  {l.label}
                 </Link>
               </li>
             ))}
