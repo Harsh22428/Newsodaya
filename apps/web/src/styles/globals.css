@@ -279,7 +279,7 @@
   .disclaimer {
     font-size: var(--text-sm);
     color: var(--fg-soft);
-    background: var(--surface-2);
+    background: var(--surface2);
     border-left: 3px solid var(--warn);
     padding: 10px 12px;
     border-radius: 0 var(--radius-md) var(--radius-md) 0;
@@ -451,9 +451,9 @@
   .skeleton {
     background: linear-gradient(
       90deg,
-      var(--surface-2) 25%,
-      color-mix(in srgb, var(--fg) 6%, var(--surface-2)) 37%,
-      var(--surface-2) 63%
+      var(--surface2) 25%,
+      color-mix(in srgb, var(--fg) 6%, var(--surface2)) 37%,
+      var(--surface2) 63%
     );
     background-size: 400% 100%;
     animation: nd-shimmer 1.4s ease infinite;
@@ -485,7 +485,7 @@
       color 0.15s;
   }
   .iconbtn:hover {
-    background: var(--surface-2);
+    background: var(--surface2);
     color: var(--fg);
   }
 

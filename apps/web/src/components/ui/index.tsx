@@ -305,7 +305,7 @@ export function EmptyState({
   action?: { href: string; label: string }
 }) {
   return (
-    <div className="rounded-lg border border-dashed border-[var(--border)] bg-[var(--surface-2)]/40 px-6 py-12 text-center">
+    <div className="rounded-lg border border-dashed border-[var(--border)] bg-[var(--surface2)]/40 px-6 py-12 text-center">
       <p className="font-display text-lg">{title}</p>
       {hint && <p className="mt-2 text-sm text-[var(--fg-soft)]">{hint}</p>}
       {action && (

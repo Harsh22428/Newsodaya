@@ -37,7 +37,7 @@ export default async function ReportAbusePage({
       <AbuseForm entityType="public-report" entityId={id} />
 
       {officer?.name && (
-        <div className="mt-8 rounded-md border border-[var(--border)] bg-[var(--surface-2)] p-4 text-sm">
+        <div className="mt-8 rounded-md border border-[var(--border)] bg-[var(--surface2)] p-4 text-sm">
           <h2 className="mb-1 font-semibold">शिकायत अधिकारी</h2>
           <p className="text-[var(--fg-soft)]">
             {officer.name}

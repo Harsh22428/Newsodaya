@@ -111,7 +111,7 @@ export function Header({
           {user ? (
             <Link
               href={localePath('/profile', lang)}
-              className="ml-1 flex items-center gap-2 rounded-full py-1 pr-2.5 pl-1 hover:bg-[var(--surface-2)]"
+              className="ml-1 flex items-center gap-2 rounded-full py-1 pr-2.5 pl-1 hover:bg-[var(--surface2)]"
               aria-label="प्रोफाइल"
             >
               <Avatar name={user.name} size={28} />

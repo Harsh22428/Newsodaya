@@ -24,6 +24,14 @@ import {
   fontSize,
 } from './tokens'
 
+/**
+ * camelCase -> kebab-case. NOTE: a trailing digit stays attached to the word,
+ * so `surface2` emits `--surface2` and `fgSoft` emits `--fg-soft`. Consuming
+ * CSS must spell it `var(--surface2)`; `var(--surface-2)` is undefined and
+ * fails silently, taking the whole declaration with it -- which is exactly how
+ * the skeleton shimmer and the icon-button hover were dead for a while. The
+ * Tailwind alias `bg-surface-2` is a separate thing and does have the hyphen.
+ */
 const kebab = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 
 const semanticVars = (theme: 'light' | 'dark', indent = '  ') =>

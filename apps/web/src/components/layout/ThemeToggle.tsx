@@ -9,6 +9,12 @@ import { useEffect, useState } from 'react'
  * Renders a fixed-size placeholder until mounted. The server cannot know the
  * reader's theme, so rendering the real icon immediately would either mismatch
  * on hydration or shift the header once resolved.
+ *
+ * `mounted` has to gate the LABEL as well as the icon. next-themes resolves
+ * the theme synchronously in the provider, so the very first client render
+ * already knows the OS is dark while the server markup says otherwise -- and
+ * a mismatched aria-label makes React abandon patching that whole subtree,
+ * which it reports as a hydration error on every page load.
  */
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
@@ -21,7 +27,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      aria-label={isDark ? 'लाइट मोड' : 'डार्क मोड'}
+      aria-label={mounted ? (isDark ? 'लाइट मोड' : 'डार्क मोड') : 'थीम बदलें'}
       className="iconbtn"
     >
       {/* Unicode ☀/☾ render at wildly different weights across Android

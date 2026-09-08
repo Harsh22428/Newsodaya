@@ -27,7 +27,7 @@ export function Footer({ config, lang }: { config: AppConfig; lang: Lang }) {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="mt-16 border-t border-[var(--border)] bg-[var(--surface-2)]">
+    <footer className="mt-16 border-t border-[var(--border)] bg-[var(--surface2)]">
       <div className="wrap grid gap-8 py-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="font-display text-2xl font-bold tracking-[-0.02em]">
