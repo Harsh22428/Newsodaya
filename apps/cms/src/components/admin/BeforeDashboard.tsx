@@ -43,18 +43,83 @@ function istLongDate(now = new Date()): string {
   }).format(now)
 }
 
+function istGreeting(now = new Date()): string {
+  const hour = Number(
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', hour12: false })
+      .format(now),
+  )
+  if (hour >= 4 && hour < 12) return 'सुप्रभात'
+  if (hour >= 12 && hour < 17) return 'नमस्कार'
+  return 'शुभ संध्या'
+}
+
 type Tone = 'neutral' | 'attention' | 'urgent' | 'clear'
+
+/**
+ * Stroke icons, 24px grid. Inline rather than an icon package: seven glyphs
+ * do not justify a dependency in the admin bundle.
+ */
+const ICONS = {
+  report: ['m3 11 18-5v12L3 14v-3z', 'M11.6 16.8a3 3 0 1 1-5.8-1.6'],
+  shield: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', 'M12 8v4', 'M12 16h.01'],
+  draft: ['M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z', 'M14 2v6h6', 'M16 13H8', 'M16 17H8'],
+  clock: ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z', 'M12 6v6l4 2'],
+  zap: ['M13 2 3 14h9l-1 8 10-12h-9l1-8z'],
+  sun: [
+    'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+    'M12 2v2', 'M12 20v2', 'm4.93 4.93 1.41 1.41', 'm17.66 17.66 1.41 1.41',
+    'M2 12h2', 'M20 12h2', 'm6.34 17.66-1.41 1.41', 'm19.07 4.93-1.41 1.41',
+  ],
+  plus: ['M12 5v14', 'M5 12h14'],
+  flash: ['M4 6h16', 'M4 12h16', 'M4 18h10'],
+  image: [
+    'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z',
+    'M8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z', 'm21 15-5-5L5 21',
+  ],
+  arrow: ['M5 12h14', 'm12 5 7 7-7 7'],
+} as const
+
+type IconName = keyof typeof ICONS
+
+function Glyph({ name, size = 18 }: { name: IconName; size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      focusable="false"
+    >
+      {ICONS[name].map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
+  )
+}
 
 type Tile = {
   label: string
   hint: string
   href: string
+  icon: IconName
   count: number | null
   /** Applied only when count > 0, so a clear desk never looks alarming. */
   tone?: Tone
   /** Tone to use at zero. Defaults to neutral. */
   zeroTone?: Tone
 }
+
+/** One-click starts for the things the desk creates most often. */
+const ACTIONS: { label: string; href: string; icon: IconName }[] = [
+  { label: 'शॉर्ट खबर', href: '/admin/collections/short-news/create', icon: 'flash' },
+  { label: 'राशिफल', href: '/admin/collections/horoscope/create', icon: 'sun' },
+  { label: 'मीडिया', href: '/admin/collections/media/create', icon: 'image' },
+]
 
 async function safeCount(
   payload: Payload,
@@ -111,6 +176,7 @@ export async function BeforeDashboard({ payload, user }: { payload: Payload; use
       label: 'पब्लिक रिपोर्ट',
       hint: 'मॉडरेशन के इंतज़ार में',
       href: '/admin/collections/public-reports?where[or][0][and][0][status][equals]=pending',
+      icon: 'report',
       count: pendingReports,
       tone: 'attention',
     },
@@ -121,6 +187,7 @@ export async function BeforeDashboard({ payload, user }: { payload: Payload; use
           ? `${staleAbuse} 24 घंटे से लंबित — IT Rules`
           : 'खुली शिकायतें',
       href: '/admin/collections/abuse-reports?where[or][0][and][0][status][equals]=open',
+      icon: 'shield',
       count: openAbuse,
       tone: staleAbuse && staleAbuse > 0 ? 'urgent' : 'attention',
     },
@@ -128,18 +195,21 @@ export async function BeforeDashboard({ payload, user }: { payload: Payload; use
       label: 'ड्राफ्ट',
       hint: 'अप्रकाशित लेख',
       href: '/admin/collections/articles?where[or][0][and][0][_status][equals]=draft',
+      icon: 'draft',
       count: drafts,
     },
     {
       label: 'शेड्यूल्ड',
       hint: 'भविष्य में प्रकाशित होंगे',
       href: '/admin/collections/articles?sort=-publishedAt',
+      icon: 'clock',
       count: scheduled,
     },
     {
       label: 'ब्रेकिंग लाइव',
-      hint: 'लाल बॉक्स में — 6 लाइन तक',
+      hint: (breakingLive ?? 0) > 6 ? 'बॉक्स भरा — 6 से ज़्यादा' : 'लाल बॉक्स में — 6 लाइन तक',
       href: '/admin/collections/articles?where[or][0][and][0][isBreaking][equals]=true',
+      icon: 'zap',
       count: breakingLive,
       // Six is the box's capacity (PRD §6.2). More than that and headlines
       // silently fall off the home page.
@@ -147,25 +217,51 @@ export async function BeforeDashboard({ payload, user }: { payload: Payload; use
     },
     {
       label: 'आज का राशिफल',
-      hint: horoscopeMissing === 0 ? 'सभी 24 प्रविष्टियाँ तैयार' : '12 राशि × 2 भाषा बाकी',
+      hint: horoscopeMissing === 0 ? 'सभी 24 प्रविष्टियाँ तैयार' : 'प्रविष्टियाँ बाकी (12 राशि × 2 भाषा)',
       href: '/admin/collections/horoscope?sort=-date',
+      icon: 'sun',
       count: horoscopeMissing,
       tone: 'attention',
       zeroTone: 'clear',
     },
   ]
 
+  const name = (user as { name?: string } | undefined)?.name?.trim().split(/\s+/)[0]
+  const needsYou = tiles.filter(
+    (t) => t.count !== null && t.count > 0 && (t.tone === 'attention' || t.tone === 'urgent'),
+  ).length
+
   return (
     <section className="nd-desk" aria-labelledby="nd-desk-title">
-      <div className="nd-desk__head">
-        <div>
-          <h2 className="nd-desk__title" id="nd-desk-title">
-            आज का डेस्क
-          </h2>
-          <p className="nd-desk__sub">जिन पर अभी कार्रवाई चाहिए — क्लिक करते ही वही सूची खुलेगी।</p>
+      <header className="nd-desk__head">
+        <div className="nd-desk__intro">
+          <p className="nd-desk__eyebrow">
+            {istLongDate()} · IST
+          </p>
+          <h1 className="nd-desk__title" id="nd-desk-title">
+            {istGreeting()}
+            {name ? `, ${name}` : ''}
+          </h1>
+          <p className="nd-desk__sub">
+            {needsYou > 0
+              ? `आज के डेस्क पर ${needsYou} कतारों को आपकी ज़रूरत है।`
+              : 'डेस्क साफ़ है — कोई कतार आपका इंतज़ार नहीं कर रही।'}
+          </p>
         </div>
-        <span className="nd-desk__date">{istLongDate()} · IST</span>
-      </div>
+
+        <div className="nd-desk__actions">
+          {ACTIONS.map((a) => (
+            <a key={a.href} className="nd-action" href={a.href}>
+              <Glyph name={a.icon} size={16} />
+              {a.label}
+            </a>
+          ))}
+          <a className="nd-action nd-action--primary" href="/admin/collections/articles/create">
+            <Glyph name="plus" size={16} />
+            नया लेख
+          </a>
+        </div>
+      </header>
 
       <div className="nd-desk__grid">
         {tiles.map((t) => {
@@ -173,19 +269,23 @@ export async function BeforeDashboard({ payload, user }: { payload: Payload; use
             t.count === null || t.count === 0 ? (t.zeroTone ?? 'neutral') : (t.tone ?? 'neutral')
 
           return (
-            <a
-              key={t.label}
-              href={t.href}
-              className={tone === 'neutral' ? 'nd-tile' : `nd-tile nd-tile--${tone}`}
-            >
-              <span className="nd-tile__label">
-                {tone !== 'neutral' && <span className="nd-dot" aria-hidden />}
-                {t.label}
+            <a key={t.label} href={t.href} className={`nd-tile nd-tile--${tone}`}>
+              <span className="nd-tile__top">
+                <span className="nd-tile__label">{t.label}</span>
+                <span className="nd-tile__icon">
+                  <Glyph name={t.icon} />
+                </span>
               </span>
               {/* A failed count reads as a dash, never as a confident zero --
                   "0 pending reports" would be a lie worth acting on. */}
               <span className="nd-tile__value">{t.count === null ? '—' : t.count}</span>
-              <span className="nd-tile__hint">{t.count === null ? 'गणना उपलब्ध नहीं' : t.hint}</span>
+              <span className="nd-tile__hint">
+                {tone !== 'neutral' && <span className="nd-dot" aria-hidden />}
+                {t.count === null ? 'गणना उपलब्ध नहीं' : t.hint}
+              </span>
+              <span className="nd-tile__go" aria-hidden>
+                <Glyph name="arrow" size={16} />
+              </span>
             </a>
           )
         })}
@@ -196,6 +296,8 @@ export async function BeforeDashboard({ payload, user }: { payload: Payload; use
           कुछ गणनाएँ आपकी भूमिका के अनुसार सीमित हो सकती हैं।
         </p>
       )}
+
+      <h2 className="nd-desk__section">सभी संग्रह</h2>
     </section>
   )
 }

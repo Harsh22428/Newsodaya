@@ -68,7 +68,13 @@ export default buildConfig({
     components: {
       // "आज का डेस्क" work queue, above the stock collection cards.
       beforeDashboard: ['/components/admin/BeforeDashboard#BeforeDashboard'],
-      beforeLogin: ['/components/admin/BeforeLogin#BeforeLogin'],
+      beforeNavLinks: ['/components/admin/Brand#NavBrand'],
+      // Payload's own logo and glyph otherwise appear on the login page and
+      // in every breadcrumb.
+      graphics: {
+        Logo: '/components/admin/Brand#Logo',
+        Icon: '/components/admin/Brand#Icon',
+      },
     },
     importMap: {
       // Component paths above resolve against src/, not process.cwd(). Without
