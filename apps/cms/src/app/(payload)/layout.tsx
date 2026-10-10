@@ -6,6 +6,13 @@ import { importMap } from './admin/importMap.js'
 import React from 'react'
 
 import '@payloadcms/next/css'
+// The Newsodaya admin theme. MUST come after Payload's own sheet -- it
+// overrides --color-base-* and a handful of component rules, and CSS order
+// is the only thing making those win. Plain .css rather than the .scss
+// create-payload-app scaffolds: nothing in it needs a SCSS feature, and
+// `sass` is not a dependency of this app.
+import './custom.css'
+import { sans, serif } from './fonts'
 
 type Args = { children: React.ReactNode }
 
@@ -15,7 +22,12 @@ const serverFunction: ServerFunctionClient = async function (args) {
 }
 
 const Layout = ({ children }: Args) => (
-  <RootLayout config={config} importMap={importMap} serverFunction={serverFunction}>
+  <RootLayout
+    config={config}
+    htmlProps={{ className: `${sans.variable} ${serif.variable}` }}
+    importMap={importMap}
+    serverFunction={serverFunction}
+  >
     {children}
   </RootLayout>
 )

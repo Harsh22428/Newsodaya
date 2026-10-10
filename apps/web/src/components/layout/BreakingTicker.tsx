@@ -24,13 +24,23 @@ export function BreakingTicker({ items }: { items: { href: string; title: string
   if (!item) return null
 
   return (
+    // The red band stays full-bleed -- an inset breaking bar reads as a
+    // component rather than an alert -- but its CONTENT sits on the same
+    // gutter as the rest of the page, so on a wide screen the ब्रेकिंग tag
+    // lines up with the masthead instead of floating at the window edge.
     <div className="tickerbar">
-      <span className="tag">ब्रेकिंग</span>
-      {/* aria-live so a screen reader announces a rotation rather than
-          silently swapping the text under the user. */}
-      <Link href={item.href} className="line-clamp-1 flex-1 hover:underline" aria-live="polite">
-        {item.title}
-      </Link>
+      <div className="wrap flex items-center gap-2.5">
+        <span className="tag">ब्रेकिंग</span>
+        {/* aria-live so a screen reader announces a rotation rather than
+            silently swapping the text under the user. */}
+        <Link
+          href={item.href}
+          className="line-clamp-1 min-w-0 flex-1 hover:underline"
+          aria-live="polite"
+        >
+          {item.title}
+        </Link>
+      </div>
     </div>
   )
 }

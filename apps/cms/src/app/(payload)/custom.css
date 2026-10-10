@@ -1,0 +1,1010 @@
+/**
+ * Newsodaya admin theme.
+ *
+ * Target: design/screenshots/05-cms-*.png -- an indigo sidebar, a paper page,
+ * white cards with a hairline border, dawn orange as the one action colour,
+ * and red kept for breaking news and rejection only.
+ *
+ * How it hooks into Payload (3.88):
+ *
+ *   - Payload wraps all of its CSS in `@layer payload-default`. Everything in
+ *     this file is unlayered, and unlayered rules beat layered ones whatever
+ *     their specificity. So selectors here stay short and plain -- no
+ *     !important, no specificity games.
+ *   - Payload derives every surface from --color-base-0..1000 and flips the
+ *     mapping itself in dark mode (elevation-0 -> base-900). Define the scale
+ *     ONCE, light to dark. The previous version of this file also redefined
+ *     the scale under [data-theme='dark'], which flipped it a second time and
+ *     left dark mode with pale backgrounds under pale text.
+ *   - Only classes that exist in 3.88's shipped CSS are targeted. An upgrade
+ *     that renames one degrades that element to stock, never to broken.
+ *
+ * Fonts come from next/font in ./fonts.ts (self-hosted, like apps/web).
+ */
+
+/* ------------------------------------------------------------------ tokens --- */
+:root {
+  --nd-indigo: #2a2350;
+  --nd-dawn-1: #f7c948;
+  --nd-dawn-2: #ef8a2b;
+  --nd-dawn-3: #c2410c;
+  --nd-breaking: #d61f26;
+  --nd-ok: #1f7a4d;
+  --nd-warn: #b26a00;
+
+  --nd-page: #f8f6f2;
+  --nd-surface: #ffffff;
+  --nd-surface-2: #faf8f5;
+  --nd-line: #e7e2da;
+  --nd-line-strong: #d8d1c6;
+  --nd-muted: #6f6a67;
+
+  --nd-accent: var(--nd-dawn-3);
+  --nd-accent-hover: #a8380a;
+  --nd-accent-soft: color-mix(in srgb, var(--nd-dawn-3) 10%, transparent);
+  --nd-ring: color-mix(in srgb, var(--nd-dawn-2) 35%, transparent);
+
+  --nd-nav-bg: var(--nd-indigo);
+  --nd-nav-text: rgb(255 255 255 / 0.72);
+  --nd-nav-text-strong: #ffffff;
+  --nd-nav-muted: rgb(255 255 255 / 0.42);
+  --nd-nav-hover: rgb(255 255 255 / 0.06);
+  --nd-nav-active: rgb(255 255 255 / 0.1);
+
+  --nd-shadow-sm: 0 1px 2px rgb(22 18 28 / 0.05);
+  --nd-shadow-md: 0 1px 2px rgb(22 18 28 / 0.04), 0 6px 20px -8px rgb(22 18 28 / 0.14);
+  --nd-shadow-lg: 0 24px 60px -24px rgb(10 6 30 / 0.45);
+
+  --nd-font-body: var(--nd-font-sans), 'Nirmala UI', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --nd-font-display: var(--nd-font-serif), 'Nirmala UI', Georgia, serif;
+
+  /* Payload's own knobs. */
+  --font-body: var(--nd-font-body);
+  --style-radius-s: 6px;
+  --style-radius-m: 8px;
+  --style-radius-l: 12px;
+  --theme-bg: var(--nd-page);
+  --theme-input-bg: var(--nd-surface);
+  --theme-border-color: var(--nd-line);
+  --accessibility-outline: 2px solid var(--nd-dawn-2);
+
+  /* One scale, light (0) to dark (1000), faintly warm at the light end and
+     faintly indigo at the dark end. Payload flips it for dark mode. */
+  --color-base-0: #ffffff;
+  --color-base-50: #f8f6f2;
+  --color-base-100: #f0ede8;
+  --color-base-150: #e7e2da;
+  --color-base-200: #d8d1c6;
+  --color-base-250: #c7c0b6;
+  --color-base-300: #b5aea5;
+  --color-base-350: #a39c95;
+  --color-base-400: #918a85;
+  --color-base-450: #7f7975;
+  --color-base-500: #6f6a67;
+  --color-base-550: #605b5a;
+  --color-base-600: #524d4e;
+  --color-base-650: #454043;
+  --color-base-700: #393439;
+  --color-base-750: #2f2a32;
+  --color-base-800: #25212a;
+  --color-base-850: #1d1a23;
+  --color-base-900: #16131b;
+  --color-base-950: #110f15;
+  --color-base-1000: #0b0a0e;
+
+  --color-success-500: var(--nd-ok);
+  --color-warning-500: var(--nd-warn);
+  --color-error-500: var(--nd-breaking);
+}
+
+html[data-theme='dark'] {
+  --nd-page: #131117;
+  --nd-surface: #1b1820;
+  --nd-surface-2: #201c26;
+  --nd-line: #2e2935;
+  --nd-line-strong: #3d3745;
+  --nd-muted: #a39c95;
+
+  /* Deep sun is too dark to read on a dark page; horizon orange is not. */
+  --nd-accent: var(--nd-dawn-2);
+  --nd-accent-hover: #f5a052;
+  --nd-accent-soft: color-mix(in srgb, var(--nd-dawn-2) 14%, transparent);
+
+  --nd-nav-bg: #1c1736;
+
+  --nd-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --nd-shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -10px rgb(0 0 0 / 0.5);
+
+  --theme-bg: var(--nd-page);
+  --theme-input-bg: var(--nd-surface);
+  --theme-border-color: var(--nd-line);
+}
+
+/* -------------------------------------------------------------- typography ---
+ * Payload runs at 13px with a 20px line. That is fine for Latin and cramped
+ * for Devanagari, whose matras stack above and below the line. 14px / 22px
+ * everywhere the screen allows it. Spacing is rem-based, so it scales too.
+ */
+html {
+  font-size: 14px;
+  line-height: 22px;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 13px;
+  }
+}
+
+body,
+input,
+textarea,
+select,
+button {
+  font-family: var(--nd-font-body);
+}
+
+h1,
+h2,
+h3,
+.list-header__title {
+  font-family: var(--nd-font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.list-header__title {
+  font-size: 1.85rem;
+  line-height: 1.25;
+}
+
+/* The editor is where headlines are written. Article-scale type here means
+   what the writer sees maps to what the reader gets. */
+.rich-text-lexical .ContentEditable__root {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.rich-text-lexical h2,
+.rich-text-lexical h3 {
+  font-family: var(--nd-font-display);
+}
+
+/* IDs, dates and counts are scanned, not read. Tabular digits keep columns
+   from jittering as a list re-sorts. */
+.cell-id,
+.cell-createdAt,
+.cell-updatedAt,
+.cell-publishedAt,
+.cell-expiresAt,
+.cell-date,
+.cell-lastDate,
+.cell-sortOrder {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+a {
+  color: var(--nd-accent);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--nd-dawn-1) 45%, transparent);
+}
+
+/* ------------------------------------------------------------------ sidebar ---
+ * Indigo in both themes, as in the design. The sidebar is the one piece of
+ * chrome that says "this is the desk, not the live site" at a glance.
+ */
+.nav {
+  background: var(--nd-nav-bg);
+  border-right: 0;
+  color: var(--nd-nav-text);
+}
+
+.nav .icon .stroke,
+.nav svg .stroke {
+  stroke: currentColor;
+}
+
+.nav .icon .fill,
+.nav svg .fill {
+  fill: currentColor;
+}
+
+.nav__scroll {
+  scrollbar-width: none;
+}
+
+/* Group headings: Content, Moderation, Geo... they are the map of the CMS. */
+.nav-group {
+  margin-bottom: 18px;
+}
+
+.nav-group__toggle {
+  color: var(--nd-nav-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  padding-inline: 10px;
+}
+
+.nav-group__toggle:hover,
+.nav-group__toggle:focus-visible {
+  color: var(--nd-nav-text-strong);
+}
+
+.nav-group__indicator svg .stroke,
+.nav-group__toggle:hover .stroke,
+.nav-group__toggle:focus-visible .stroke {
+  stroke: currentColor;
+}
+
+.nav__link {
+  width: 100%;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--nd-nav-text);
+  font-weight: 500;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.nav a.nav__link:hover,
+.nav a.nav__link:focus-visible {
+  text-decoration: none;
+  background: var(--nd-nav-hover);
+  color: var(--nd-nav-text-strong);
+}
+
+/* 3.88 marks the current page with a div.nav__link holding an indicator,
+   not with .active on an anchor. */
+.nav__link:has(.nav__link-indicator),
+.nav__link.active {
+  background: var(--nd-nav-active);
+  color: var(--nd-nav-text-strong);
+  font-weight: 600;
+  padding-left: 10px;
+}
+
+.nav__link-indicator {
+  inset-inline-start: 0;
+  width: 3px;
+  height: 18px;
+  border-radius: 0 3px 3px 0;
+  background: var(--nd-dawn-1);
+}
+
+.nav__label {
+  color: inherit;
+}
+
+.nav__controls {
+  width: 100%;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  padding-top: 14px;
+  color: var(--nd-nav-text);
+}
+
+.nav__controls a,
+.nav__controls button {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav__controls a:hover,
+.nav__controls button:hover {
+  color: var(--nd-nav-text-strong);
+}
+
+.nav__mobile-close {
+  color: var(--nd-nav-text-strong);
+}
+
+/* Brand block (components/admin/Brand.tsx#NavBrand). */
+.nd-navbrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 10px 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  color: var(--nd-nav-text-strong);
+  text-decoration: none;
+}
+
+.nd-navbrand .nd-mark {
+  flex: none;
+  /* The mark is indigo on indigo here; a hairline keeps its edge. */
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+
+.nd-navbrand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.nd-navbrand__name {
+  font-family: var(--nd-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.nd-navbrand__sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--nd-nav-muted);
+}
+
+/* ------------------------------------------------------------- top header --- */
+.app-header__bg {
+  background: color-mix(in srgb, var(--nd-page) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--nd-line);
+}
+
+.step-nav {
+  font-size: 0.9rem;
+  color: var(--nd-muted);
+}
+
+.step-nav a {
+  color: var(--theme-text);
+  font-weight: 600;
+}
+
+.step-nav a:hover,
+.step-nav a:focus-visible {
+  color: var(--nd-accent);
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------------ buttons ---
+ * Payload drives buttons through --bg-color / --color / --hover-bg, so the
+ * brand goes in there rather than onto background-color directly -- that way
+ * the disabled state, which re-sets the same variables, still works.
+ */
+.btn {
+  font-weight: 600;
+}
+
+.btn--style-primary {
+  --bg-color: var(--nd-accent);
+  --color: #ffffff;
+  --hover-bg: var(--nd-accent-hover);
+  --hover-color: #ffffff;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--nd-dawn-3) 35%, transparent);
+}
+
+.btn--style-primary.btn--disabled {
+  --bg-color: var(--theme-elevation-150);
+  --color: var(--theme-elevation-500);
+  --hover-bg: var(--bg-color);
+  --hover-color: var(--color);
+  box-shadow: none;
+}
+
+.btn--style-secondary {
+  --bg-color: var(--nd-surface);
+  box-shadow: var(--nd-shadow-sm);
+}
+
+.btn--style-secondary:not(.btn--disabled):hover {
+  --hover-color: var(--nd-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--nd-dawn-2);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------- inputs --- */
+.field-type input:not([type='checkbox']):not([type='radio']),
+.field-type textarea {
+  box-shadow: var(--nd-shadow-sm);
+  border-color: var(--nd-line-strong);
+}
+
+.field-type input:not([type='checkbox']):not([type='radio']):hover,
+.field-type textarea:hover {
+  border-color: var(--theme-elevation-300);
+}
+
+.field-type input:not([type='checkbox']):not([type='radio']):focus,
+.field-type textarea:focus {
+  border-color: var(--nd-accent);
+  box-shadow: 0 0 0 3px var(--nd-ring);
+  outline: none;
+}
+
+.field-type .field-label {
+  font-weight: 600;
+}
+
+.field-description {
+  color: var(--nd-muted);
+}
+
+/* ---------------------------------------------------------------- dashboard ---
+ * Payload's collection cards, grouped under Content / Moderation / Geo etc.
+ * In 3.88 these are .collections__*, not the .dashboard__* of older versions.
+ */
+.collections__wrap {
+  gap: 28px;
+}
+
+.collections__label {
+  font-family: var(--nd-font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--nd-muted);
+}
+
+.collections__card-list {
+  gap: 12px;
+}
+
+.card {
+  background: var(--nd-surface);
+  border: 1px solid var(--nd-line);
+  border-radius: 12px;
+  box-shadow: var(--nd-shadow-sm);
+  padding: 16px 18px;
+  min-height: 72px;
+  align-items: center;
+}
+
+.card--has-onclick:hover {
+  background: var(--nd-surface);
+  border-color: color-mix(in srgb, var(--nd-dawn-2) 55%, var(--nd-line));
+  box-shadow: var(--nd-shadow-md);
+}
+
+.card__title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* ------------------------------------------------------------------- lists ---
+ * The table sits on a white card with a paper header row. Payload's zebra
+ * striping goes: with hairline row dividers and a hover wash, a desk editor
+ * scanning fifty headlines has one visual rhythm instead of two.
+ */
+.list-header {
+  margin-bottom: 4px;
+}
+
+.search-filter__input,
+.collection-list__search-input input {
+  box-shadow: var(--nd-shadow-sm);
+}
+
+.table {
+  background: var(--nd-surface);
+  border: 1px solid var(--nd-line);
+  border-radius: 12px;
+  box-shadow: var(--nd-shadow-sm);
+}
+
+.table table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table thead th {
+  background: var(--nd-surface-2);
+  border-bottom: 1px solid var(--nd-line);
+  color: var(--nd-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-block: 11px;
+  vertical-align: middle;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.table th,
+.table td {
+  padding-block: 13px;
+}
+
+.table td {
+  vertical-align: middle;
+  border-bottom: 1px solid var(--nd-line);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:nth-child(odd) {
+  background: transparent;
+}
+
+.table tbody tr {
+  transition: background 0.1s ease;
+}
+
+.table tbody tr:hover {
+  background: color-mix(in srgb, var(--nd-dawn-1) 9%, transparent);
+}
+
+/* The title column is what people aim at. Make it look like the target. */
+.table td:is(
+    .cell-title,
+    .cell-text,
+    .cell-name,
+    .cell-displayName,
+    .cell-name_hi,
+    .cell-name_en,
+    .cell-from,
+    .cell-reason,
+    .cell-sign,
+    .cell-filename
+  )
+  a {
+  font-weight: 600;
+  color: var(--theme-text);
+  text-decoration: none;
+}
+
+.table td:is(
+    .cell-title,
+    .cell-text,
+    .cell-name,
+    .cell-displayName,
+    .cell-name_hi,
+    .cell-name_en,
+    .cell-from,
+    .cell-reason,
+    .cell-sign,
+    .cell-filename
+  )
+  a:hover {
+  color: var(--nd-accent);
+}
+
+/* Condensed tables (relationship drawers, join fields) keep their own grid. */
+.table--appearance-condensed {
+  box-shadow: none;
+}
+
+.table--appearance-condensed td {
+  border-bottom: 0;
+}
+
+/* ------------------------------------------------------------------ status ---
+ * Draft vs published, pending vs approved. Payload renders these as flat grey
+ * words; a queue of sixty reports is unreadable that way.
+ */
+.pill {
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pill--style-success {
+  background: color-mix(in srgb, var(--nd-ok) 14%, transparent);
+  color: var(--nd-ok);
+}
+
+.pill--style-warning {
+  background: color-mix(in srgb, var(--nd-warn) 16%, transparent);
+  color: var(--nd-warn);
+}
+
+.pill--style-error {
+  background: color-mix(in srgb, var(--nd-breaking) 13%, transparent);
+  color: var(--nd-breaking);
+}
+
+html[data-theme='dark'] .pill--style-success {
+  color: #5cc796;
+}
+
+html[data-theme='dark'] .pill--style-warning {
+  color: #f0b44c;
+}
+
+html[data-theme='dark'] .pill--style-error {
+  color: #ff6b6f;
+}
+
+/* ------------------------------------------------------------- edit view --- */
+.doc-controls {
+  background: color-mix(in srgb, var(--nd-page) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--nd-line);
+}
+
+.doc-controls__value {
+  font-weight: 600;
+}
+
+.document-fields__sidebar-wrap {
+  background: var(--nd-surface-2);
+  border-left-color: var(--nd-line);
+}
+
+.collapsible {
+  border-color: var(--nd-line);
+  border-radius: 10px;
+}
+
+.tabs-field__tab-button--active {
+  color: var(--nd-accent);
+  border-color: var(--nd-accent);
+}
+
+/* -------------------------------------------------------------------- login ---
+ * Every minimal template (login, forgot password, create first user, logout)
+ * is a white card on indigo night with dawn light rising behind it -- the
+ * brand's own metaphor, used once, where it is the first thing anyone sees.
+ */
+.template-minimal {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 118%, rgb(239 138 43 / 0.55), transparent 70%),
+    radial-gradient(ellipse 60% 35% at 50% 108%, rgb(247 201 72 / 0.45), transparent 70%),
+    linear-gradient(180deg, #1c1736 0%, var(--nd-indigo) 55%, #3a2a55 100%);
+}
+
+.template-minimal__wrap {
+  background: var(--nd-surface);
+  color: var(--theme-text);
+  border-radius: 18px;
+  padding: 40px 36px 32px;
+  box-shadow: var(--nd-shadow-lg);
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+
+@media (max-width: 480px) {
+  .template-minimal__wrap {
+    padding: 28px 20px 24px;
+  }
+}
+
+.login__brand {
+  margin-bottom: 28px;
+}
+
+.nd-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nd-logo__name {
+  margin: 0;
+  font-family: var(--nd-font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--theme-text);
+}
+
+.nd-logo__name em {
+  font-style: normal;
+  color: var(--nd-accent);
+}
+
+.nd-logo__tag {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--nd-muted);
+}
+
+.template-minimal .btn--style-primary {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ------------------------------------------------------ desk (dashboard) ----
+ * components/admin/BeforeDashboard.tsx. Namespaced `nd-` so nothing here can
+ * collide with a Payload class now or after an upgrade.
+ */
+.nd-desk {
+  margin-block: 8px 12px;
+}
+
+.nd-desk__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 22px;
+}
+
+.nd-desk__eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--nd-accent);
+}
+
+.nd-desk__title {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.nd-desk__sub {
+  margin: 6px 0 0;
+  color: var(--nd-muted);
+  font-size: 0.98rem;
+}
+
+.nd-desk__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nd-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid var(--nd-line-strong);
+  background: var(--nd-surface);
+  box-shadow: var(--nd-shadow-sm);
+  color: var(--theme-text);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    border-color 0.12s ease,
+    color 0.12s ease,
+    background 0.12s ease;
+}
+
+.nd-action:hover {
+  border-color: var(--nd-accent);
+  color: var(--nd-accent);
+}
+
+.nd-action--primary {
+  background: var(--nd-accent);
+  border-color: var(--nd-accent);
+  color: #ffffff;
+}
+
+.nd-action--primary:hover {
+  background: var(--nd-accent-hover);
+  border-color: var(--nd-accent-hover);
+  color: #ffffff;
+}
+
+.nd-desk__grid {
+  display: grid;
+  gap: 14px;
+  /* Three across, so the six tiles land as two even rows rather than four
+     plus a ragged two. Steps down to two, then one. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .nd-desk__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .nd-desk__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Each tile is a LINK to the pre-filtered list, not a statistic. The count
+   says there is work; the link lets you start it in one click. */
+.nd-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 16px;
+  border: 1px solid var(--nd-line);
+  border-radius: 14px;
+  background: var(--nd-surface);
+  box-shadow: var(--nd-shadow-sm);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    border-color 0.14s ease,
+    box-shadow 0.14s ease,
+    transform 0.14s ease;
+}
+
+.nd-tile:hover {
+  border-color: var(--nd-line-strong);
+  box-shadow: var(--nd-shadow-md);
+  transform: translateY(-1px);
+}
+
+.nd-tile__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nd-tile__label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--nd-muted);
+}
+
+.nd-tile__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex: none;
+  color: var(--nd-indigo);
+  background: color-mix(in srgb, var(--nd-indigo) 8%, transparent);
+}
+
+html[data-theme='dark'] .nd-tile__icon {
+  color: #c9c1f2;
+  background: rgb(201 193 242 / 0.1);
+}
+
+.nd-tile__value {
+  font-family: var(--nd-font-body);
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  margin: 10px 0 6px;
+  color: var(--theme-text);
+}
+
+.nd-tile__hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: var(--nd-muted);
+  padding-right: 22px;
+}
+
+.nd-tile__go {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  color: var(--nd-muted);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 0.14s ease,
+    transform 0.14s ease;
+}
+
+.nd-tile:hover .nd-tile__go,
+.nd-tile:focus-visible .nd-tile__go {
+  opacity: 1;
+  transform: none;
+  color: var(--nd-accent);
+}
+
+.nd-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+/* Urgency, expressed once. A tile only takes colour when it needs a human:
+   a coloured top rule, a tinted icon chip, and a coloured hint line. */
+.nd-tile--attention,
+.nd-tile--urgent,
+.nd-tile--clear {
+  --tone: var(--nd-warn);
+}
+
+.nd-tile--urgent {
+  --tone: var(--nd-breaking);
+}
+
+.nd-tile--clear {
+  --tone: var(--nd-ok);
+}
+
+.nd-tile--attention::before,
+.nd-tile--urgent::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--tone);
+}
+
+.nd-tile--attention .nd-tile__icon,
+.nd-tile--urgent .nd-tile__icon,
+.nd-tile--clear .nd-tile__icon {
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+
+.nd-tile--attention .nd-tile__hint,
+.nd-tile--urgent .nd-tile__hint,
+.nd-tile--clear .nd-tile__hint {
+  color: var(--tone);
+  font-weight: 600;
+}
+
+.nd-tile--urgent .nd-tile__value {
+  color: var(--nd-breaking);
+}
+
+html[data-theme='dark'] .nd-tile--attention,
+html[data-theme='dark'] .nd-tile--clear {
+  --tone: #f0b44c;
+}
+
+html[data-theme='dark'] .nd-tile--clear {
+  --tone: #5cc796;
+}
+
+html[data-theme='dark'] .nd-tile--urgent {
+  --tone: #ff6b6f;
+}
+
+.nd-desk__note {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--nd-muted);
+}
+
+/* Heads Payload's own collection groups, which render right after this. */
+.nd-desk__section {
+  margin: 36px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--nd-line);
+  font-size: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .nd-desk__title {
+    font-size: 1.6rem;
+  }
+
+  .nd-desk__actions {
+    width: 100%;
+  }
+
+  .nd-action--primary {
+    order: -1;
+  }
+
+  .nd-tile__value {
+    font-size: 1.9rem;
+  }
+}

@@ -40,7 +40,7 @@ function renderText(node: LexicalNode, key: React.Key): React.ReactNode {
   let out: React.ReactNode = node.text ?? ''
   const f = typeof node.format === 'number' ? node.format : 0
 
-  if (f & FORMAT_CODE) out = <code className="rounded bg-[var(--surface-2)] px-1 py-0.5">{out}</code>
+  if (f & FORMAT_CODE) out = <code className="rounded bg-[var(--surface2)] px-1 py-0.5">{out}</code>
   if (f & FORMAT_BOLD) out = <strong>{out}</strong>
   if (f & FORMAT_ITALIC) out = <em>{out}</em>
   if (f & FORMAT_UNDERLINE) out = <u>{out}</u>

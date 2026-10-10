@@ -52,8 +52,8 @@ export function FlashItem({
       </div>
 
       {item.image && (
-        <div className="w-20 shrink-0 sm:w-24">
-          <ArticleImage image={item.image} ratio="1/1" sizes="96px" />
+        <div className="w-16 shrink-0 xs:w-20 sm:w-24">
+          <ArticleImage image={item.image} ratio="1/1" sizes="(max-width: 480px) 80px, 96px" />
         </div>
       )}
     </article>

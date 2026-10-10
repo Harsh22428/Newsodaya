@@ -72,7 +72,7 @@ export function SignupForm() {
       </Field>
 
       {/* The sketch's Legal Information block, verbatim in intent. */}
-      <div className="mt-6 rounded-md border border-[var(--border)] bg-[var(--surface-2)] p-4">
+      <div className="mt-6 rounded-md border border-[var(--border)] bg-[var(--surface2)] p-4">
         <h2 className="mb-2 text-sm font-semibold tracking-[0.08em] uppercase text-[var(--fg-faint)]">
           लीगल इनफार्मेशन
         </h2>

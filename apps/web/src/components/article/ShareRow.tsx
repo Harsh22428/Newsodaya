@@ -30,7 +30,7 @@ export function ShareRow({
       key: 'wa',
       label: 'WhatsApp',
       href: `https://wa.me/?text=${enc(`${title}\n${url}`)}`,
-      className: 'btn-wa flex-1',
+      className: 'btn-wa w-full xs:w-auto xs:flex-1',
     },
     {
       key: 'fb',
@@ -60,7 +60,11 @@ export function ShareRow({
   const pad = compact ? 'px-2.5 py-1 text-xs' : 'px-3 py-2 text-sm'
 
   return (
-    <div className={`flex items-center gap-2 ${compact ? '' : 'my-4'}`}>
+    // flex-wrap, not a horizontal scroll: four buttons whose labels are
+    // Devanagari plus two brand names do not fit across a 320px screen, and a
+    // share button the reader has to scroll to find is a share that does not
+    // happen. WhatsApp keeps the whole first line to itself there.
+    <div className={`flex flex-wrap items-center gap-2 ${compact ? '' : 'my-4'}`}>
       {targets.map((t) => (
         <a
           key={t.key}

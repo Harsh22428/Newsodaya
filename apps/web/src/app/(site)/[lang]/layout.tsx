@@ -5,6 +5,7 @@ import { isLang } from '@/lib/routing'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { BottomTabBar } from '@/components/layout/BottomTabBar'
+import { HeaderOffset } from '@/components/layout/HeaderOffset'
 import { OrganizationLd, WebSiteLd } from '@/components/seo/JsonLd'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
@@ -38,6 +39,8 @@ export default async function SiteLayout({
       <OrganizationLd siteUrl={SITE_URL} />
       <WebSiteLd siteUrl={SITE_URL} />
 
+      <HeaderOffset />
+
       <Header
         config={config}
         lang={lang}
@@ -46,8 +49,13 @@ export default async function SiteLayout({
         city={citySlug ? { slug: citySlug, name: citySlug } : null}
       />
 
-      {/* pb-16 keeps the last row clear of the bottom tab bar on mobile. */}
-      <main className="min-h-[60vh] pb-16 md:pb-0">{children}</main>
+      {/* Clears the bottom tab bar, which only exists below md -- plus the
+          iOS home indicator, or the last row sits under it on a notched
+          phone. dvh rather than vh so the reserved height does not jump when
+          mobile Safari's toolbar collapses. */}
+      <main className="min-h-[60dvh] pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+        {children}
+      </main>
 
       <Footer config={config} lang={lang} />
       <BottomTabBar lang={lang} />
