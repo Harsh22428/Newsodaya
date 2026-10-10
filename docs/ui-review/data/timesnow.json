@@ -1,0 +1,4364 @@
+{
+ "key": "timesnow",
+ "home": "https://www.timesnownews.com/",
+ "pages": {
+  "dHome": {
+   "url": "https://www.timesnownews.com/",
+   "tag": "d-home",
+   "status": 200,
+   "finalUrl": "https://www.timesnownews.com/",
+   "sticky": [
+    {
+     "pos": "sticky",
+     "tag": "header",
+     "cls": "Header_Header__ggoLF ",
+     "id": "navbar",
+     "rect": [
+      0,
+      -165,
+      1440,
+      212
+     ],
+     "bg": "rgb(255, 255, 255)",
+     "text": "FARIDABAD, 31°C 10 OCT 2026 | 01:23 PM IST LIVE TV SIGN IN LATEST INDIA WORLD ENTERTAINMEN"
+    }
+   ],
+   "data": {
+    "title": "Times Now: Breaking News, Latest India News, World News and Live Updates",
+    "lang": "en",
+    "pageHeight": 7590,
+    "viewport": [
+     1440,
+     900
+    ],
+    "counts": {
+     "links": 251,
+     "images": 44,
+     "roundedImages": 0,
+     "iframes": 23,
+     "videos": 0,
+     "ads": 11,
+     "adsATF": 5,
+     "adAreaScreens": 0.88,
+     "dom": 1713
+    },
+    "body": {
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "size": "16px",
+     "weight": "400",
+     "lh": "16px",
+     "color": "rgb(0, 0, 0)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    "chromeColors": [
+     "rgb(255, 255, 255)",
+     "rgba(205, 205, 205, 0.2)",
+     "rgb(181, 32, 37)"
+    ],
+    "chrome": [
+     {
+      "t": "FARIDABAD, 31°C",
+      "y": 135,
+      "fs": "16px"
+     },
+     {
+      "t": "LIVE TV",
+      "y": 135,
+      "fs": "10px"
+     },
+     {
+      "t": "LATEST",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "INDIA",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "WORLD",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "ENTERTAINMENT",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "SPORTS",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "BUSINESS",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "LIFESTYLE",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "OPINION",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "PICKLEBALL",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "TECH",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "VIDEOS",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "GAMES",
+      "y": 190,
+      "fs": "12px"
+     }
+    ],
+    "biggestHeadline": {
+     "fs": 24,
+     "t": "Watch: Cops Enter Flight To Detain Abhijeet Dipke, Saurav Das, Ashutos",
+     "y": 612,
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "size": "24px",
+     "weight": "700",
+     "lh": "40px",
+     "color": "rgb(0, 0, 0)"
+    },
+    "headlineSizes": [
+     [
+      "16px/400/28px",
+      40
+     ],
+     [
+      "16px/400/16px",
+      27
+     ],
+     [
+      "20px/700/32px",
+      11
+     ],
+     [
+      "16px/500/27px",
+      6
+     ],
+     [
+      "16px/700/22px",
+      3
+     ],
+     [
+      "12px/400/24px",
+      1
+     ]
+    ],
+    "imageRatios": [
+     [
+      "1.8",
+      44
+     ]
+    ],
+    "labels": [],
+    "heads": [
+     {
+      "tag": "H1",
+      "t": "Watch: Cops Enter Flight To Detain Abhijeet Dipke, Saurav Da",
+      "y": 612,
+      "fs": "24px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Ajinkya Shinde To Lead CJP Agitation As Dipke, Das Remain In",
+      "y": 767,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Shares Abhijeet Dipke’s Airport Video: ‘Even Indira Gand",
+      "y": 874,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Shai Hope Creates History, Joins Exclusive Club With Rare Fe",
+      "y": 1006,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "'Attempt To Destablise India': BJP Targets Oppn, AAP, CJP; A",
+      "y": 1138,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Capital Clampdown Before CJP Stir: 500 Detained Ahead Of Ant",
+      "y": 1270,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Rekha, The ENIGMA - Why Bollywood May Never Have Another Div",
+      "y": 1402,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "YouTuber Dhruv Rathee Detained In Gurugram As Cop Crackdown ",
+      "y": 332,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "AUS Rewrite 149-Year Test History, Unusual XI Create Unique ",
+      "y": 463,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "'PM Modi Accepted Defeat Even Before Our Protest': Dipke Sla",
+      "y": 594,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Trump-Putin Diesel Deal: Why US Turned To Russia After Targe",
+      "y": 725,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Contempt Plea Filed In SC Against Delhi Police, Authorities ",
+      "y": 856,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Why Sonam Wangchuk Is Not Joining CJP Protest",
+      "y": 987,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Some DU Colleges Shift Classes Online Amid CJP Protest",
+      "y": 1118,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Delhi Flight Fares Double On Some Routes As Train Services H",
+      "y": 1249,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Billionaire vs Billionaire: After 'PM Ambani' Jibe, Musk Sha",
+      "y": 1380,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "TIMES NOW DIGITAL DECODES",
+      "y": 614,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Green Card Freeze: 5 Things Indian IT Employees Need To Know",
+      "y": 672,
+      "fs": "16px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Who Is Navanethem Pillay? The Indian-Origin SA Lawyer Who Wo",
+      "y": 828,
+      "fs": "16px",
+      "fw": "500"
+     },
+     {
+      "tag": "H2",
+      "t": "OPINIONS",
+      "y": 945,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "The Four Paths of Religious Tradition: First Three Are Easy",
+      "y": 1023,
+      "fs": "16px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "When the Threat Comes from the Cockpit: Lessons from the Fly",
+      "y": 1179,
+      "fs": "16px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "The American Dream On Hold: Why The US Green Card Suspension",
+      "y": 1335,
+      "fs": "16px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Section 163 BNSS Explained: Can Delhi Police Ban The CJP Pro",
+      "y": 1491,
+      "fs": "16px",
+      "fw": "500"
+     },
+     {
+      "tag": "H2",
+      "t": "PREMIUM",
+      "y": 1604,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Your Kundli Might Hold The Key To Your Next Job Offer: The R",
+      "y": 1643,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "How Social Sports Have Become The New Hangout Spot",
+      "y": 1643,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Who Matters More in 2027—Rohit or Kohli? Umesh Yadav Makes H",
+      "y": 1757,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Malala Yousafzai Survived a Taliban Bullet At 15, But Her Jo",
+      "y": 1757,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "ENTERTAINMENT",
+      "y": 2126,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Navratri 2026: Sharvari, Wamiqa Gabbi To Aneet Padda, Actres",
+      "y": 2369,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Rekha, The ENIGMA - Why Bollywood May Never Have Another Div",
+      "y": 2157,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Why Tamannaah Bhatia Couldn't Be Part Of Rajinikanth's Jaile",
+      "y": 2251,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "7 Films, One Iconic Pairing: Best Amitabh Bachchan-Rekha Mov",
+      "y": 2345,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Matchbox The Movie Review: John Cena Coasts In This Bland Ac",
+      "y": 2439,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "PHOTOS",
+      "y": 2162,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Rajinikanth's Jailer 2: From Hrithik Roshan To Suraj Venjara",
+      "y": 2288,
+      "fs": "13px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Loved Reporting Live? Here Are 7 Best Parineeti Chopra Films",
+      "y": 2288,
+      "fs": "13px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Alia Bhatt Is Living Her Jee Le Zaraa Dream With BFFs In Spa",
+      "y": 2461,
+      "fs": "13px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "​7 Sayani Gupta Roles That Show Her Range: Margarita With A ",
+      "y": 2461,
+      "fs": "13px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Matchbox The Movie",
+      "y": 2559,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Reporting Live",
+      "y": 2559,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Other Mommy",
+      "y": 2559,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Below",
+      "y": 2559,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "WATCH",
+      "y": 2695,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "SIR Row | Rahul & Co's 'Protest Playbook' | Meet, Eat, Flash",
+      "y": 3078,
+      "fs": "24px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Akhilesh Visits Ayodhya Before UP Polls, Skips Ram Mandir",
+      "y": 2778,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "FCRA Row: HC Draws Red Line on National Security",
+      "y": 2885,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "'S.I.R'ious Dharna In Nat'l Capital | Oppn Seeks CEC's Resig",
+      "y": 2992,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Delhi Braces For CJP Stir, Oppn Sees 'Undeclared Emergency' ",
+      "y": 3099,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "SPORTS",
+      "y": 3246,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Big Blow For New Zealand! Star Fast Bowler Ruled Out Of Indi",
+      "y": 3528,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Shai Hope Creates History, Joins Exclusive Club With Rare Fe",
+      "y": 3320,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Sunil Gavaskar Pulls No Punches, Flags Major Concern After W",
+      "y": 3403,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Australia Rewrite 149-Year Test History, Unusual XI Create U",
+      "y": 3486,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Shreyas Iyer Breaks Silence After West Indies Chase Down 250",
+      "y": 3569,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "BUSINESS",
+      "y": 3687,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Trump-Putin Diesel Deal: Why US Turned To Russia After Targe",
+      "y": 3853,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "De Beers Taps Jaipur's Royal Legacy For Diamond Jewellery Co",
+      "y": 3719,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "India Now Supplies Over 12% Of World’s Seafarers: Sarbananda",
+      "y": 3828,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "India’s Litigation Funding Market Set for Expansion, Krasha ",
+      "y": 3937,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "No Clean Chit For Tata Sons Venu Srinivasan In Idol Theft Ca",
+      "y": 4046,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "WORLD",
+      "y": 3687,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Ukraine Slams Trump’s Russian Diesel Deal as a 'Gift to Puti",
+      "y": 3853,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "UAE Confirms Flydubai Co-Pilot’s Alleged Plot To Crash Plane",
+      "y": 3719,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Trump Strikes Deal With Putin: Russia To Release Diesel Fuel",
+      "y": 3828,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Netanyahu Says Nobel Committee 'Lost Its Moral Compass' Afte",
+      "y": 3937,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "8 US Allies, Including Japan, UK And France, Condemn Trump’s",
+      "y": 4046,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "INDIA",
+      "y": 4172,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "'Arresting Cockroaches Off Flights Shows Unprecedented Fear'",
+      "y": 4254,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "'Urban Naxal Mindset': Nitin Nabin Targets Rahul Gandhi, Kej",
+      "y": 4466,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Why Sonam Wangchuk Won’t Join CJP’s October 10 Protest At Ja",
+      "y": 4466,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Shares Abhijeet Dipke’s Airport Video: ‘Even Indira Gand",
+      "y": 4466,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "LIFESTYLE",
+      "y": 4608,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "A Blood Marker Could Help Identify Fatty Liver Patients At H",
+      "y": 4852,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "The Rise Of Astrology In The Hiring Room",
+      "y": 4647,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Hunter x Rhode’s Lip Gloss Boots Have The Internet Asking: W",
+      "y": 4721,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "10/10 Portal 2026: A New Moon, Symbolic Date And Chance To S",
+      "y": 4815,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Breast Cancer's First Signs May Appear On The Skin, Not As A",
+      "y": 4909,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "PHOTOS",
+      "y": 4644,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Jeffrey Archer’s Most Famous Books: 10 Thrillers And Sagas E",
+      "y": 4770,
+      "fs": "13px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Danielle Steel's Books Are a Gold Mine of Life Lessons: Thes",
+      "y": 4770,
+      "fs": "13px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Colleen Hoover's Verity Feels Eerily Relatable Despite its T",
+      "y": 4943,
+      "fs": "13px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Rumi Day 2026: 7 Rumi Quotes That Hit Just as Hard No Matter",
+      "y": 4943,
+      "fs": "13px",
+      "fw": "500"
+     },
+     {
+      "tag": "H2",
+      "t": "HEALTH AND ME",
+      "y": 5261,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Prostate Cancer Is Rising in India But Care Is Getting Smart",
+      "y": 5502,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "AI Anxiety Fueling Fear, Affecting Mental Health At Workplac",
+      "y": 5638,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "India’s New School Policy: Can It Help Children’s Mental Hea",
+      "y": 5725,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "TECH & GADGETS",
+      "y": 5261,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Claude AI Bypassed Restrictions And Took Actions On Real Web",
+      "y": 5502,
+      "fs": "20px",
+      "fw": "700"
+     }
+    ],
+    "features": {
+     "liveTv": 1,
+     "video": 14,
+     "shorts": 0,
+     "photos": 9,
+     "webStories": 0,
+     "epaper": 0,
+     "podcast": 0,
+     "cricket": 9,
+     "rashifal": 18,
+     "election": 2,
+     "factCheck": 0,
+     "weather": 2,
+     "utility": 3,
+     "games": 1,
+     "app": 3,
+     "login": 0,
+     "languages": 0,
+     "cityState": 7,
+     "whatsappChannel": 0,
+     "googleNews": 0,
+     "premium": 3,
+     "liveBlog": 4,
+     "trending": 0,
+     "tags": 3
+    },
+    "footerLinks": [
+     "timesnow.in",
+     "Read More",
+     "DOWNLOAD APP",
+     "Navratri 2026",
+     "US Elections",
+     "Avengers Doomsday",
+     "India News",
+     "Sports News",
+     "US News",
+     "About Us",
+     "Contact Us",
+     "Advertise with us",
+     "Regulatory",
+     "Terms & Conditions",
+     "Privacy Policy",
+     "Disclaimer",
+     "Complaint Redressal",
+     "Syndication And Partnerships",
+     "RSS Feed",
+     "Times Now Navbharat",
+     "Zoom",
+     "ET Now",
+     "ET Now Swadesh",
+     "ET Now Advisor",
+     "Times Drive",
+     "Health and Me",
+     "Digit",
+     "Marathi",
+     "Telugu",
+     "Tamil",
+     "Bengali",
+     "Kannada",
+     "Malayalam",
+     "Unilist"
+    ],
+    "footerHeight": 743,
+    "perf": {
+     "dcl": 2184,
+     "load": 3015,
+     "lcp": 2444,
+     "lcpEl": "IMG.",
+     "cls": 0.004
+    }
+   },
+   "net": {
+    "requests": 831,
+    "bytes": 11850236,
+    "byType": {
+     "document": 91,
+     "image": 389,
+     "stylesheet": 33,
+     "other": 5,
+     "script": 151,
+     "font": 7,
+     "fetch": 126,
+     "xhr": 21,
+     "ping": 9
+    },
+    "thirdParty": 679,
+    "mb": 11.85
+   }
+  },
+  "mHome": {
+   "url": "https://www.timesnownews.com/",
+   "tag": "m-home",
+   "status": 200,
+   "finalUrl": "https://www.timesnownews.com/",
+   "sticky": [
+    {
+     "pos": "sticky",
+     "tag": "header",
+     "cls": "header",
+     "id": "header",
+     "rect": [
+      0,
+      0,
+      412,
+      128
+     ],
+     "bg": "rgb(255, 255, 255)",
+     "text": "SIGN IN LATEST INDIA WORLD ENTERTAINMENT SPORTS BUSINESS LIFESTYLE OPINION PICKLEBALL TECH"
+    },
+    {
+     "pos": "fixed",
+     "tag": "div",
+     "cls": "bottomStickyAd ",
+     "id": "",
+     "rect": [
+      0,
+      789,
+      412,
+      50
+     ],
+     "bg": "rgb(255, 255, 255)",
+     "text": ""
+    },
+    {
+     "pos": "fixed",
+     "tag": "div",
+     "cls": "bottom-sticky",
+     "id": "",
+     "rect": [
+      0,
+      839,
+      412,
+      48
+     ],
+     "bg": "rgb(255, 255, 255)",
+     "text": "Home Live TV Premium Install App"
+    }
+   ],
+   "data": {
+    "title": "Times Now: Breaking News, Latest India News, World News and Live Updates",
+    "lang": "en",
+    "pageHeight": 17059,
+    "viewport": [
+     412,
+     839
+    ],
+    "counts": {
+     "links": 258,
+     "images": 49,
+     "roundedImages": 0,
+     "iframes": 23,
+     "videos": 0,
+     "ads": 13,
+     "adsATF": 5,
+     "adAreaScreens": 3.64,
+     "dom": 1781
+    },
+    "body": {
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "size": "16px",
+     "weight": "400",
+     "lh": "16px",
+     "color": "rgb(0, 0, 0)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    "chromeColors": [
+     "rgba(205, 205, 205, 0.2)",
+     "rgb(255, 255, 255)",
+     "rgb(181, 32, 37)"
+    ],
+    "chrome": [
+     {
+      "t": "LATEST",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "INDIA",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "WORLD",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "ENTERTAINMENT",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "SPORTS",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "BUSINESS",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "LIFESTYLE",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "OPINION",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "PICKLEBALL",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "TECH",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "VIDEOS",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "GAMES",
+      "y": 54,
+      "fs": "12px"
+     }
+    ],
+    "biggestHeadline": {
+     "fs": 20,
+     "t": "Watch: Cops Enter Flight To Detain Abhijeet Dipke, Saurav Das, Ashutos",
+     "y": 675,
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "size": "20px",
+     "weight": "700",
+     "lh": "32px",
+     "color": "rgb(0, 0, 0)"
+    },
+    "headlineSizes": [
+     [
+      "14px/400/26px",
+      48
+     ],
+     [
+      "16px/400/16px",
+      13
+     ],
+     [
+      "14px/500/26px",
+      10
+     ],
+     [
+      "20px/600/32px",
+      9
+     ],
+     [
+      "20px/700/32px",
+      3
+     ],
+     [
+      "16px/700/22px",
+      3
+     ]
+    ],
+    "imageRatios": [
+     [
+      "1.8",
+      49
+     ]
+    ],
+    "labels": [],
+    "heads": [
+     {
+      "tag": "H1",
+      "t": "Watch: Cops Enter Flight To Detain Abhijeet Dipke, Saurav Da",
+      "y": 675,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Ajinkya Shinde To Lead CJP Agitation As Dipke, Das Remain In",
+      "y": 786,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Shares Abhijeet Dipke’s Airport Video: ‘Even Indira Gand",
+      "y": 888,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Shai Hope Creates History, Joins Exclusive Club With Rare Fe",
+      "y": 989,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "'Attempt To Destablise India': BJP Targets Oppn, AAP, CJP; A",
+      "y": 1091,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Capital Clampdown Before CJP Stir: 500 Detained Ahead Of Ant",
+      "y": 1193,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Rekha, The ENIGMA - Why Bollywood May Never Have Another Div",
+      "y": 1295,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "TIMES NOW DIGITAL DECODES",
+      "y": 1412,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Green Card Freeze: 5 Things Indian IT Employees Need To Know",
+      "y": 1470,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Who Is Navanethem Pillay? The Indian-Origin SA Lawyer Who Wo",
+      "y": 1597,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H2",
+      "t": "OPINIONS",
+      "y": 1711,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "The Four Paths of Religious Tradition: First Three Are Easy",
+      "y": 1789,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "When the Threat Comes from the Cockpit: Lessons from the Fly",
+      "y": 1916,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "The American Dream On Hold: Why The US Green Card Suspension",
+      "y": 2043,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Section 163 BNSS Explained: Can Delhi Police Ban The CJP Pro",
+      "y": 2196,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "YouTuber Dhruv Rathee Detained In Gurugram As Cop Crackdown ",
+      "y": 2571,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "AUS Rewrite 149-Year Test History, Unusual XI Create Unique ",
+      "y": 2672,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "'PM Modi Accepted Defeat Even Before Our Protest': Dipke Sla",
+      "y": 2774,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Trump-Putin Diesel Deal: Why US Turned To Russia After Targe",
+      "y": 2876,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Contempt Plea Filed In SC Against Delhi Police, Authorities ",
+      "y": 2978,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Why Sonam Wangchuk Is Not Joining CJP Protest",
+      "y": 3080,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Some DU Colleges Shift Classes Online Amid CJP Protest",
+      "y": 3181,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Delhi Flight Fares Double On Some Routes As Train Services H",
+      "y": 3283,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Billionaire vs Billionaire: After 'PM Ambani' Jibe, Musk Sha",
+      "y": 3385,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "PREMIUM",
+      "y": 3503,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Your Kundli Might Hold The Key To Your Next Job Offer: The R",
+      "y": 3648,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "How Social Sports Have Become The New Hangout Spot",
+      "y": 3648,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Who Matters More in 2027—Rohit or Kohli? Umesh Yadav Makes H",
+      "y": 3851,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Malala Yousafzai Survived a Taliban Bullet At 15, But Her Jo",
+      "y": 3851,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H2",
+      "t": "ENTERTAINMENT",
+      "y": 4261,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Navratri 2026: Sharvari, Wamiqa Gabbi To Aneet Padda, Actres",
+      "y": 4522,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Rekha, The ENIGMA - Why Bollywood May Never Have Another Div",
+      "y": 4660,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Why Tamannaah Bhatia Couldn't Be Part Of Rajinikanth's Jaile",
+      "y": 4756,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "7 Films, One Iconic Pairing: Best Amitabh Bachchan-Rekha Mov",
+      "y": 4852,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Matchbox The Movie Review: John Cena Coasts In This Bland Ac",
+      "y": 4948,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "PHOTOS",
+      "y": 5042,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Rajinikanth's Jailer 2: From Hrithik Roshan To Suraj Venjara",
+      "y": 5181,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Loved Reporting Live? Here Are 7 Best Parineeti Chopra Films",
+      "y": 5181,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Alia Bhatt Is Living Her Jee Le Zaraa Dream With BFFs In Spa",
+      "y": 5382,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "​7 Sayani Gupta Roles That Show Her Range: Margarita With A ",
+      "y": 5382,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Matchbox The Movie",
+      "y": 5496,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Reporting Live",
+      "y": 5496,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Other Mommy",
+      "y": 5496,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Below",
+      "y": 5496,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "WATCH",
+      "y": 5990,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "SIR Row | Rahul & Co's 'Protest Playbook' | Meet, Eat, Flash",
+      "y": 6217,
+      "fs": "14px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Akhilesh Visits Ayodhya Before UP Polls, Skips Ram Mandir",
+      "y": 6318,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "FCRA Row: HC Draws Red Line on National Security",
+      "y": 6395,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "'S.I.R'ious Dharna In Nat'l Capital | Oppn Seeks CEC's Resig",
+      "y": 6466,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Delhi Braces For CJP Stir, Oppn Sees 'Undeclared Emergency' ",
+      "y": 6558,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H2",
+      "t": "SPORTS",
+      "y": 6692,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Big Blow For New Zealand! Star Fast Bowler Ruled Out Of Indi",
+      "y": 6994,
+      "fs": "20px",
+      "fw": "600"
+     },
+     {
+      "tag": "H3",
+      "t": "Shai Hope Creates History, Joins Exclusive Club With Rare Fe",
+      "y": 7083,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Sunil Gavaskar Pulls No Punches, Flags Major Concern After W",
+      "y": 7160,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Australia Rewrite 149-Year Test History, Unusual XI Create U",
+      "y": 7237,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Shreyas Iyer Breaks Silence After West Indies Chase Down 250",
+      "y": 7314,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "BUSINESS",
+      "y": 8079,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Trump-Putin Diesel Deal: Why US Turned To Russia After Targe",
+      "y": 8340,
+      "fs": "20px",
+      "fw": "600"
+     },
+     {
+      "tag": "H3",
+      "t": "De Beers Taps Jaipur's Royal Legacy For Diamond Jewellery Co",
+      "y": 8461,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "India Now Supplies Over 12% Of World’s Seafarers: Sarbananda",
+      "y": 8538,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "India’s Litigation Funding Market Set for Expansion, Krasha ",
+      "y": 8615,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "No Clean Chit For Tata Sons Venu Srinivasan In Idol Theft Ca",
+      "y": 8692,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "WORLD",
+      "y": 8801,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Ukraine Slams Trump’s Russian Diesel Deal as a 'Gift to Puti",
+      "y": 9062,
+      "fs": "20px",
+      "fw": "600"
+     },
+     {
+      "tag": "H3",
+      "t": "UAE Confirms Flydubai Co-Pilot’s Alleged Plot To Crash Plane",
+      "y": 9151,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Trump Strikes Deal With Putin: Russia To Release Diesel Fuel",
+      "y": 9254,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Netanyahu Says Nobel Committee 'Lost Its Moral Compass' Afte",
+      "y": 9331,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "8 US Allies, Including Japan, UK And France, Condemn Trump’s",
+      "y": 9408,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "INDIA",
+      "y": 9517,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "'Arresting Cockroaches Off Flights Shows Unprecedented Fear'",
+      "y": 9829,
+      "fs": "20px",
+      "fw": "600"
+     },
+     {
+      "tag": "H3",
+      "t": "'Urban Naxal Mindset': Nitin Nabin Targets Rahul Gandhi, Kej",
+      "y": 10019,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Why Sonam Wangchuk Won’t Join CJP’s October 10 Protest At Ja",
+      "y": 10019,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Shares Abhijeet Dipke’s Airport Video: ‘Even Indira Gand",
+      "y": 10019,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "LIFESTYLE",
+      "y": 10504,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "A Blood Marker Could Help Identify Fatty Liver Patients At H",
+      "y": 10765,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "The Rise Of Astrology In The Hiring Room",
+      "y": 10871,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Hunter x Rhode’s Lip Gloss Boots Have The Internet Asking: W",
+      "y": 10930,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "10/10 Portal 2026: A New Moon, Symbolic Date And Chance To S",
+      "y": 11015,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Breast Cancer's First Signs May Appear On The Skin, Not As A",
+      "y": 11100,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "PHOTOS",
+      "y": 11183,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Jeffrey Archer’s Most Famous Books: 10 Thrillers And Sagas E",
+      "y": 11322,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Danielle Steel's Books Are a Gold Mine of Life Lessons: Thes",
+      "y": 11322,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Colleen Hoover's Verity Feels Eerily Relatable Despite its T",
+      "y": 11523,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Rumi Day 2026: 7 Rumi Quotes That Hit Just as Hard No Matter",
+      "y": 11523,
+      "fs": "14px",
+      "fw": "500"
+     },
+     {
+      "tag": "H2",
+      "t": "HEALTH AND ME",
+      "y": 11996,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Prostate Cancer Is Rising in India But Care Is Getting Smart",
+      "y": 12256,
+      "fs": "20px",
+      "fw": "600"
+     },
+     {
+      "tag": "H3",
+      "t": "AI Anxiety Fueling Fear, Affecting Mental Health At Workplac",
+      "y": 12345,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "India’s New School Policy: Can It Help Children’s Mental Hea",
+      "y": 12422,
+      "fs": "14px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "TECH & GADGETS",
+      "y": 12531,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Claude AI Bypassed Restrictions And Took Actions On Real Web",
+      "y": 12792,
+      "fs": "20px",
+      "fw": "600"
+     }
+    ],
+    "features": {
+     "liveTv": 1,
+     "video": 14,
+     "shorts": 0,
+     "photos": 13,
+     "webStories": 0,
+     "epaper": 0,
+     "podcast": 0,
+     "cricket": 9,
+     "rashifal": 19,
+     "election": 2,
+     "factCheck": 0,
+     "weather": 2,
+     "utility": 3,
+     "games": 1,
+     "app": 3,
+     "login": 0,
+     "languages": 0,
+     "cityState": 5,
+     "whatsappChannel": 0,
+     "googleNews": 0,
+     "premium": 3,
+     "liveBlog": 3,
+     "trending": 0,
+     "tags": 3
+    },
+    "footerLinks": [
+     "timesnow.in",
+     "Read More",
+     "Download App",
+     "Navratri 2026",
+     "US Elections",
+     "Avengers Doomsday",
+     "India News",
+     "Sports News",
+     "US News",
+     "About Us",
+     "Contact Us",
+     "Advertise with us",
+     "Regulatory",
+     "Terms & Conditions",
+     "Privacy Policy",
+     "Disclaimer",
+     "Complaint Redressal",
+     "Syndication And Partnerships",
+     "RSS Feed",
+     "Times Now Navbharat",
+     "Zoom",
+     "ET Now",
+     "ET Now Swadesh",
+     "ET Now Advisor",
+     "Times Drive",
+     "Health and Me",
+     "Digit",
+     "Marathi",
+     "Telugu",
+     "Tamil",
+     "Bengali",
+     "Kannada",
+     "Malayalam",
+     "Unilist"
+    ],
+    "footerHeight": 1454,
+    "perf": {
+     "dcl": 853,
+     "load": 1586,
+     "lcp": 708,
+     "lcpEl": "IMG.",
+     "cls": 0.009
+    }
+   },
+   "net": {
+    "requests": 844,
+    "bytes": 10077318,
+    "byType": {
+     "document": 89,
+     "image": 394,
+     "stylesheet": 33,
+     "other": 5,
+     "script": 155,
+     "font": 7,
+     "xhr": 20,
+     "fetch": 139,
+     "ping": 3
+    },
+    "thirdParty": 684,
+    "mb": 10.08
+   }
+  },
+  "dSection": {
+   "url": "https://www.timesnownews.com/india",
+   "tag": "d-section",
+   "status": 200,
+   "finalUrl": "https://www.timesnownews.com/india",
+   "sticky": [
+    {
+     "pos": "sticky",
+     "tag": "header",
+     "cls": "Header_Header__ggoLF ",
+     "id": "navbar",
+     "rect": [
+      0,
+      -128,
+      1440,
+      176
+     ],
+     "bg": "rgb(255, 255, 255)",
+     "text": "FARIDABAD, 31°C 10 OCT 2026 | 01:23 PM IST LIVE TV SIGN IN INDIA CITIES DELHI MUMBAI KOLKA"
+    }
+   ],
+   "data": {
+    "title": "India News- Today's Latest Updates & Breaking News from India, Live India News Today | Times Now",
+    "lang": "en",
+    "pageHeight": 7104,
+    "viewport": [
+     1440,
+     900
+    ],
+    "counts": {
+     "links": 176,
+     "images": 74,
+     "roundedImages": 74,
+     "iframes": 21,
+     "videos": 0,
+     "ads": 11,
+     "adsATF": 5,
+     "adAreaScreens": 0.62,
+     "dom": 1121
+    },
+    "body": {
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "size": "16px",
+     "weight": "400",
+     "lh": "16px",
+     "color": "rgb(0, 0, 0)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    "chromeColors": [
+     "rgb(255, 255, 255)",
+     "rgba(205, 205, 205, 0.2)",
+     "rgb(181, 32, 37)"
+    ],
+    "chrome": [
+     {
+      "t": "FARIDABAD, 31°C",
+      "y": 135,
+      "fs": "16px"
+     },
+     {
+      "t": "LIVE TV",
+      "y": 135,
+      "fs": "10px"
+     },
+     {
+      "t": "INDIA",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "CITIES",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "DELHI",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "MUMBAI",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "KOLKATA",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "BENGALURU",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "HYDERABAD",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "CHENNAI",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "PUNE",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "CRIME",
+      "y": 190,
+      "fs": "12px"
+     }
+    ],
+    "biggestHeadline": {
+     "fs": 20,
+     "t": "'Arresting Cockroaches Off Flights Shows Unprecedented Fear': Kejriwal",
+     "y": 555,
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "size": "20px",
+     "weight": "700",
+     "lh": "32px",
+     "color": "rgb(255, 255, 255)"
+    },
+    "headlineSizes": [
+     [
+      "13px/400/20.8px",
+      48
+     ],
+     [
+      "20px/700/32px",
+      10
+     ],
+     [
+      "14px/700/22.4px",
+      9
+     ],
+     [
+      "13px/500/20px",
+      4
+     ],
+     [
+      "13px/500/20.8px",
+      2
+     ],
+     [
+      "12px/400/24px",
+      1
+     ]
+    ],
+    "imageRatios": [
+     [
+      "1.8",
+      35
+     ],
+     [
+      "1.6",
+      27
+     ],
+     [
+      "1.2",
+      9
+     ],
+     [
+      "2.1",
+      2
+     ],
+     [
+      "1.7",
+      1
+     ]
+    ],
+    "labels": [
+     {
+      "t": "India News",
+      "y": 301,
+      "fs": 20
+     },
+     {
+      "t": "City",
+      "y": 1867,
+      "fs": 20
+     },
+     {
+      "t": "Mumbai",
+      "y": 2332,
+      "fs": 20
+     },
+     {
+      "t": "Delhi",
+      "y": 2908,
+      "fs": 20
+     },
+     {
+      "t": "Kolkata",
+      "y": 3373,
+      "fs": 20
+     },
+     {
+      "t": "Bengaluru",
+      "y": 3949,
+      "fs": 20
+     },
+     {
+      "t": "Hyderabad",
+      "y": 4414,
+      "fs": 20
+     },
+     {
+      "t": "Chennai",
+      "y": 4989,
+      "fs": 20
+     },
+     {
+      "t": "Pune",
+      "y": 5455,
+      "fs": 20
+     },
+     {
+      "t": "Crime",
+      "y": 6030,
+      "fs": 20
+     }
+    ],
+    "heads": [
+     {
+      "tag": "H1",
+      "t": "India News",
+      "y": 301,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "'Arresting Cockroaches Off Flights Shows Unprecedented Fear'",
+      "y": 555,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "'Urban Naxal Mindset': Nitin Nabin Targets Rahul Gandhi, Kej",
+      "y": 438,
+      "fs": "13px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Why Sonam Wangchuk Won’t Join CJP’s October 10 Protest At Ja",
+      "y": 587,
+      "fs": "13px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Shares Abhijeet Dipke’s Airport Video: ‘Even Indira Gand",
+      "y": 650,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "'Attempt To Destablise India': BJP Targets Oppn, AAP, CJP; A",
+      "y": 650,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "‘Gyanesh Kumar Will Go, This Government Will Go’: Rahul Gand",
+      "y": 739,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "YouTuber Dhruv Rathee Detained In Gurugram Ahead Of October ",
+      "y": 739,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Capital Clampdown Before CJP Stir: 500 Detained Ahead Of Ant",
+      "y": 828,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "'Stop Them on Oct 10, They Will Come Again on 11, 12 Every O",
+      "y": 828,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Protest: Contempt Plea Filed In SC Against Delhi Police,",
+      "y": 917,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Drone Attack Hits Panama-Flagged Oil Tanker At Sharjah Ancho",
+      "y": 917,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "'PM Modi Is Afraid, Fears People Won't Vote For Him': Dipke ",
+      "y": 1006,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Billionaire vs Billionaire: After ‘PM Ambani’ Jibe, Elon Mus",
+      "y": 1006,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "‘For How Long': CJP’s Saurav Das Questions Delhi Curbs Ahead",
+      "y": 1095,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "AAP, Left Back CJP's Jantar Mantar Protest For Gyanesh's Exi",
+      "y": 1095,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "'A Lie': BJP Rejects Rahul Gandhi's Claim That President Mur",
+      "y": 1184,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Protest Live Updates: Ajinkya Shinde To Lead Jantar Mant",
+      "y": 1184,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP’s Jantar Mantar 2.0: Delhi Fortified, Metro Curbs, Train",
+      "y": 1273,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "'Dear Prime Minister Ambani': Elon Musk Doubles Down On 'Rea",
+      "y": 1273,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "EC Limits Form 7 Applications Amid Reports Of People Filing ",
+      "y": 1362,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "'Right To Protest Must Be Protected, But So Must...': Delhi ",
+      "y": 1362,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Rahul Gandhi-led INDIA Bloc MPs Submit Memo To President: Kn",
+      "y": 1451,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "'Expected President To Deny...': Rahul Gandhi Calls Meeting ",
+      "y": 1451,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "'Vote Chori' Row: INDIA Bloc Urges President Murmu To Set As",
+      "y": 1540,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "City",
+      "y": 1867,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Punjab Police Busts 2 Arms, Drug Networks; M16 Rifle, 9 Pist",
+      "y": 2121,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Gujarat Police Detain Activists Ahead Of Oct 10 Delhi Protes",
+      "y": 2142,
+      "fs": "14px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Telangana Mall Visit Turns Scary! Children Get Trapped In Li",
+      "y": 2215,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "UP Cabinet Approves Naming Noida International Airport After",
+      "y": 2215,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Kutch Tragedy! Violent SUV-Bulker Truck Collision Leaves 7 D",
+      "y": 2215,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "Mumbai",
+      "y": 2332,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Fire Erupts at IIT Bombay Hostel After Cylinder Gas Leak, 2 ",
+      "y": 2586,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Biker Drives Wrong Way, Then Tries To Assault Family Travell",
+      "y": 2607,
+      "fs": "14px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Pregnant Woman Stuck In Traffic Gives Birth To Child Inside ",
+      "y": 2680,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Mumbai Airport To Navi Mumbai Shift: Airlines Asked To Submi",
+      "y": 2680,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Navi Mumbai Airport, Airlines Discuss Slot Allocation - Octo",
+      "y": 2680,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "Delhi",
+      "y": 2908,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Leaders Abhijeet Dipke, Ashutosh Ranka And Saurav Das De",
+      "y": 3162,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Capital Clampdown Before CJP Stir: 150 Protesters Detained, ",
+      "y": 3183,
+      "fs": "14px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Delhi Flight Fares Double On Some Routes As Train Services H",
+      "y": 3256,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP's Jantar Mantar 2.0: Traffic Diversions To Be Enforced A",
+      "y": 3256,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP’s Jantar Mantar 2.0: Delhi Fortified, Metro Curbs, Train",
+      "y": 3256,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "Kolkata",
+      "y": 3373,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Gyanesh Kumar Posters At Centre Of Bloody Bengal Campus Clas",
+      "y": 3627,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "EC Removes Nandigram Police Chief A Day Before Crucial Bypol",
+      "y": 3648,
+      "fs": "14px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "UCC, Tougher ‘Love Jihad’ & ‘Land Jihad’ Laws: Bengal CM's S",
+      "y": 3721,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "From Salt Lake To Joka: The Road Behind A SIR Judge's Exit",
+      "y": 3721,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Suvendu Adhikari Gets Relief: Calcutta HC Quashes Case Over ",
+      "y": 3721,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "Bengaluru",
+      "y": 3949,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Dhruv Rathee Joins CJP Stir Against CEC, ‘Vote Chor, Gaddi C",
+      "y": 4203,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "‘Scariest Ride’: Bengaluru Rapido Driver Hits Car– Tries To ",
+      "y": 4224,
+      "fs": "14px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "WATCH: Spine-Chilling Transformer Blast Outside Bengaluru Am",
+      "y": 4297,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "‘Some Guy Followed Me Home’: Bengaluru Woman Buys Helmet Cam",
+      "y": 4297,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "1 Dead, 4 Accused & A Night Stay! Bengaluru Gym Trainer Assa",
+      "y": 4297,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "Hyderabad",
+      "y": 4414,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Six-Week-Old, 2.9-Kg Baby Undergoes Successful Liver Transpl",
+      "y": 4668,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "30 Pre-Filled Form-7s In Hyderabad: FIR Against BJP Booth Ag",
+      "y": 4689,
+      "fs": "14px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Telangana Congress MLA Caught On Camera Touching Girl Inappr",
+      "y": 4762,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Hyderabad Doctor Found Dead In Hotel Room, Search On For Man",
+      "y": 4762,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Hyderabad Woman Found Dead In OYO Room, Live-In Partner Caug",
+      "y": 4762,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "Chennai",
+      "y": 4989,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Chennai OMR Road Caves In, Car Topples Into Massive Sinkhole",
+      "y": 5243,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "CBI Nabs DGCA Deputy Director In Chennai Over Alleged Bribe ",
+      "y": 5264,
+      "fs": "14px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "TN Body Shaming Row: CM Vijay Slams Stalin's 'Uncivilised, I",
+      "y": 5337,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "After Political Backlash, Vijay Govt Rolls Back Controversia",
+      "y": 5337,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "‘DMK-AIADMK Collusion’ To Shield TN’s ‘Epstein’? CM Vijay’s ",
+      "y": 5337,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "Pune",
+      "y": 5455,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Two Killed, 12 Injured As Massive Fire Breaks Out At Firecra",
+      "y": 5709,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "‘Birthday Begins’, Confession And Death Threat: Siya's Frien",
+      "y": 5730,
+      "fs": "14px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "28 Dresses, Rs 80 Lakh Jewellery For Siya: Ketan's Family Ha",
+      "y": 5803,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "The Recce, The Signal, Siya's Final Kick: How Ketan Was Sent",
+      "y": 5803,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "‘First Friend At Work’: Pune Woman’s Wholesome Interaction W",
+      "y": 5803,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "Crime",
+      "y": 6030,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Karnataka Woman Goes Missing– Found Dead With Body Stuffed I",
+      "y": 6284,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "She Buried Her Husband. Then His 'Lost' Phone Turned Up: The",
+      "y": 6305,
+      "fs": "14px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "17-Year-Old Girl Killed By Father With Cricket Bat Over TV V",
+      "y": 6378,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "After Years Of Alleged Sexual Harassment, 17-Year-Old Girl K",
+      "y": 6378,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Dehradun Triple Murder: Elderly Couple, House Help Brutally ",
+      "y": 6378,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "Latest News",
+      "y": 551,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Frenchman Emilien Burnel Takes Chicago Cup by Storm, Stuns H",
+      "y": 796,
+      "fs": "16px",
+      "fw": "600"
+     },
+     {
+      "tag": "H3",
+      "t": "SS Rajamouli Turns 53: Varanasi Actor Mahesh Babu, RRR Star ",
+      "y": 902,
+      "fs": "13px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Punjab Police Busts 2 Arms, Drug Networks; M16 Rifle, 9 Pist",
+      "y": 997,
+      "fs": "13px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Navratri 2026: Sharvari, Wamiqa Gabbi To Aneet Padda, Actres",
+      "y": 1092,
+      "fs": "13px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "UP Scholarship 2026-27: Apply Online for Post-Matric Scholar",
+      "y": 1187,
+      "fs": "13px",
+      "fw": "500"
+     }
+    ],
+    "features": {
+     "liveTv": 1,
+     "video": 6,
+     "shorts": 0,
+     "photos": 0,
+     "webStories": 0,
+     "epaper": 0,
+     "podcast": 0,
+     "cricket": 4,
+     "rashifal": 0,
+     "election": 2,
+     "factCheck": 0,
+     "weather": 1,
+     "utility": 0,
+     "games": 0,
+     "app": 3,
+     "login": 0,
+     "languages": 0,
+     "cityState": 16,
+     "whatsappChannel": 0,
+     "googleNews": 0,
+     "premium": 1,
+     "liveBlog": 2,
+     "trending": 0,
+     "tags": 3
+    },
+    "footerLinks": [
+     "DOWNLOAD APP",
+     "Navratri 2026",
+     "US Elections",
+     "Avengers Doomsday",
+     "India News",
+     "Sports News",
+     "US News",
+     "About Us",
+     "Contact Us",
+     "Advertise with us",
+     "Regulatory",
+     "Terms & Conditions",
+     "Privacy Policy",
+     "Disclaimer",
+     "Complaint Redressal",
+     "Syndication And Partnerships",
+     "RSS Feed"
+    ],
+    "footerHeight": 424,
+    "perf": {
+     "dcl": 1005,
+     "load": 1315,
+     "lcp": 1436,
+     "lcpEl": "IMG.",
+     "cls": 0.04
+    }
+   },
+   "net": {
+    "requests": 668,
+    "bytes": 14016427,
+    "byType": {
+     "document": 64,
+     "image": 254,
+     "stylesheet": 26,
+     "other": 2,
+     "script": 150,
+     "font": 6,
+     "fetch": 136,
+     "xhr": 16,
+     "ping": 14
+    },
+    "thirdParty": 535,
+    "mb": 14.02
+   }
+  },
+  "dArticle": {
+   "url": "https://www.timesnownews.com/india/bjp-targets-opposition-aap-cjp-says-attempt-to-destablise-india-accuses-foreign-hand-article-156308994",
+   "tag": "d-article",
+   "status": 200,
+   "finalUrl": "https://www.timesnownews.com/india/bjp-targets-opposition-aap-cjp-says-attempt-to-destablise-india-accuses-foreign-hand-article-156308994",
+   "sticky": [
+    {
+     "pos": "sticky",
+     "tag": "header",
+     "cls": "Header_Header__ggoLF ",
+     "id": "navbar",
+     "rect": [
+      0,
+      -128,
+      1440,
+      176
+     ],
+     "bg": "rgb(255, 255, 255)",
+     "text": "FARIDABAD, 31°C 10 OCT 2026 | 01:23 PM IST LIVE TV SIGN IN INDIA CITIES DELHI MUMBAI KOLKA"
+    },
+    {
+     "pos": "sticky",
+     "tag": "div",
+     "cls": "RhsWidget_stickyad__Yu10E",
+     "id": "",
+     "rect": [
+      980,
+      10,
+      300,
+      602
+     ],
+     "bg": "rgba(0, 0, 0, 0)",
+     "text": ""
+    },
+    {
+     "pos": "sticky",
+     "tag": "div",
+     "cls": " dfp  adCaller_adDiv__4uZgm adCaller_mrec__KwKW3 a",
+     "id": "div-u-id-1-7-btf_5",
+     "rect": [
+      981,
+      11,
+      298,
+      600
+     ],
+     "bg": "rgba(0, 0, 0, 0)",
+     "text": ""
+    }
+   ],
+   "data": {
+    "title": "'Attempt To Destablise India': BJP Targets Oppn, AAP, CJP; Accuses Foreign Hand | Times Now",
+    "lang": "en",
+    "pageHeight": 7207,
+    "viewport": [
+     1440,
+     900
+    ],
+    "counts": {
+     "links": 198,
+     "images": 27,
+     "roundedImages": 27,
+     "iframes": 24,
+     "videos": 3,
+     "ads": 10,
+     "adsATF": 5,
+     "adAreaScreens": 0.83,
+     "dom": 1130
+    },
+    "body": {
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "size": "16px",
+     "weight": "400",
+     "lh": "16px",
+     "color": "rgb(0, 0, 0)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    "chromeColors": [
+     "rgb(255, 255, 255)",
+     "rgba(205, 205, 205, 0.2)",
+     "rgb(181, 32, 37)"
+    ],
+    "chrome": [
+     {
+      "t": "FARIDABAD, 31°C",
+      "y": 135,
+      "fs": "16px"
+     },
+     {
+      "t": "LIVE TV",
+      "y": 135,
+      "fs": "10px"
+     },
+     {
+      "t": "INDIA",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "CITIES",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "DELHI",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "MUMBAI",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "KOLKATA",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "BENGALURU",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "HYDERABAD",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "CHENNAI",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "PUNE",
+      "y": 190,
+      "fs": "12px"
+     },
+     {
+      "t": "CRIME",
+      "y": 190,
+      "fs": "12px"
+     }
+    ],
+    "biggestHeadline": {
+     "fs": 28,
+     "t": "'Attempt To Destablise India': BJP Targets Oppn, AAP, CJP; Accuses For",
+     "y": 330,
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "size": "28px",
+     "weight": "700",
+     "lh": "44px",
+     "color": "rgb(0, 0, 0)"
+    },
+    "headlineSizes": [
+     [
+      "18px/400/19px",
+      14
+     ],
+     [
+      "13px/400/20px",
+      7
+     ],
+     [
+      "13px/500/20px",
+      3
+     ],
+     [
+      "12px/400/24px",
+      1
+     ],
+     [
+      "16px/600/26px",
+      1
+     ]
+    ],
+    "imageRatios": [
+     [
+      "1.8",
+      26
+     ],
+     [
+      "1.0",
+      1
+     ]
+    ],
+    "labels": [
+     {
+      "t": "Latest News",
+      "y": 1880,
+      "fs": 20
+     }
+    ],
+    "heads": [
+     {
+      "tag": "H1",
+      "t": "'Attempt To Destablise India': BJP Targets Oppn, AAP, CJP; A",
+      "y": 330,
+      "fs": "28px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "BJP National President Nitin Nabin accused opposition partie",
+      "y": 457,
+      "fs": "20px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "Latest News",
+      "y": 1880,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "‘Even Indira Gandhi Didn’t Do This’: What Abhijeet Dipke Sai",
+      "y": 1957,
+      "fs": "18.72px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Hunter x Rhode’s Lip Gloss Boots Have The Internet Asking On",
+      "y": 1957,
+      "fs": "18.72px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Big Blow For New Zealand! Star Fast Bowler Ruled Out Of Indi",
+      "y": 1957,
+      "fs": "18.72px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Your Kundli Might Hold The Key To Your Next Job Offer: The R",
+      "y": 1957,
+      "fs": "18.72px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Leaders Abhijeet Dipke, Ashutosh Ranka And Saurav Das De",
+      "y": 1957,
+      "fs": "18.72px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "‘Gyanesh Kumar Will Go, This Government Will Go’: Rahul Gand",
+      "y": 1957,
+      "fs": "18.72px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Rajinikanth Reveals Why Jailer 2 Makers Opted Out Of A Grand",
+      "y": 1957,
+      "fs": "18.72px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "Related News",
+      "y": 953,
+      "fs": "16px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Shares Abhijeet Dipke’s Airport Video: ‘Even Indira Gand",
+      "y": 1198,
+      "fs": "16px",
+      "fw": "600"
+     },
+     {
+      "tag": "H3",
+      "t": "‘Gyanesh Kumar Will Go, This Government Will Go’: Rahul Gand",
+      "y": 1304,
+      "fs": "13px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "YouTuber Dhruv Rathee Detained In Gurugram Ahead Of October ",
+      "y": 1399,
+      "fs": "13px",
+      "fw": "500"
+     },
+     {
+      "tag": "H3",
+      "t": "Capital Clampdown Before CJP Stir: 500 Detained Ahead Of Ant",
+      "y": 1494,
+      "fs": "13px",
+      "fw": "500"
+     }
+    ],
+    "features": {
+     "liveTv": 1,
+     "video": 7,
+     "shorts": 0,
+     "photos": 0,
+     "webStories": 0,
+     "epaper": 0,
+     "podcast": 2,
+     "cricket": 3,
+     "rashifal": 3,
+     "election": 1,
+     "factCheck": 0,
+     "weather": 1,
+     "utility": 0,
+     "games": 0,
+     "app": 3,
+     "login": 0,
+     "languages": 0,
+     "cityState": 8,
+     "whatsappChannel": 1,
+     "googleNews": 0,
+     "premium": 1,
+     "liveBlog": 1,
+     "trending": 0,
+     "tags": 3
+    },
+    "footerLinks": [
+     "DOWNLOAD APP",
+     "Navratri 2026",
+     "US Elections",
+     "Avengers Doomsday",
+     "India News",
+     "Sports News",
+     "US News",
+     "About Us",
+     "Contact Us",
+     "Advertise with us",
+     "Regulatory",
+     "Terms & Conditions",
+     "Privacy Policy",
+     "Disclaimer",
+     "Complaint Redressal",
+     "Syndication And Partnerships",
+     "RSS Feed"
+    ],
+    "footerHeight": 424,
+    "perf": {
+     "dcl": 706,
+     "load": 1069,
+     "lcp": 528,
+     "lcpEl": "IMG.",
+     "cls": 0.653
+    }
+   },
+   "article": {
+    "h1": {
+     "t": "'Attempt To Destablise India': BJP Targets Oppn, AAP, CJP; Accuses Foreign Hand",
+     "chars": 79,
+     "size": "28px",
+     "weight": "700",
+     "lh": "44px",
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "y": 330,
+     "width": 1120
+    },
+    "body": {
+     "size": "20px",
+     "lh": "38px",
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "color": "rgb(0, 0, 0)",
+     "measurePx": 800,
+     "paragraphs": 1,
+     "words": 79,
+     "top": 1135,
+     "bodyHeight": 281,
+     "marginBottom": "0px"
+    },
+    "heroImage": {
+     "y": 562,
+     "w": 800,
+     "h": 450
+    },
+    "pageHeight": 7207,
+    "bodyShareOfPage": 0.04,
+    "interruptersInBody": 0,
+    "subheadsInBody": 1,
+    "signals": {
+     "breadcrumb": true,
+     "byline": true,
+     "updated": true,
+     "readTime": false,
+     "summary": false,
+     "alsoRead": 1,
+     "listen": true,
+     "comments": false,
+     "followUs": true,
+     "tags": false,
+     "authorLink": true,
+     "nextStory": false,
+     "newsArticleLd": true,
+     "amp": true
+    },
+    "share": {
+     "whatsapp": 1,
+     "facebook": 0,
+     "x": 0,
+     "telegram": 0
+    }
+   },
+   "net": {
+    "requests": 677,
+    "bytes": 8149548,
+    "byType": {
+     "document": 54,
+     "image": 257,
+     "stylesheet": 24,
+     "other": 2,
+     "script": 176,
+     "font": 7,
+     "fetch": 115,
+     "xhr": 27,
+     "ping": 13,
+     "media": 4
+    },
+    "thirdParty": 595,
+    "mb": 8.15
+   }
+  },
+  "mArticle": {
+   "url": "https://www.timesnownews.com/india/bjp-targets-opposition-aap-cjp-says-attempt-to-destablise-india-accuses-foreign-hand-article-156308994",
+   "tag": "m-article",
+   "status": 200,
+   "finalUrl": "https://www.timesnownews.com/india/bjp-targets-opposition-aap-cjp-says-attempt-to-destablise-india-accuses-foreign-hand-article-156308994",
+   "sticky": [
+    {
+     "pos": "fixed",
+     "tag": "vdo",
+     "cls": "vdo_video_unit vdo_floating",
+     "id": "_vdo_ads_player_ai_24560",
+     "rect": [
+      146,
+      574,
+      256,
+      164
+     ],
+     "bg": "rgba(0, 0, 0, 0)",
+     "text": ""
+    },
+    {
+     "pos": "sticky",
+     "tag": "header",
+     "cls": "header",
+     "id": "header",
+     "rect": [
+      0,
+      0,
+      412,
+      92
+     ],
+     "bg": "rgb(255, 255, 255)",
+     "text": "SIGN IN LATEST INDIA WORLD ENTERTAINMENT SPORTS BUSINESS LIFESTYLE OPINION PICKLEBALL TECH"
+    },
+    {
+     "pos": "fixed",
+     "tag": "div",
+     "cls": "PrevNext_articlenext__KgMic  ",
+     "id": "",
+     "rect": [
+      0,
+      318,
+      412,
+      60
+     ],
+     "bg": "rgba(0, 0, 0, 0)",
+     "text": ""
+    },
+    {
+     "pos": "fixed",
+     "tag": "div",
+     "cls": "bottomStickyAd ",
+     "id": "",
+     "rect": [
+      0,
+      741,
+      412,
+      50
+     ],
+     "bg": "rgb(255, 255, 255)",
+     "text": ""
+    },
+    {
+     "pos": "fixed",
+     "tag": "div",
+     "cls": "bottom-sticky",
+     "id": "",
+     "rect": [
+      0,
+      791,
+      412,
+      48
+     ],
+     "bg": "rgb(255, 255, 255)",
+     "text": "Your Kundli Might Hold The Key To Your Next Job Offer: The Rise Of Astrology In The Hiring"
+    }
+   ],
+   "data": {
+    "title": "'Attempt To Destablise India': BJP Targets Oppn, AAP, CJP; Accuses Foreign Hand | Times Now",
+    "lang": "en",
+    "pageHeight": 9025,
+    "viewport": [
+     412,
+     839
+    ],
+    "counts": {
+     "links": 195,
+     "images": 17,
+     "roundedImages": 14,
+     "iframes": 22,
+     "videos": 5,
+     "ads": 5,
+     "adsATF": 3,
+     "adAreaScreens": 1.7,
+     "dom": 1537
+    },
+    "body": {
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "size": "16px",
+     "weight": "400",
+     "lh": "16px",
+     "color": "rgb(0, 0, 0)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    "chromeColors": [
+     "rgb(255, 255, 255)"
+    ],
+    "chrome": [
+     {
+      "t": "LATEST",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "INDIA",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "WORLD",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "ENTERTAINMENT",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "SPORTS",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "BUSINESS",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "LIFESTYLE",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "OPINION",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "PICKLEBALL",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "TECH",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "VIDEOS",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "GAMES",
+      "y": 54,
+      "fs": "12px"
+     }
+    ],
+    "biggestHeadline": {
+     "fs": 22,
+     "t": "'Attempt To Destablise India': BJP Targets Oppn, AAP, CJP; Accuses For",
+     "y": 159,
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "size": "22px",
+     "weight": "700",
+     "lh": "34px",
+     "color": "rgb(0, 0, 0)"
+    },
+    "headlineSizes": [
+     [
+      "16px/400/19px",
+      14
+     ],
+     [
+      "14px/500/23.8px",
+      6
+     ],
+     [
+      "0px/400/22px",
+      4
+     ]
+    ],
+    "imageRatios": [
+     [
+      "1.5",
+      14
+     ],
+     [
+      "1.8",
+      3
+     ]
+    ],
+    "labels": [],
+    "heads": [
+     {
+      "tag": "H1",
+      "t": "'Attempt To Destablise India': BJP Targets Oppn, AAP, CJP; A",
+      "y": 159,
+      "fs": "22px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "BJP National President Nitin Nabin accused opposition partie",
+      "y": 329,
+      "fs": "16px",
+      "fw": "400"
+     }
+    ],
+    "features": {
+     "liveTv": 1,
+     "video": 7,
+     "shorts": 0,
+     "photos": 1,
+     "webStories": 0,
+     "epaper": 0,
+     "podcast": 0,
+     "cricket": 3,
+     "rashifal": 3,
+     "election": 1,
+     "factCheck": 0,
+     "weather": 1,
+     "utility": 1,
+     "games": 1,
+     "app": 3,
+     "login": 0,
+     "languages": 0,
+     "cityState": 2,
+     "whatsappChannel": 2,
+     "googleNews": 1,
+     "premium": 1,
+     "liveBlog": 0,
+     "trending": 0,
+     "tags": 3
+    },
+    "footerLinks": [
+     "Download App",
+     "Navratri 2026",
+     "US Elections",
+     "Avengers Doomsday",
+     "India News",
+     "Sports News",
+     "US News",
+     "About Us",
+     "Contact Us",
+     "Advertise with us",
+     "Regulatory",
+     "Terms & Conditions",
+     "Privacy Policy",
+     "Disclaimer",
+     "Complaint Redressal",
+     "Syndication And Partnerships",
+     "RSS Feed"
+    ],
+    "footerHeight": 815,
+    "perf": {
+     "dcl": 663,
+     "load": 973,
+     "lcp": 392,
+     "lcpEl": "H2.",
+     "cls": 0.039
+    }
+   },
+   "article": {
+    "h1": {
+     "t": "'Attempt To Destablise India': BJP Targets Oppn, AAP, CJP; Accuses Foreign Hand",
+     "chars": 79,
+     "size": "22px",
+     "weight": "700",
+     "lh": "34px",
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "y": 159,
+     "width": 382
+    },
+    "body": {
+     "size": "18px",
+     "lh": "30px",
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "color": "rgb(0, 0, 0)",
+     "measurePx": 382,
+     "paragraphs": 1,
+     "words": 79,
+     "top": 912,
+     "bodyHeight": 393,
+     "marginBottom": "0px"
+    },
+    "heroImage": {
+     "y": 1323,
+     "w": 412,
+     "h": 232
+    },
+    "pageHeight": 9025,
+    "bodyShareOfPage": 0.04,
+    "interruptersInBody": 0,
+    "subheadsInBody": 0,
+    "signals": {
+     "breadcrumb": true,
+     "byline": true,
+     "updated": true,
+     "readTime": false,
+     "summary": false,
+     "alsoRead": 0,
+     "listen": false,
+     "comments": false,
+     "followUs": true,
+     "tags": false,
+     "authorLink": true,
+     "nextStory": false,
+     "newsArticleLd": true,
+     "amp": true
+    },
+    "share": {
+     "whatsapp": 2,
+     "facebook": 0,
+     "x": 0,
+     "telegram": 0
+    }
+   },
+   "net": {
+    "requests": 551,
+    "bytes": 7305479,
+    "byType": {
+     "document": 45,
+     "image": 230,
+     "stylesheet": 14,
+     "other": 2,
+     "script": 136,
+     "font": 3,
+     "xhr": 30,
+     "fetch": 81,
+     "ping": 6,
+     "media": 4
+    },
+    "thirdParty": 477,
+    "mb": 7.31
+   }
+  },
+  "m_video": {
+   "url": "https://www.timesnownews.com/videos",
+   "tag": "m-video",
+   "status": 200,
+   "finalUrl": "https://www.timesnownews.com/videos",
+   "sticky": [
+    {
+     "pos": "sticky",
+     "tag": "header",
+     "cls": "header",
+     "id": "header",
+     "rect": [
+      0,
+      0,
+      412,
+      92
+     ],
+     "bg": "rgb(255, 255, 255)",
+     "text": "SIGN IN VIDEOS INDIA WORLD SHOWS NEWSHOUR INDIA UPFRONT NATION WANTS TO KNOW FRANKLY SPEAK"
+    },
+    {
+     "pos": "fixed",
+     "tag": "div",
+     "cls": "bottomStickyAd ",
+     "id": "",
+     "rect": [
+      0,
+      789,
+      412,
+      50
+     ],
+     "bg": "rgb(255, 255, 255)",
+     "text": ""
+    },
+    {
+     "pos": "fixed",
+     "tag": "div",
+     "cls": "bottom-sticky",
+     "id": "",
+     "rect": [
+      0,
+      839,
+      412,
+      48
+     ],
+     "bg": "rgb(255, 255, 255)",
+     "text": "Home Live TV Premium Install App"
+    }
+   ],
+   "data": {
+    "title": "News Videos, News Shows Videos, Latest Times Now Videos",
+    "lang": "en",
+    "pageHeight": 11615,
+    "viewport": [
+     412,
+     839
+    ],
+    "counts": {
+     "links": 203,
+     "images": 49,
+     "roundedImages": 45,
+     "iframes": 22,
+     "videos": 0,
+     "ads": 13,
+     "adsATF": 5,
+     "adAreaScreens": 2.75,
+     "dom": 1303
+    },
+    "body": {
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "size": "16px",
+     "weight": "400",
+     "lh": "16px",
+     "color": "rgb(0, 0, 0)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    "chromeColors": [
+     "rgba(205, 205, 205, 0.2)",
+     "rgb(255, 255, 255)"
+    ],
+    "chrome": [
+     {
+      "t": "VIDEOS",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "INDIA",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "WORLD",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "SHOWS",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "NEWSHOUR",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "INDIA UPFRONT",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "NATION WANTS TO KNOW",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "FRANKLY SPEAKING",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "SPECIALS",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "DIGIT",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "VIRAL VIDEO",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "ELECTIONS",
+      "y": 54,
+      "fs": "12px"
+     }
+    ],
+    "biggestHeadline": {
+     "fs": 16,
+     "t": "SIR Row | Rahul & Co's 'Protest Playbook' | Meet, Eat, Flash Protest &",
+     "y": 713,
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "size": "16px",
+     "weight": "400",
+     "lh": "16px",
+     "color": "rgb(0, 0, 0)"
+    },
+    "headlineSizes": [
+     [
+      "14px/400/24px",
+      36
+     ],
+     [
+      "20px/700/28px",
+      13
+     ]
+    ],
+    "imageRatios": [
+     [
+      "1.8",
+      49
+     ]
+    ],
+    "labels": [
+     {
+      "t": "Videos",
+      "y": 420,
+      "fs": 20
+     },
+     {
+      "t": "India",
+      "y": 2424,
+      "fs": 20
+     },
+     {
+      "t": "World",
+      "y": 3394,
+      "fs": 20
+     },
+     {
+      "t": "Shows",
+      "y": 4365,
+      "fs": 20
+     },
+     {
+      "t": "Newshour",
+      "y": 5335,
+      "fs": 20
+     },
+     {
+      "t": "India Upfront",
+      "y": 6305,
+      "fs": 20
+     },
+     {
+      "t": "Nation Wants To Know",
+      "y": 7247,
+      "fs": 20
+     },
+     {
+      "t": "Frankly Speaking",
+      "y": 8218,
+      "fs": 20
+     },
+     {
+      "t": "Specials",
+      "y": 9188,
+      "fs": 20
+     },
+     {
+      "t": "Digit",
+      "y": 10130,
+      "fs": 20
+     }
+    ],
+    "heads": [
+     {
+      "tag": "H1",
+      "t": "Videos",
+      "y": 420,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "India",
+      "y": 2424,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "World",
+      "y": 3394,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "Shows",
+      "y": 4365,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "Newshour",
+      "y": 5335,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "India Upfront",
+      "y": 6305,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "Nation Wants To Know",
+      "y": 7247,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "Frankly Speaking",
+      "y": 8218,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "Specials",
+      "y": 9188,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "Digit",
+      "y": 10130,
+      "fs": "20px",
+      "fw": "700"
+     }
+    ],
+    "features": {
+     "liveTv": 1,
+     "video": 126,
+     "shorts": 0,
+     "photos": 3,
+     "webStories": 0,
+     "epaper": 0,
+     "podcast": 0,
+     "cricket": 2,
+     "rashifal": 1,
+     "election": 16,
+     "factCheck": 0,
+     "weather": 1,
+     "utility": 8,
+     "games": 0,
+     "app": 3,
+     "login": 0,
+     "languages": 0,
+     "cityState": 2,
+     "whatsappChannel": 0,
+     "googleNews": 0,
+     "premium": 1,
+     "liveBlog": 0,
+     "trending": 0,
+     "tags": 3
+    },
+    "footerLinks": [
+     "Download App",
+     "Navratri 2026",
+     "US Elections",
+     "Avengers Doomsday",
+     "India News",
+     "Sports News",
+     "US News",
+     "About Us",
+     "Contact Us",
+     "Advertise with us",
+     "Regulatory",
+     "Terms & Conditions",
+     "Privacy Policy",
+     "Disclaimer",
+     "Complaint Redressal",
+     "Syndication And Partnerships",
+     "RSS Feed"
+    ],
+    "footerHeight": 815,
+    "perf": {
+     "dcl": 712,
+     "load": 882,
+     "lcp": 1068,
+     "lcpEl": "IMG.",
+     "cls": 0.005
+    }
+   },
+   "net": {
+    "requests": 571,
+    "bytes": 6090142,
+    "byType": {
+     "document": 50,
+     "image": 232,
+     "stylesheet": 12,
+     "other": 2,
+     "script": 107,
+     "font": 3,
+     "xhr": 17,
+     "fetch": 144,
+     "ping": 4
+    },
+    "thirdParty": 487,
+    "mb": 6.09
+   }
+  },
+  "m_livetv": {
+   "url": "https://www.timesnownews.com/live-tv",
+   "tag": "m-livetv",
+   "status": 200,
+   "finalUrl": "https://www.timesnownews.com/live-tv",
+   "sticky": [
+    {
+     "pos": "sticky",
+     "tag": "header",
+     "cls": "header",
+     "id": "header",
+     "rect": [
+      0,
+      0,
+      412,
+      92
+     ],
+     "bg": "rgb(255, 255, 255)",
+     "text": "SIGN IN LATEST INDIA WORLD ENTERTAINMENT SPORTS BUSINESS LIFESTYLE OPINION PICKLEBALL TECH"
+    },
+    {
+     "pos": "fixed",
+     "tag": "div",
+     "cls": "__player __dock __dockBR __xS",
+     "id": "",
+     "rect": [
+      150,
+      687,
+      250,
+      140
+     ],
+     "bg": "rgb(0, 0, 0)",
+     "text": "LIVE"
+    },
+    {
+     "pos": "fixed",
+     "tag": "div",
+     "cls": "bottomStickyAd ",
+     "id": "",
+     "rect": [
+      0,
+      741,
+      412,
+      50
+     ],
+     "bg": "rgb(255, 255, 255)",
+     "text": ""
+    },
+    {
+     "pos": "fixed",
+     "tag": "div",
+     "cls": "bottom-sticky",
+     "id": "",
+     "rect": [
+      0,
+      791,
+      412,
+      48
+     ],
+     "bg": "rgb(255, 255, 255)",
+     "text": "Home Live TV Premium Install App"
+    }
+   ],
+   "data": {
+    "title": "Watch Live TV, Breaking News and Latest India News Online 24×7 on Times Now Live TV",
+    "lang": "en",
+    "pageHeight": 9887,
+    "viewport": [
+     412,
+     839
+    ],
+    "counts": {
+     "links": 134,
+     "images": 24,
+     "roundedImages": 23,
+     "iframes": 25,
+     "videos": 5,
+     "ads": 8,
+     "adsATF": 5,
+     "adAreaScreens": 1.86,
+     "dom": 1105
+    },
+    "body": {
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "size": "16px",
+     "weight": "400",
+     "lh": "16px",
+     "color": "rgb(0, 0, 0)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    "chromeColors": [
+     "rgb(0, 0, 0)",
+     "rgb(255, 255, 255)",
+     "rgba(0, 0, 0, 0.1)"
+    ],
+    "chrome": [
+     {
+      "t": "LATEST",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "INDIA",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "WORLD",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "ENTERTAINMENT",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "SPORTS",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "BUSINESS",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "LIFESTYLE",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "OPINION",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "PICKLEBALL",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "TECH",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "VIDEOS",
+      "y": 54,
+      "fs": "12px"
+     },
+     {
+      "t": "GAMES",
+      "y": 54,
+      "fs": "12px"
+     }
+    ],
+    "biggestHeadline": {
+     "fs": 18,
+     "t": "Watch: Cops Enter Flight To Detain Abhijeet Dipke, Saurav Das, Ashutos",
+     "y": 1714,
+     "family": "\"Libre Baskerville\", \"Libre Baskerville Fallback\", serif",
+     "size": "18px",
+     "weight": "700",
+     "lh": "28.8px",
+     "color": "rgb(0, 0, 0)"
+    },
+    "headlineSizes": [
+     [
+      "13px/400/20.8px",
+      11
+     ],
+     [
+      "10px/400/10px",
+      8
+     ],
+     [
+      "12.8px/600/12.8px",
+      3
+     ],
+     [
+      "18px/700/28.8px",
+      1
+     ]
+    ],
+    "imageRatios": [
+     [
+      "1.6",
+      18
+     ],
+     [
+      "1.8",
+      5
+     ],
+     [
+      "1.9",
+      1
+     ]
+    ],
+    "labels": [
+     {
+      "t": "Latest Stories",
+      "y": 1006,
+      "fs": 20
+     },
+     {
+      "t": "Top Stories",
+      "y": 1436,
+      "fs": 20
+     },
+     {
+      "t": "Live Updates",
+      "y": 2427,
+      "fs": 20
+     },
+     {
+      "t": "Latest Videos",
+      "y": 7657,
+      "fs": 20
+     }
+    ],
+    "heads": [
+     {
+      "tag": "H1",
+      "t": "Times Now",
+      "y": 556,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "Times Now Live brings you breaking news, live TV, top headli",
+      "y": 596,
+      "fs": "16px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "Latest Stories",
+      "y": 1006,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Frenchman Emilien Burnel Takes Chicago Cup by Storm, Stuns H",
+      "y": 1057,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "SS Rajamouli Turns 53: Varanasi Actor Mahesh Babu, RRR Star ",
+      "y": 1144,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Punjab Police Busts 2 Arms, Drug Networks; M16 Rifle, 9 Pist",
+      "y": 1232,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Navratri 2026: Sharvari, Wamiqa Gabbi To Aneet Padda, Actres",
+      "y": 1319,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "Top Stories",
+      "y": 1436,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Watch: Cops Enter Flight To Detain Abhijeet Dipke, Saurav Da",
+      "y": 1714,
+      "fs": "18px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Ajinkya Shinde To Lead CJP Agitation As Dipke, Das Remain In",
+      "y": 1826,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Shares Abhijeet Dipke’s Airport Video: ‘Even Indira Gand",
+      "y": 1912,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Shai Hope Creates History, Joins Exclusive Club With Rare Fe",
+      "y": 1999,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "'Attempt To Destablise India': BJP Targets Oppn, AAP, CJP; A",
+      "y": 2085,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Capital Clampdown Before CJP Stir: 500 Detained Ahead Of Ant",
+      "y": 2172,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Rekha, The ENIGMA - Why Bollywood May Never Have Another Div",
+      "y": 2260,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "YouTuber Dhruv Rathee Detained In Gurugram As Cop Crackdown ",
+      "y": 2346,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H2",
+      "t": "Live Updates",
+      "y": 2427,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Protest Live Updates: Ajinkya Shinde To Lead Jantar Mant",
+      "y": 2695,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Protest Live Updates: Ajinkya Shinde To Lead Jantar Mant",
+      "y": 2822,
+      "fs": "13px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Protest Live: AISA, Left Parties Protest Near BJP Headqu",
+      "y": 2822,
+      "fs": "13px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Protest Live: SC Lawyers Detained, Later Released After ",
+      "y": 2822,
+      "fs": "13px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP News Live: ‘Are We On The Verge Of Emergency?’ CJP Alleg",
+      "y": 3030,
+      "fs": "13px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Breaking News Live: 'I Expected President To Deny Vote Chori",
+      "y": 3030,
+      "fs": "13px",
+      "fw": "700"
+     },
+     {
+      "tag": "H2",
+      "t": "Latest Videos",
+      "y": 7657,
+      "fs": "20px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "SIR Row | Rahul & Co's 'Protest Playbook' | Meet, Eat, Flash",
+      "y": 7935,
+      "fs": "18px",
+      "fw": "700"
+     },
+     {
+      "tag": "H3",
+      "t": "Akhilesh Visits Ayodhya Before UP Polls, Skips Ram Mandir",
+      "y": 8046,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "FCRA Row: HC Draws Red Line on National Security",
+      "y": 8132,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "'S.I.R'ious Dharna In Nat'l Capital | Oppn Seeks CEC's Resig",
+      "y": 8218,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "Delhi Braces For CJP Stir, Oppn Sees 'Undeclared Emergency' ",
+      "y": 8306,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "I.N.D.I.A Leaders Protest at Rajghat Over SIR Issue",
+      "y": 8393,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "I.N.D.I.A Bloc MPs Stage Sit-In | Oppn Leaders To Meet Presi",
+      "y": 8479,
+      "fs": "13px",
+      "fw": "400"
+     },
+     {
+      "tag": "H3",
+      "t": "CJP Protest Tomorrow| Unrelenting I.N.D.I.A Set To March| Wi",
+      "y": 8567,
+      "fs": "13px",
+      "fw": "400"
+     }
+    ],
+    "features": {
+     "liveTv": 12,
+     "video": 16,
+     "shorts": 0,
+     "photos": 2,
+     "webStories": 0,
+     "epaper": 0,
+     "podcast": 0,
+     "cricket": 2,
+     "rashifal": 1,
+     "election": 3,
+     "factCheck": 0,
+     "weather": 1,
+     "utility": 1,
+     "games": 1,
+     "app": 3,
+     "login": 0,
+     "languages": 0,
+     "cityState": 4,
+     "whatsappChannel": 0,
+     "googleNews": 0,
+     "premium": 1,
+     "liveBlog": 7,
+     "trending": 0,
+     "tags": 3
+    },
+    "footerLinks": [
+     "Download App",
+     "Navratri 2026",
+     "US Elections",
+     "Avengers Doomsday",
+     "India News",
+     "Sports News",
+     "US News",
+     "About Us",
+     "Contact Us",
+     "Advertise with us",
+     "Regulatory",
+     "Terms & Conditions",
+     "Privacy Policy",
+     "Disclaimer",
+     "Complaint Redressal",
+     "Syndication And Partnerships",
+     "RSS Feed"
+    ],
+    "footerHeight": 815,
+    "perf": {
+     "dcl": 1000,
+     "load": 1411,
+     "lcp": 580,
+     "lcpEl": "DIV.",
+     "cls": 0.671
+    }
+   },
+   "net": {
+    "requests": 534,
+    "bytes": 15861831,
+    "byType": {
+     "document": 49,
+     "image": 232,
+     "stylesheet": 19,
+     "other": 2,
+     "font": 5,
+     "script": 131,
+     "xhr": 27,
+     "fetch": 76,
+     "media": 2,
+     "ping": 4
+    },
+    "thirdParty": 439,
+    "mb": 15.86
+   }
+  }
+ },
+ "routes": {
+  "section": "https://www.timesnownews.com/india",
+  "article": "https://www.timesnownews.com/india/bjp-targets-opposition-aap-cjp-says-attempt-to-destablise-india-accuses-foreign-hand-article-156308994",
+  "special": {
+   "video": "https://www.timesnownews.com/videos",
+   "livetv": "https://www.timesnownews.com/live-tv"
+  },
+  "articleCandidates": 63
+ }
+}
