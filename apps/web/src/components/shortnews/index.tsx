@@ -91,6 +91,39 @@ export function FlashHeader({
   )
 }
 
+/**
+ * The phone teaser: flashes as cards to flick through.
+ *
+ * A 60-word flash is the one format on the site that is complete on a single
+ * card, so on a phone it gets a card and a thumb gesture rather than five
+ * clamped lines in a list. Each card is 80% of the screen so the edge of the
+ * next one shows -- that sliver is what says the row moves.
+ */
+export function ShortNewsRail({ items, href }: { items: ShortNewsItem[]; href: string }) {
+  if (!items.length) return null
+  return (
+    <ul className="hscroll wrap-bleed">
+      {items.slice(0, 8).map((f) => (
+        <li key={f.id} className="w-[80%] max-w-[320px]">
+          <Link href={href} className="railbox flex h-full flex-col gap-2">
+            <span className="flex items-center gap-2 text-sm font-semibold text-[var(--dawn3)]">
+              <time dateTime={f.publishedAt}>{formatTime(f.publishedAt)}</time>
+              {f.city && (
+                <span className="font-normal text-[var(--fg-faint)]">
+                  · {f.city.name_hi ?? f.city.name_en}
+                </span>
+              )}
+            </span>
+            <span className="line-clamp-6 text-base leading-normal">
+              {f.isEditorial && <EditorialBadge />} {f.text}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 /** The home-page teaser: last 5 flashes + "और भी ▸". */
 export function ShortNewsPreview({ items }: { items: ShortNewsItem[] }) {
   if (!items.length) return null
@@ -100,7 +133,7 @@ export function ShortNewsPreview({ items }: { items: ShortNewsItem[] }) {
         <li key={f.id} className="flex gap-3 py-3">
           <time
             dateTime={f.publishedAt}
-            className="shrink-0 font-mono text-sm text-[var(--dawn3)] tabular-nums"
+            className="shrink-0 text-sm font-semibold text-[var(--dawn3)] tabular-nums"
           >
             {formatTime(f.publishedAt)}
           </time>

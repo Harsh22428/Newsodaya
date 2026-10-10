@@ -43,12 +43,25 @@ check('city prompt shows when no city is chosen', home.body.includes('अपन�
 // --- ad slots reserve height -----------------------------------------------
 // Match the whole tag: React emits style BEFORE data-* attributes, so a
 // pattern anchored on data-ad-placement never sees the height.
-const adHeights = [...home.body.matchAll(/<div[^>]*data-ad-placement="[^"]+"[^>]*>/g)].map((m) => m[0])
-check('home renders ad slots', adHeights.length > 0, `${adHeights.length} slots`)
+const adTags = (html) =>
+  [...html.matchAll(/<div[^>]*data-ad-placement="[^"]+"[^>]*>/g)].map((m) => m[0])
+const adHeights = adTags(home.body)
+// With ads off a slot renders nothing at all -- there is no ad account yet,
+// and empty "विज्ञापन" boxes made the site read as a mockup. The reserved
+// height rule is then checked on the kitchen sink, which always draws them.
+const adsOn = process.env.NEXT_PUBLIC_ADS_ENABLED === 'true'
+check(
+  adsOn ? 'home renders ad slots' : 'home renders NO ad slots while ads are off',
+  adsOn ? adHeights.length > 0 : adHeights.length === 0,
+  `${adHeights.length} slots`,
+)
+const sink = await get('/kitchen-sink')
+const sinkAds = adTags(sink.body)
+const reservedAds = [...adHeights, ...sinkAds]
 check(
   'EVERY ad slot carries an inline reserved height',
-  adHeights.length > 0 && adHeights.every((s) => /height:\s*\d+px/.test(s)),
-  adHeights[0]?.slice(0, 80),
+  reservedAds.length > 0 && reservedAds.every((s) => /height:\s*\d+px/.test(s)),
+  reservedAds[0]?.slice(0, 80),
 )
 
 // --- section vs city resolver ----------------------------------------------

@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import { getBreaking, getConfig } from '@/lib/api'
+import { getBreaking, getCityFeed, getConfig, getStates } from '@/lib/api'
 import { getCurrentUser, getSelectedCity } from '@/lib/session'
 import { isLang } from '@/lib/routing'
 import { Header } from '@/components/layout/Header'
@@ -27,15 +27,29 @@ export default async function SiteLayout({
 
   // Both are cached and tagged, so this is one edge hit rather than a
   // round-trip per page render.
-  const [config, breaking, user, citySlug] = await Promise.all([
+  const [config, breaking, user, citySlug, states] = await Promise.all([
     getConfig(lang),
     getBreaking(lang),
     getCurrentUser(),
     getSelectedCity(),
+    getStates(),
   ])
 
+  // The cookie holds a slug. Showing it raw put "kanpur-nagar" in the header
+  // of a Hindi page; the city feed already carries both names and is cached.
+  const cityInfo = citySlug
+    ? await getCityFeed(citySlug, { lang, limit: 1 })
+        .then((r) => r.city ?? null)
+        .catch(() => null)
+    : null
+  const cityName =
+    (lang === 'en' ? cityInfo?.name_en : (cityInfo?.name_hi ?? cityInfo?.name_en)) ?? citySlug
+
   return (
-    <>
+    // data-lang scopes script-specific type rules: label tracking is switched
+    // off for Devanagari (see --tracking-label in globals.css). <html lang>
+    // is fixed by the root layout, so it cannot carry this.
+    <div data-lang={lang} className="contents">
       <OrganizationLd siteUrl={SITE_URL} />
       <WebSiteLd siteUrl={SITE_URL} />
 
@@ -46,7 +60,7 @@ export default async function SiteLayout({
         lang={lang}
         breaking={breaking}
         user={user}
-        city={citySlug ? { slug: citySlug, name: citySlug } : null}
+        city={citySlug ? { slug: citySlug, name: cityName ?? citySlug } : null}
       />
 
       {/* Clears the bottom tab bar, which only exists below md -- plus the
@@ -57,8 +71,8 @@ export default async function SiteLayout({
         {children}
       </main>
 
-      <Footer config={config} lang={lang} />
+      <Footer config={config} lang={lang} states={states} />
       <BottomTabBar lang={lang} />
-    </>
+    </div>
   )
 }

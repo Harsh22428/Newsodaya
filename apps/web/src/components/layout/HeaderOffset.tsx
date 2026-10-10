@@ -3,35 +3,60 @@
 import { useEffect } from 'react'
 
 /**
- * Publishes the sticky header's real height as `--header-h` on <html>.
+ * Publishes the sticky header's measurements and the scroll direction.
  *
- * The header is 2-4 stacked rows: the top bar always, the section nav always,
- * the red ticker only when something is breaking, and the trending chips only
- * when there are any. Its height therefore differs page to page and, once the
- * nav row takes its coarse-pointer padding, device to device -- so anything
- * that has to clear it (the sticky rail, and any scroll-into-view target)
- * cannot use a hardcoded number without either overlapping or leaving a gap.
+ *   --header-h     the sticky header's height, for anything that has to
+ *                  clear it (the sticky rail, scroll-into-view targets)
+ *   --masthead-h   the height of the logo row alone
+ *   data-scrolldir "down" | "up" on <html>
  *
- * A ResizeObserver rather than one measurement on mount: the ticker appears
- * and disappears as breaking news lands, and the row count changes on
- * client-side navigation between sections.
+ * The last two exist for phones. The sticky header is the logo row plus the
+ * section nav; on a phone that is a tenth of the screen held for the whole
+ * read, on top of the bottom tab bar. Scrolling down slides the logo row out
+ * and leaves the nav; any scroll up brings it back. CSS does the moving (see
+ * `.siteheader` in globals.css) -- this only reports which way the reader is
+ * going.
+ *
+ * A ResizeObserver rather than one measurement on mount: the row heights
+ * change with the coarse-pointer padding and on rotation.
  */
 export function HeaderOffset() {
   useEffect(() => {
-    const el = document.querySelector('header')
+    const el = document.querySelector<HTMLElement>('.siteheader')
     if (!el) return
+    const root = document.documentElement
 
-    const apply = () => {
-      document.documentElement.style.setProperty(
-        '--header-h',
-        `${Math.round(el.getBoundingClientRect().height) + 16}px`,
-      )
+    const measure = () => {
+      root.style.setProperty('--header-h', `${Math.round(el.getBoundingClientRect().height) + 16}px`)
+      const mast = el.querySelector<HTMLElement>('[data-masthead]')
+      if (mast) root.style.setProperty('--masthead-h', `${Math.round(mast.offsetHeight)}px`)
     }
 
-    apply()
-    const ro = new ResizeObserver(apply)
+    measure()
+    const ro = new ResizeObserver(measure)
     ro.observe(el)
-    return () => ro.disconnect()
+
+    let last = window.scrollY
+    let ticking = false
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        const y = window.scrollY
+        // 8px of slack so a thumb resting on the glass does not flap the
+        // header, and nothing hides until the reader is clearly into the page.
+        if (y > last + 8 && y > 240) root.dataset.scrolldir = 'down'
+        else if (y < last - 8 || y <= 240) root.dataset.scrolldir = 'up'
+        last = y
+        ticking = false
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   return null

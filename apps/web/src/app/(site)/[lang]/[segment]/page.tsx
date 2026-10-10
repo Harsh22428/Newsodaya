@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getCityFeed, getSectionFeed, ApiError } from '@/lib/api'
 import { isLang, localePath, resolveSegment } from '@/lib/routing'
@@ -19,25 +20,27 @@ export const revalidate = 60
  * the template. Route groups or a middleware rewrite would split that decision
  * across two files and let them drift.
  */
-async function load(segment: string, lang: 'hi' | 'en') {
+async function load(segment: string, lang: 'hi' | 'en', cursor?: string) {
   const resolved = await resolveSegment(segment)
   if (resolved.kind === 'unknown') return null
 
   if (resolved.kind === 'section') {
-    const feed = await getSectionFeed(segment, { lang, limit: 21 })
+    const feed = await getSectionFeed(segment, { lang, limit: 21, cursor })
     return {
       kind: 'section' as const,
       title: feed.section?.name_hi ?? resolved.name_hi ?? segment,
       articles: feed.data,
+      nextCursor: feed.meta?.nextCursor ?? null,
     }
   }
 
   try {
-    const feed = await getCityFeed(segment, { lang, limit: 21 })
+    const feed = await getCityFeed(segment, { lang, limit: 21, cursor })
     return {
       kind: 'city' as const,
       title: feed.city?.name_hi ?? feed.city?.name_en ?? segment,
       articles: feed.data,
+      nextCursor: feed.meta?.nextCursor ?? null,
     }
   } catch (err) {
     // Neither a section nor a city -- a genuine 404, not an error page.
@@ -78,16 +81,23 @@ export async function generateMetadata({
 
 export default async function SegmentPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ lang: string; segment: string }>
+  searchParams: Promise<{ cursor?: string }>
 }) {
   const { lang, segment } = await params
   if (!isLang(lang)) notFound()
+  const { cursor } = await searchParams
 
-  const data = await load(segment, lang)
+  const data = await load(segment, lang, cursor)
   if (!data) notFound()
 
-  const [lead, ...rest] = data.articles
+  // Page two onwards is a plain list. The lead-and-stack front belongs to
+  // the newest stories; repeating that shape for stories 22-42 would dress
+  // last week's item as today's lead.
+  const lead = cursor ? undefined : data.articles[0]
+  const rest = cursor ? [] : data.articles.slice(1)
   // The lead shares the hero row with the next four headlines, exactly as on
   // home. Given the full 1180px column to itself it rendered a 1120x630
   // photograph -- a billboard, not a section front -- and pushed every other
@@ -118,7 +128,13 @@ export default async function SegmentPage({
         )}
       </header>
 
-      {!lead ? (
+      {cursor && data.articles.length > 0 ? (
+        <div>
+          {data.articles.map((a) => (
+            <ArticleRow key={a.id} article={a} lang={lang} />
+          ))}
+        </div>
+      ) : !lead ? (
         <EmptyState
           title="इस सेक्शन में अभी कोई खबर नहीं है"
           hint="जैसे ही कोई खबर प्रकाशित होगी, यहाँ दिखेगी।"
@@ -145,6 +161,36 @@ export default async function SegmentPage({
             </section>
           )}
         </>
+      )}
+
+      {/* A section front used to stop at 21 stories with no way to the 22nd.
+          A plain link, not a client-side "load more": each page is its own
+          cacheable, crawlable URL. */}
+      {(cursor || data.nextCursor) && (
+        <nav
+          aria-label="और पेज"
+          className="mt-8 flex items-center justify-between gap-3 border-t border-[var(--border)] pt-5"
+        >
+          {cursor ? (
+            <Link
+              href={localePath(`/${segment}`, lang)}
+              className="btn btn-ghost px-4 py-2.5 text-sm"
+            >
+              <span aria-hidden>◂</span> ताज़ा खबरें
+            </Link>
+          ) : (
+            <span />
+          )}
+          {data.nextCursor && (
+            <Link
+              href={`${localePath(`/${segment}`, lang)}?cursor=${encodeURIComponent(data.nextCursor)}`}
+              rel="next"
+              className="btn btn-primary px-4 py-2.5 text-sm"
+            >
+              और खबरें <span aria-hidden>▸</span>
+            </Link>
+          )}
+        </nav>
       )}
     </div>
   )

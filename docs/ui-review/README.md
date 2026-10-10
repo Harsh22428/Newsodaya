@@ -325,3 +325,38 @@ Answered by the product owner on 10 October 2026. The plan above already reflect
 | Which states first? | All states are covered. Uttar Pradesh and Delhi lead, then the large states. | Sets the order of the state-wise block, the footer state row and the section-page district chips. |
 | Ads | No AdSense account yet. Ads come later, once the site has enough content. | Hide every ad slot for now (Phase 0). Keep `AdSlot` and its reserved heights in the code for the day ads are switched on. The ADSENSE-READINESS checklist still applies before applying. |
 | Who writes "मुख्य बातें"? | The CMS drafts them; an editor reviews. | Add a three-item field to the article in the CMS with a "draft" action and a required approval before publish. |
+
+---
+
+## 9. Implementation status
+
+First implementation pass, on branch `ui/review-implementation`. Measured with the same crawler, on the demo seed.
+
+| Measure (mobile, 412×839) | Before | After |
+|---|---|---|
+| Sticky top chrome while scrolling | 211px | 53px |
+| Lead headline starts at | 738px | 220px |
+| Home page | 5.9 screens, 93 links | 6.3 screens, 133 links |
+| Layout shift | 0 | 0 |
+
+Done:
+
+- Header: only the logo row and nav are sticky; the logo row slides out on a phone while scrolling down. Date line added. Devanagari logo with a rising-sun mark (provisional artwork).
+- Nav highlights the current section, including on article pages.
+- Breaking news shown once: no ticker on home; the box lists only live items, three on a phone, and sits after the lead on a phone.
+- Label letter-spacing removed for Hindi. List headlines raised to 16–17px. Drawn tab-bar icons.
+- Short-news times in Hindi ("दोपहर 1:00"). Header city chip shows the city name, not the slug. Footer heading renamed.
+- Ad slots render nothing while ads are off; no in-article ad under five paragraphs.
+- Home: one strip per nav section (alternating layouts), state-wise block, swipeable short-news row on phones.
+- Article: visible breadcrumb, photo directly under the standfirst, one compact row of controls, in-body "ये भी पढ़ें", "more from this section", and a right rail on desktop.
+- Section and city pages: "और खबरें" pagination.
+- Footer: state links in priority order.
+
+Not done yet:
+
+- **Home length.** The page grows with content; the demo seed has about eight stories, so the 12–15 screen target cannot be shown yet.
+- **Photographs.** Still placeholders. Needs the CMS publish rule and a reseed.
+- **City names in Hindi.** The geo seed has English names only for districts and cities; states have both.
+- **"मुख्य बातें"** needs a CMS field and the draft-and-review step.
+- **"Updated at" time** in the date line, the WhatsApp-channel and Google follow buttons (need the URLs in config), next-story-on-scroll, and section sub-navigation.
+- All of Phase 2 and Phase 3.

@@ -36,9 +36,17 @@ export interface AdSlotProps {
   className?: string
   /** Sponsored labelling is required by Google policy and by PRD §10. */
   label?: string
+  /** Draw the placeholder even with ads off. Only the kitchen sink sets it. */
+  preview?: boolean
 }
 
-export function AdSlot({ placement, size, className = '', label = 'विज्ञापन' }: AdSlotProps) {
+export function AdSlot({
+  placement,
+  size,
+  className = '',
+  label = 'विज्ञापन',
+  preview = false,
+}: AdSlotProps) {
   const { w, h } = AD_SIZES[size]
   const ref = useRef<HTMLDivElement>(null)
   const [inView, setInView] = useState(false)
@@ -76,6 +84,12 @@ export function AdSlot({ placement, size, className = '', label = 'विज्�
       // A failed ad must never break the page.
     }
   }, [enabled, inView])
+
+  // With ads off the slot is absent, not empty. There is no ad account yet,
+  // and a page of dashed "विज्ञापन" boxes makes a live site read as a mockup.
+  // Absent on every load means nothing shifts; the reserved height below
+  // comes back in the same release that turns ads on.
+  if (!enabled && !preview) return null
 
   return (
     <div

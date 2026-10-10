@@ -129,11 +129,11 @@ export default async function KitchenSink({ params }: { params: Promise<{ lang: 
 
       <Section title="Ad slots — every one reserves its height">
         <div className="space-y-4">
-          <AdSlot placement="ks-300x250" size="300x250" />
-          <AdSlot placement="ks-728x90" size="728x90" />
-          <AdSlot placement="ks-336x280" size="336x280" />
-          <AdSlot placement="ks-320x50" size="320x50" />
-          <AdSlot placement="ks-inarticle" size="in-article" />
+          <AdSlot preview placement="ks-300x250" size="300x250" />
+          <AdSlot preview placement="ks-728x90" size="728x90" />
+          <AdSlot preview placement="ks-336x280" size="336x280" />
+          <AdSlot preview placement="ks-320x50" size="320x50" />
+          <AdSlot preview placement="ks-inarticle" size="in-article" />
         </div>
       </Section>
 
