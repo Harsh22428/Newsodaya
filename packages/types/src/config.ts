@@ -30,5 +30,52 @@ export const AppConfigSchema = z.object({
     playStoreUrl: z.string().nullable().optional(),
     appStoreUrl: z.string().nullable().optional(),
   }),
+  /** Follow links. A client shows a button only for the ones present. */
+  social: z
+    .object({
+      whatsappChannelUrl: z.string().nullable().optional(),
+      googleNewsUrl: z.string().nullable().optional(),
+      facebookUrl: z.string().nullable().optional(),
+      xUrl: z.string().nullable().optional(),
+      instagramUrl: z.string().nullable().optional(),
+      youtubeUrl: z.string().nullable().optional(),
+    })
+    .optional(),
+  /** The desk-entered daily rates. Null when nothing recent has been entered. */
+  rates: z
+    .object({
+      asOf: z.string(),
+      city: z.string().nullable().optional(),
+      gold: z.number().nullable().optional(),
+      silver: z.number().nullable().optional(),
+      petrol: z.number().nullable().optional(),
+      diesel: z.number().nullable().optional(),
+      mandi: z
+        .array(
+          z.object({ crop: z.string(), market: z.string().nullable().optional(), price: z.number() }),
+        )
+        .default([]),
+    })
+    .nullable()
+    .optional(),
+  /** The counting-day results board. Null unless switched on. */
+  election: z
+    .object({
+      title: z.string(),
+      totalSeats: z.number().nullable().optional(),
+      majority: z.number().nullable().optional(),
+      note: z.string().nullable().optional(),
+      link: z.string().nullable().optional(),
+      parties: z.array(
+        z.object({
+          name: z.string(),
+          won: z.number(),
+          leading: z.number(),
+          color: z.string().nullable().optional(),
+        }),
+      ),
+    })
+    .nullable()
+    .optional(),
 })
 export type AppConfig = z.infer<typeof AppConfigSchema>

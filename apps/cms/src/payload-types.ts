@@ -70,6 +70,8 @@ export interface Config {
     articles: Article;
     'short-news': ShortNew;
     'public-reports': PublicReport;
+    'web-stories': WebStory;
+    quizzes: Quiz;
     'abuse-reports': AbuseReport;
     media: Media;
     authors: Author;
@@ -95,6 +97,8 @@ export interface Config {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     'short-news': ShortNewsSelect<false> | ShortNewsSelect<true>;
     'public-reports': PublicReportsSelect<false> | PublicReportsSelect<true>;
+    'web-stories': WebStoriesSelect<false> | WebStoriesSelect<true>;
+    quizzes: QuizzesSelect<false> | QuizzesSelect<true>;
     'abuse-reports': AbuseReportsSelect<false> | AbuseReportsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
@@ -190,6 +194,44 @@ export interface Article {
     };
     [k: string]: unknown;
   };
+  /**
+   * Three points, one per line, shown in a box above the story. Leave empty and save: a draft is written from the body. Edit it, then tick the box below.
+   */
+  highlights?: string | null;
+  /**
+   * Nothing is shown to readers until an editor has read the points and ticked this.
+   */
+  highlightsApproved?: boolean | null;
+  /**
+   * Live adds a timeline of updates and a LIVE tag. Photo adds a gallery. Video adds a player and lists the story on /video.
+   */
+  format: 'standard' | 'live' | 'photo' | 'video';
+  /**
+   * Newest first on the page, whatever order they are entered in.
+   */
+  liveUpdates?:
+    | {
+        at: string;
+        title?: string | null;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  gallery?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * A YouTube link, or a direct .mp4 URL from our own storage.
+   */
+  videoUrl?: string | null;
+  /**
+   * As shown on the thumbnail, e.g. 2:14
+   */
+  videoDuration?: string | null;
   section: number | Section;
   /**
    * Real bylines are a Discover ranking signal.
@@ -567,6 +609,62 @@ export interface PublicReport {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "web-stories".
+ */
+export interface WebStory {
+  id: number;
+  title: string;
+  /**
+   * URL is /web-stories/<slug>.
+   */
+  slug: string;
+  /**
+   * Portrait works best. Shown on the listing and as slide one.
+   */
+  cover: number | Media;
+  /**
+   * Four to twenty slides. One idea per slide.
+   */
+  slides: {
+    image: number | Media;
+    heading?: string | null;
+    caption?: string | null;
+    id?: string | null;
+  }[];
+  language: 'hi' | 'en';
+  /**
+   * Leave empty to keep it unpublished.
+   */
+  publishedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quizzes".
+ */
+export interface Quiz {
+  id: number;
+  question: string;
+  options: {
+    text: string;
+    id?: string | null;
+  }[];
+  /**
+   * Which option is right: 0 for the first, 1 for the second…
+   */
+  answerIndex: number;
+  /**
+   * Shown after the reader answers. One or two lines.
+   */
+  explanation?: string | null;
+  date: string;
+  language: 'hi' | 'en';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "abuse-reports".
  */
 export interface AbuseReport {
@@ -792,6 +890,14 @@ export interface PayloadLockedDocument {
         value: number | PublicReport;
       } | null)
     | ({
+        relationTo: 'web-stories';
+        value: number | WebStory;
+      } | null)
+    | ({
+        relationTo: 'quizzes';
+        value: number | Quiz;
+      } | null)
+    | ({
         relationTo: 'abuse-reports';
         value: number | AbuseReport;
       } | null)
@@ -903,6 +1009,26 @@ export interface ArticlesSelect<T extends boolean = true> {
   standfirst?: T;
   heroImage?: T;
   body?: T;
+  highlights?: T;
+  highlightsApproved?: T;
+  format?: T;
+  liveUpdates?:
+    | T
+    | {
+        at?: T;
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  videoUrl?: T;
+  videoDuration?: T;
   section?: T;
   author?: T;
   tags?: T;
@@ -970,6 +1096,46 @@ export interface PublicReportsSelect<T extends boolean = true> {
   moderatedAt?: T;
   viewCount?: T;
   metooCount?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "web-stories_select".
+ */
+export interface WebStoriesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  cover?: T;
+  slides?:
+    | T
+    | {
+        image?: T;
+        heading?: T;
+        caption?: T;
+        id?: T;
+      };
+  language?: T;
+  publishedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quizzes_select".
+ */
+export interface QuizzesSelect<T extends boolean = true> {
+  question?: T;
+  options?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  answerIndex?: T;
+  explanation?: T;
+  date?: T;
+  language?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1362,6 +1528,74 @@ export interface SiteConfig {
    */
   adsensePublisherId?: string | null;
   /**
+   * Full URLs. A button or icon appears on the site only for the ones filled in.
+   */
+  social?: {
+    whatsappChannelUrl?: string | null;
+    googleNewsUrl?: string | null;
+    facebookUrl?: string | null;
+    xUrl?: string | null;
+    instagramUrl?: string | null;
+    youtubeUrl?: string | null;
+  };
+  /**
+   * The daily rates strip. Entered by the desk each morning; the strip hides any figure left empty and hides itself when the date is more than two days old.
+   */
+  rates?: {
+    asOf?: string | null;
+    /**
+     * Which market, e.g. लखनऊ
+     */
+    city?: string | null;
+    gold?: number | null;
+    silver?: number | null;
+    petrol?: number | null;
+    diesel?: number | null;
+  };
+  /**
+   * Up to eight crops. Price per quintal.
+   */
+  mandi?:
+    | {
+        crop: string;
+        market?: string | null;
+        price: number;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The results board. Switch it on for counting day; it appears at the top of the home page.
+   */
+  election?: {
+    enabled?: boolean | null;
+    /**
+     * e.g. बिहार विधानसभा चुनाव 2026
+     */
+    title?: string | null;
+    totalSeats?: number | null;
+    majority?: number | null;
+    /**
+     * e.g. स्रोत: चुनाव आयोग
+     */
+    note?: string | null;
+    /**
+     * Path of the live blog or results story, e.g. /politics/…
+     */
+    link?: string | null;
+  };
+  electionParties?:
+    | {
+        name: string;
+        won?: number | null;
+        leading?: number | null;
+        /**
+         * Hex, e.g. #f97316
+         */
+        color?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Below this the app shows a forced-update screen. Served in /v1/config.
    */
   minAppVersion?: string | null;
@@ -1394,6 +1628,53 @@ export interface SiteConfigSelect<T extends boolean = true> {
   adsTxt?: T;
   adsEnabled?: T;
   adsensePublisherId?: T;
+  social?:
+    | T
+    | {
+        whatsappChannelUrl?: T;
+        googleNewsUrl?: T;
+        facebookUrl?: T;
+        xUrl?: T;
+        instagramUrl?: T;
+        youtubeUrl?: T;
+      };
+  rates?:
+    | T
+    | {
+        asOf?: T;
+        city?: T;
+        gold?: T;
+        silver?: T;
+        petrol?: T;
+        diesel?: T;
+      };
+  mandi?:
+    | T
+    | {
+        crop?: T;
+        market?: T;
+        price?: T;
+        id?: T;
+      };
+  election?:
+    | T
+    | {
+        enabled?: T;
+        title?: T;
+        totalSeats?: T;
+        majority?: T;
+        note?: T;
+        link?: T;
+      };
+  electionParties?:
+    | T
+    | {
+        name?: T;
+        won?: T;
+        leading?: T;
+        color?: T;
+        id?: T;
+      };
   minAppVersion?: T;
   appStoreUrl?: T;
   playStoreUrl?: T;

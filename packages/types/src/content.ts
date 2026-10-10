@@ -9,6 +9,13 @@ import {
   TagRefSchema,
 } from './common.js'
 
+/**
+ * How a story is told. `standard` is text and a photo; the others add a
+ * timeline, a gallery or a player, and each has its own listing.
+ */
+export const ArticleFormatSchema = z.enum(['standard', 'live', 'photo', 'video'])
+export type ArticleFormat = z.infer<typeof ArticleFormatSchema>
+
 /** Card-shaped article, what feeds return. Never carries the body. */
 export const ArticleCardSchema = z.object({
   id: z.union([z.string(), z.number()]),
@@ -25,8 +32,25 @@ export const ArticleCardSchema = z.object({
   isBreaking: z.boolean().default(false),
   isEditorPick: z.boolean().default(false),
   language: LanguageSchema,
+  format: ArticleFormatSchema.default('standard'),
+  /** As printed on a video thumbnail, e.g. "2:14". */
+  videoDuration: z.string().nullable().optional(),
 })
 export type ArticleCard = z.infer<typeof ArticleCardSchema>
+
+export const LiveUpdateSchema = z.object({
+  id: z.string(),
+  at: z.string(),
+  title: z.string().nullable().optional(),
+  text: z.string(),
+})
+export type LiveUpdate = z.infer<typeof LiveUpdateSchema>
+
+export const GalleryItemSchema = z.object({
+  image: ImageVariantsSchema,
+  caption: z.string().nullable().optional(),
+})
+export type GalleryItem = z.infer<typeof GalleryItemSchema>
 
 export const ArticleSchema = ArticleCardSchema.extend({
   /** Lexical rich-text JSON. Rendered server-side. */
@@ -42,8 +66,59 @@ export const ArticleSchema = ArticleCardSchema.extend({
     .nullable()
     .optional(),
   viewCount: z.number().int().default(0),
+  /** "मुख्य बातें". Empty until an editor has approved them. */
+  highlights: z.array(z.string()).default([]),
+  /** Newest first. Only for format `live`. */
+  liveUpdates: z.array(LiveUpdateSchema).default([]),
+  /** Only for format `photo`. */
+  gallery: z.array(GalleryItemSchema).default([]),
+  /** Only for format `video`. A YouTube link or a direct file URL. */
+  videoUrl: z.string().nullable().optional(),
 })
 export type Article = z.infer<typeof ArticleSchema>
+
+/** वेब स्टोरी: a tap-through run of full-screen slides. */
+export const WebStoryCardSchema = z.object({
+  id: z.union([z.string(), z.number()]),
+  slug: z.string(),
+  title: z.string(),
+  cover: ImageVariantsSchema.nullable().optional(),
+  slideCount: z.number().int().default(0),
+  publishedAt: z.string(),
+})
+export type WebStoryCard = z.infer<typeof WebStoryCardSchema>
+
+export const WebStorySchema = WebStoryCardSchema.extend({
+  slides: z.array(
+    z.object({
+      image: ImageVariantsSchema,
+      heading: z.string().nullable().optional(),
+      caption: z.string().nullable().optional(),
+    }),
+  ),
+})
+export type WebStory = z.infer<typeof WebStorySchema>
+
+/** आज का क्विज़. The answer travels with the question; it is not an exam. */
+export const QuizSchema = z.object({
+  id: z.union([z.string(), z.number()]),
+  question: z.string(),
+  options: z.array(z.string()),
+  answerIndex: z.number().int(),
+  explanation: z.string().nullable().optional(),
+  date: z.string(),
+})
+export type Quiz = z.infer<typeof QuizSchema>
+
+export const WeatherSchema = z.object({
+  city: z.string(),
+  tempC: z.number(),
+  minC: z.number().nullable().optional(),
+  maxC: z.number().nullable().optional(),
+  /** WMO weather code, mapped to a Hindi label by the client. */
+  code: z.number().int(),
+})
+export type Weather = z.infer<typeof WeatherSchema>
 
 /** One line in the red breaking box. Exactly 6 render (PRD §6.2). */
 export const BreakingLineSchema = z.object({

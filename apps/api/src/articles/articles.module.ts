@@ -3,6 +3,8 @@ import { and, desc, eq, isNotNull, lt, ne, or, sql, inArray } from 'drizzle-orm'
 import { DB, type Db } from '../database/database.module'
 import {
   articles,
+  articlesGallery,
+  articlesLiveUpdates,
   articlesRels,
   authors,
   cities,
@@ -51,6 +53,11 @@ export class ArticlesController {
         seoDescription: articles.seoDescription,
         canonicalUrl: articles.canonicalUrl,
         viewCount: articles.viewCount,
+        highlights: articles.highlights,
+        highlightsApproved: articles.highlightsApproved,
+        format: articles.format,
+        videoUrl: articles.videoUrl,
+        videoDuration: articles.videoDuration,
         sectionId: articles.sectionId,
         sectionSlug: sections.slug,
         sectionNameHi: sections.nameHi,
@@ -99,6 +106,40 @@ export class ArticlesController {
       .from(articlesRels)
       .innerJoin(tags, eq(articlesRels.tagsId, tags.id))
       .where(and(eq(articlesRels.parentId, row.id), eq(articlesRels.path, 'tags')))
+
+    const format = (row.format ?? 'standard') as 'standard' | 'live' | 'photo' | 'video'
+
+    // Only fetched for the format that has them: two extra queries on every
+    // article read would be paid by the 95% of stories that are plain text.
+    const liveRows =
+      format === 'live'
+        ? await this.db
+            .select()
+            .from(articlesLiveUpdates)
+            .where(eq(articlesLiveUpdates.parentId, row.id))
+            .orderBy(desc(articlesLiveUpdates.at))
+        : []
+
+    const galleryRows =
+      format === 'photo'
+        ? await this.db
+            .select({
+              caption: articlesGallery.caption,
+              url: media.url,
+              altHi: media.altHi,
+              altEn: media.altEn,
+              credit: media.credit,
+              width: media.width,
+              height: media.height,
+              w16x9: media.sizesW16x9Url,
+              w4x3: media.sizesW4x3Url,
+              card: media.sizesCardUrl,
+            })
+            .from(articlesGallery)
+            .innerJoin(media, eq(articlesGallery.imageId, media.id))
+            .where(eq(articlesGallery.parentId, row.id))
+            .orderBy(articlesGallery.order)
+        : []
 
     // The 🌐 toggle. Resolved server-side so the client never has to guess
     // whether a translation exists before rendering the control.
@@ -174,6 +215,39 @@ export class ArticlesController {
       canonicalUrl: row.canonicalUrl,
       translation,
       viewCount: Number(row.viewCount ?? 0),
+      format,
+      videoUrl: format === 'video' ? row.videoUrl : null,
+      videoDuration: row.videoDuration,
+      // Machine-drafted points are never served: the approval flag is the
+      // whole contract with the desk.
+      highlights: row.highlightsApproved
+        ? (row.highlights ?? '')
+            .split('\n')
+            .map((s) => s.trim())
+            .filter(Boolean)
+            .slice(0, 5)
+        : [],
+      liveUpdates: liveRows.map((u) => ({
+        id: u.id,
+        at: (u.at ?? new Date()).toISOString(),
+        title: u.title,
+        text: u.text ?? '',
+      })),
+      gallery: galleryRows
+        .filter((g) => g.url)
+        .map((g) => ({
+          caption: g.caption,
+          image: {
+            url: g.url!,
+            alt: g.altHi ?? g.altEn ?? '',
+            credit: g.credit ?? undefined,
+            width: g.width ? Number(g.width) : undefined,
+            height: g.height ? Number(g.height) : undefined,
+            w16x9: g.w16x9 ?? undefined,
+            w4x3: g.w4x3 ?? undefined,
+            card: g.card ?? undefined,
+          },
+        })),
       _lang: lang,
     }
   }
