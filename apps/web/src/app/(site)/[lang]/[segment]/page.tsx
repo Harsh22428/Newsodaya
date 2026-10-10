@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getCityFeed, getSectionFeed, ApiError } from '@/lib/api'
+import { getCityFeed, getHomeFeed, getSectionFeed, getShortNews, getStates, ApiError } from '@/lib/api'
 import { isLang, localePath, resolveSegment } from '@/lib/routing'
 import { ArticleRow, CardGrid, LeadStory, TopStories } from '@/components/home'
 import { AdSlot } from '@/components/ads/AdSlot'
-import { BlockTitle, EmptyState } from '@/components/ui'
+import { BlockTitle, Chip, EmptyState } from '@/components/ui'
+import { ShortNewsPreview } from '@/components/shortnews'
+import { orderStates, PRIORITY_STATE_COUNT } from '@/lib/geo'
 import { BreadcrumbLd, ItemListLd } from '@/components/seo/JsonLd'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
@@ -108,6 +110,15 @@ export default async function SegmentPage({
 
   const heading = data.kind === 'city' ? `${data.title} की खबरें` : data.title
 
+  // Rail content. All three are reads the home page already keeps warm.
+  const [latest, shorts, states] = await Promise.all([
+    getHomeFeed({ lang, limit: 18 }),
+    getShortNews({ lang, limit: 5 }),
+    segment === 'rajya' ? getStates() : Promise.resolve([]),
+  ])
+  const onPage = new Set(data.articles.map((a) => String(a.id)))
+  const elsewhere = latest.data.filter((a) => !onPage.has(String(a.id))).slice(0, 6)
+
   return (
     <div className="wrap py-6">
       <BreadcrumbLd
@@ -127,6 +138,24 @@ export default async function SegmentPage({
           </p>
         )}
       </header>
+
+      {/* राज्य is the one section with an obvious second level: which state.
+          The chips open that state's district list. */}
+      {states.length > 0 && (
+        <nav aria-label="राज्य चुनें" className="chiprow chiprow-fade wrap-bleed mb-6">
+          {orderStates(states)
+            .slice(0, PRIORITY_STATE_COUNT)
+            .map((s) => (
+              <Chip key={s.slug} href={`${localePath('/city', lang)}?state=${s.slug}`}>
+                {s.name_hi ?? s.name_en}
+              </Chip>
+            ))}
+          <Chip href={localePath('/city', lang)}>सभी राज्य ▸</Chip>
+        </nav>
+      )}
+
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_336px]">
+        <div className="min-w-0">
 
       {cursor && data.articles.length > 0 ? (
         <div>
@@ -162,6 +191,43 @@ export default async function SegmentPage({
           )}
         </>
       )}
+
+        </div>
+
+        {/* The same job the home rail does: something to read that is not
+            this section, so the page is not a dead end for a reader who has
+            seen everything in it. */}
+        <aside className="min-w-0 space-y-6 self-start">
+          {elsewhere.length > 0 && (
+            <section className="railbox">
+              <BlockTitle title="ताज़ा खबरें" href={localePath('/', lang)} more="होम" />
+              <ol className="ranklist">
+                {elsewhere.map((a, i) => (
+                  <li key={a.id}>
+                    <span className="rank" aria-hidden>
+                      {i + 1}
+                    </span>
+                    <Link href={localePath(a.href, lang)} className="group min-w-0 flex-1">
+                      <h3 className="line-clamp-3 font-display text-base leading-snug font-bold group-hover:text-[var(--dawn3)]">
+                        {a.title}
+                      </h3>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+          {shorts.data.length > 0 && (
+            <section className="railbox">
+              <BlockTitle title="शॉर्ट खबरें" href={localePath('/short-news', lang)} />
+              <ShortNewsPreview items={shorts.data} />
+            </section>
+          )}
+          <div className="hidden lg:block lg:rail-sticky">
+            <AdSlot placement="section-rail" size="300x250" />
+          </div>
+        </aside>
+      </div>
 
       {/* A section front used to stop at 21 stories with no way to the 22nd.
           A plain link, not a client-side "load more": each page is its own

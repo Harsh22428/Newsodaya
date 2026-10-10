@@ -3,6 +3,7 @@ import type { AppConfig } from '@newsodaya/types'
 import { localePath, type Lang } from '@/lib/i18n'
 import { orderStates, PRIORITY_STATE_COUNT, type StateRef } from '@/lib/geo'
 import { Logo } from './Logo'
+import { SocialLinks } from '@/components/formats'
 
 /**
  * Footer.
@@ -17,6 +18,10 @@ import { Logo } from './Logo'
  *  footer, which is where a desktop reader looks for them. */
 const FEATURE_LINKS = [
   { href: '/short-news', label: 'शॉर्ट खबरें' },
+  { href: '/video', label: 'वीडियो' },
+  { href: '/photos', label: 'फोटो' },
+  { href: '/web-stories', label: 'वेब स्टोरीज़' },
+  { href: '/quiz', label: 'आज का क्विज़' },
   { href: '/rashifal', label: 'राशिफल' },
   { href: '/adhyatm', label: 'अध्यात्म' },
   { href: '/jobs', label: 'जॉब्स' },
@@ -60,10 +65,16 @@ export function Footer({
           <p className="mt-4 max-w-[42ch] text-sm leading-normal text-[var(--fg-soft)]">
             स्थानीय खबरें, शॉर्ट खबरें और पब्लिक रिपोर्ट — एक ही जगह।
           </p>
-          <p className="mt-4 text-xs text-[var(--fg-faint)]">
+          <div className="mt-4">
+            <SocialLinks social={config.social} />
+          </div>
+          <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--fg-faint)]">
             <Link href={localePath('/short-news', lang)} className="hover:text-[var(--dawn3)]">
               आज की शॉर्ट खबरें ▸
             </Link>
+            <a href="/rss/news" className="hover:text-[var(--dawn3)]">
+              RSS फ़ीड
+            </a>
           </p>
         </div>
 
@@ -160,8 +171,21 @@ export function Footer({
         </div>
       )}
 
-      <div className="wrap border-t border-[var(--border)] py-5 text-sm text-[var(--fg-faint)]">
-        © {year} Newsodaya. सर्वाधिकार सुरक्षित।
+      <div className="wrap flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-[var(--border)] py-5 text-sm text-[var(--fg-faint)]">
+        <span>© {year} Newsodaya. सर्वाधिकार सुरक्षित।</span>
+        {/* The one-line statement of how the newsroom works, with the two
+            documents that back it. Readers and ad reviewers both look for it. */}
+        <span>
+          हम अपनी{' '}
+          <Link href={localePath('/p/editorial-policy', lang)} className="underline hover:text-[var(--dawn3)]">
+            संपादकीय नीति
+          </Link>{' '}
+          और{' '}
+          <Link href={localePath('/p/corrections-policy', lang)} className="underline hover:text-[var(--dawn3)]">
+            सुधार नीति
+          </Link>{' '}
+          का पालन करते हैं।
+        </span>
       </div>
     </footer>
   )

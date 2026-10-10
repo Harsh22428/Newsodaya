@@ -75,7 +75,20 @@ export function BreakingBox({
  * before they have read a word, and putting it inline would add a fourth
  * horizontal band between the image and the headline.
  */
-export function LeadStory({ article, lang }: { article: Card; lang: Lang }) {
+export function LeadStory({
+  article,
+  lang,
+  related = [],
+}: {
+  article: Card
+  lang: Lang
+  /**
+   * Up to three more stories on the same subject, linked under the lead. A
+   * big story is never one story: the reader who cares wants the reaction
+   * and the explainer too, and the lead is where they are looking.
+   */
+  related?: Card[]
+}) {
   const section = article.section?.name_hi
 
   return (
@@ -92,6 +105,7 @@ export function LeadStory({ article, lang }: { article: Card; lang: Lang }) {
             ratio="16/9"
             priority
             sizes="(max-width: 767px) 100vw, (max-width: 1023px) 60vw, 560px"
+            label={article.section?.name_hi}
           />
           {/* Section, city and time ON the photo. The lead is the one story
               whose desk and dateline the reader wants before they have read a
@@ -100,6 +114,12 @@ export function LeadStory({ article, lang }: { article: Card; lang: Lang }) {
               than a front page. */}
           <div className="leadmeta">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold tracking-[var(--tracking-label)] uppercase">
+              {article.format === 'live' && (
+                <span className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--breaking)] px-2 py-1 text-white">
+                  <span className="livedot" aria-hidden />
+                  LIVE
+                </span>
+              )}
               {section && (
                 <span className="rounded-xs bg-[var(--dawn3)] px-2 py-1 text-white">{section}</span>
               )}
@@ -132,6 +152,21 @@ export function LeadStory({ article, lang }: { article: Card; lang: Lang }) {
           </span>
         </p>
       )}
+      {related.length > 0 && (
+        <ul className="mt-3.5 space-y-2 border-t border-[var(--border)] pt-3">
+          {related.slice(0, 3).map((r) => (
+            <li key={r.id} className="flex gap-2 text-base leading-snug">
+              <span aria-hidden className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--dawn3)]" />
+              <Link
+                href={localePath(r.href, lang)}
+                className="font-semibold hover:text-[var(--dawn3)]"
+              >
+                {r.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </article>
   )
 }
@@ -161,6 +196,9 @@ export function ArticleCard({
           image={article.heroImage}
           ratio={ratio}
           sizes="(max-width: 767px) 46vw, (max-width: 1023px) 31vw, 250px"
+          format={article.format}
+          duration={article.videoDuration}
+          label={article.section?.name_hi}
         />
         <h3 className="mt-2.5 line-clamp-2 font-display text-[1.0625rem] leading-[1.32] font-bold tracking-[-0.01em] group-hover:text-[var(--dawn3)]">
           {article.title}
@@ -183,7 +221,13 @@ export function ArticleRow({ article, lang }: { article: Card; lang: Lang }) {
     <article className="flex gap-3 border-b border-[var(--border)] py-4 last:border-0">
       <div className="w-24 shrink-0 xs:w-28 sm:w-36">
         <Link href={localePath(article.href, lang)}>
-          <ArticleImage image={article.heroImage} ratio="4/3" sizes="(max-width: 480px) 112px, 144px" />
+          <ArticleImage
+            image={article.heroImage}
+            ratio="4/3"
+            sizes="(max-width: 480px) 112px, 144px"
+            format={article.format}
+            duration={article.videoDuration}
+          />
         </Link>
       </div>
       <div className="min-w-0 flex-1">
@@ -240,7 +284,13 @@ export function TopStories({
           <li key={a.id}>
             <Link href={localePath(a.href, lang)} className="group flex items-start gap-3">
               <div className="w-[76px] shrink-0">
-                <ArticleImage image={a.heroImage} ratio="1/1" sizes="76px" />
+                <ArticleImage
+                  image={a.heroImage}
+                  ratio="1/1"
+                  sizes="76px"
+                  format={a.format}
+                  duration={a.videoDuration}
+                />
               </div>
               <div className="min-w-0 flex-1">
                 <h3 className="line-clamp-3 font-display text-[1.0625rem] leading-[1.34] font-bold group-hover:text-[var(--dawn3)]">
@@ -336,6 +386,9 @@ export function SectionStrip({
               image={lead.heroImage}
               ratio="16/9"
               sizes="(max-width: 767px) 100vw, (max-width: 1023px) 46vw, 360px"
+              format={lead.format}
+              duration={lead.videoDuration}
+              label={title}
             />
             <h3 className="mt-2.5 line-clamp-3 font-display text-xl leading-[1.3] font-bold tracking-[-0.012em] group-hover:text-[var(--dawn3)]">
               {lead.title}

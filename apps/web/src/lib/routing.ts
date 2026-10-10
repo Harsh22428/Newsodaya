@@ -47,6 +47,14 @@ export const RESERVED_SLUGS = new Set([
   'favicon.ico',
   '_next',
   'kitchen-sink',
+  'video',
+  'photos',
+  'web-stories',
+  'quiz',
+  'live',
+  'manifest.webmanifest',
+  'sw.js',
+  'offline',
 ])
 
 export type SegmentKind = 'section' | 'city' | 'unknown'

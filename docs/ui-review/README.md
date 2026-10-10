@@ -330,33 +330,56 @@ Answered by the product owner on 10 October 2026. The plan above already reflect
 
 ## 9. Implementation status
 
-First implementation pass, on branch `ui/review-implementation`. Measured with the same crawler, on the demo seed.
+All four phases have a working implementation on branch `ui/review-implementation`. Measured with the same crawler against the demo seed (33 stories with photographs).
 
-| Measure (mobile, 412×839) | Before | After |
-|---|---|---|
-| Sticky top chrome while scrolling | 211px | 53px |
-| Lead headline starts at | 738px | 220px |
-| Home page | 5.9 screens, 93 links | 6.3 screens, 133 links |
-| Layout shift | 0 | 0 |
+| Measure (mobile, 412×839) | Before | After | Target |
+|---|---|---|---|
+| Sticky top chrome while scrolling | 211px | 53px | at most 56px |
+| Lead headline starts at | 738px | 220px | at most 350px |
+| Home page length | 5.9 screens | 13.2 screens | 12–15 |
+| Home page links | 93 | 198 | at least 200 |
+| Photographs on the home page | 0 | 32 | — |
+| Layout shift | 0 | 0 | under 0.05 |
 
-Done:
+### Phase 0 and 1
 
-- Header: only the logo row and nav are sticky; the logo row slides out on a phone while scrolling down. Date line added. Devanagari logo with a rising-sun mark (provisional artwork).
-- Nav highlights the current section, including on article pages.
-- Breaking news shown once: no ticker on home; the box lists only live items, three on a phone, and sits after the lead on a phone.
-- Label letter-spacing removed for Hindi. List headlines raised to 16–17px. Drawn tab-bar icons.
-- Short-news times in Hindi ("दोपहर 1:00"). Header city chip shows the city name, not the slug. Footer heading renamed.
-- Ad slots render nothing while ads are off; no in-article ad under five paragraphs.
-- Home: one strip per nav section (alternating layouts), state-wise block, swipeable short-news row on phones.
-- Article: visible breadcrumb, photo directly under the standfirst, one compact row of controls, in-body "ये भी पढ़ें", "more from this section", and a right rail on desktop.
-- Section and city pages: "और खबरें" pagination.
-- Footer: state links in priority order.
+- Header: only the logo row and nav are sticky; the logo row slides out on a phone while scrolling down. Date line with the last-updated time. Devanagari logo with a rising-sun mark (provisional artwork).
+- Nav highlights the current section. Breaking news is shown once and sits after the lead on a phone. The lead carries up to three linked sub-headlines.
+- Home: one strip per nav section in alternating layouts, state-wise block, swipeable short news, video band, web-story row, photo strip, rates strip, election board, quiz.
+- Article: breadcrumb, photo under the standfirst, one compact control row, "मुख्य बातें", in-body "ये भी पढ़ें", follow buttons, next story, more from the section, desktop rail.
+- Section and city pages: pagination, a rail, and state chips on राज्य.
+- Footer: state links, social icons, RSS, the editorial-policy line.
+- Hindi: no letter-spacing on labels, 16–17px list headlines, Hindi clock times, Hindi names for 267 districts and their towns (Uttar Pradesh, Delhi, Bihar, Madhya Pradesh, Rajasthan, Haryana, Uttarakhand, Jharkhand).
+- Photographs: a hero image is required to publish; stories without one show a branded card, not an empty box.
+- Ads: slots render nothing while ads are off; no in-article ad under five paragraphs.
 
-Not done yet:
+### Phase 2
 
-- **Home length.** The page grows with content; the demo seed has about eight stories, so the 12–15 screen target cannot be shown yet.
-- **Photographs.** Still placeholders. Needs the CMS publish rule and a reseed.
-- **City names in Hindi.** The geo seed has English names only for districts and cities; states have both.
-- **"मुख्य बातें"** needs a CMS field and the draft-and-review step.
-- **"Updated at" time** in the date line, the WhatsApp-channel and Google follow buttons (need the URLs in config), next-story-on-scroll, and section sub-navigation.
-- All of Phase 2 and Phase 3.
+- **Formats.** An article is `standard`, `live`, `photo` or `video`. Live adds a timeline and `LiveBlogPosting` data; photo adds a gallery; video adds a player that loads YouTube only on tap. Cards show a LIVE, play or photo badge.
+- **Hubs:** `/video` and `/photos`.
+- **Web stories:** a CMS collection, a listing at `/web-stories`, and each story served as an AMP story.
+- **Short news card view:** `/short-news?view=cards`, one item per screen.
+- **Local utilities:** weather for the reader's city (Open-Meteo, proxied and cached), plus gold, silver, petrol, diesel and mandi prices entered by the desk. The strip hides itself when the figures are more than two days old.
+
+### Phase 3
+
+- **Notifications:** service worker, a soft prompt after the second story read, and subscription storage in the API.
+- **Listen:** reads the story aloud with the device's Hindi voice.
+- **Election board:** switched on from the CMS for counting day.
+- **Quiz:** one dated question a day at `/quiz` and on the home rail.
+- **Search:** headline suggestions while typing, and trending topics on the empty page.
+- **Installable app:** manifest, icons, and an offline page.
+
+### What still needs a person
+
+| Item | What is needed |
+|---|---|
+| Sending notifications | A VAPID key pair and a sender job. The prompt stays hidden until `NEXT_PUBLIC_VAPID_PUBLIC_KEY` is set. |
+| Logo | The mark is drawn in code and the spelling "न्यूज़ोदय" is assumed. Replace with designed artwork. |
+| Hindi names | 458 districts outside the eight states above still show English names. Add them to `infra/seed/geo/names-hi.json`. |
+| "मुख्य बातें" drafts | The draft takes the first sentence of the first three paragraphs. It is a starting point; an editor must edit and approve before anything is shown. |
+| Demo content | The photos are stock images from Lorem Picsum and the stories, rates and election figures are invented. Development only. |
+| Video hosting | Videos play from a YouTube link or a direct file URL. Decide where newsroom video is hosted. |
+| AMP validation | The web-story markup follows the AMP story format but has not been run through the AMP validator. |
+| Mobile app | The Expo app is untouched by this work. |
+| Production migration | The CMS migration `20261010_082959_ui_review_formats` and the API migration `0001` must be run on any other database. |

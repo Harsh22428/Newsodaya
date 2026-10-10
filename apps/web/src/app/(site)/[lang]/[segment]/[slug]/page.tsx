@@ -20,6 +20,10 @@ import { ShareRow } from '@/components/article/ShareRow'
 import { RichText } from '@/components/article/RichText'
 import { AdSlot } from '@/components/ads/AdSlot'
 import { BreadcrumbLd, NewsArticleLd } from '@/components/seo/JsonLd'
+import { FollowRow, Gallery, Highlights, LiveTimeline, NextStory } from '@/components/formats'
+import { VideoPlayer } from '@/components/formats/VideoPlayer'
+import { ListenButton } from '@/components/formats/ListenButton'
+import { CountRead } from '@/components/layout/AppShell'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
 
@@ -94,8 +98,18 @@ export default async function ArticlePage({
   const { lang, segment, slug } = await params
   if (!isLang(lang)) notFound()
 
-  const article = await load(slug, lang)
-  if (!article) notFound()
+  const loaded = await load(slug, lang)
+  if (!loaded) notFound()
+  // The web app and the API deploy separately, and a cached response can
+  // predate a field. A story must still render when the newer fields are
+  // absent -- it is simply a standard story then.
+  const article = {
+    ...loaded,
+    format: loaded.format ?? 'standard',
+    highlights: loaded.highlights ?? [],
+    liveUpdates: loaded.liveUpdates ?? [],
+    gallery: loaded.gallery ?? [],
+  }
 
   const sectionSlug = article.section?.slug ?? segment
 
@@ -124,9 +138,17 @@ export default async function ArticlePage({
     ? { href: localePath(related[0].href, lang), title: related[0].title }
     : null
 
+  // The one story offered at the very end. Section first: a reader who
+  // finished a crime story is likelier to want another than the top story.
+  const nextStory = moreFromSection[0] ?? railLatest[0] ?? related[1] ?? null
+
+  const isLive = article.format === 'live'
+  const poster = article.heroImage?.w16x9 ?? article.heroImage?.card ?? article.heroImage?.url
+
   return (
     <>
       <ReadingProgress />
+      <CountRead articleId={Number(article.id)} />
       <ReadTracker
         entityType="article"
         entityId={Number(article.id)}
@@ -139,8 +161,34 @@ export default async function ArticlePage({
           and gave a reader who finished the story nowhere to go but back. */}
       <div className="wrap grid gap-10 py-5 lg:grid-cols-[minmax(0,760px)_300px] lg:justify-between xl:gap-14">
         <div className="min-w-0">
-          <article>
+          <article id="story">
             <NewsArticleLd article={article} siteUrl={SITE_URL} />
+            {isLive && article.liveUpdates.length > 0 && (
+              // LiveBlogPosting is what makes Google show the red LIVE label
+              // and the latest updates under the result. Only the updates are
+              // declared; the article itself is covered by NewsArticle above.
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify({
+                    '@context': 'https://schema.org',
+                    '@type': 'LiveBlogPosting',
+                    '@id': `${url}#live`,
+                    headline: article.title.slice(0, 110),
+                    datePublished: article.publishedAt,
+                    dateModified: article.liveUpdates[0]!.at,
+                    coverageStartTime: article.publishedAt,
+                    liveBlogUpdate: article.liveUpdates.slice(0, 30).map((u) => ({
+                      '@type': 'BlogPosting',
+                      headline: (u.title ?? u.text).slice(0, 110),
+                      datePublished: u.at,
+                      articleBody: u.text,
+                      url: `${url}#u-${u.id}`,
+                    })),
+                  }).replace(/</g, '\\u003c'),
+                }}
+              />
+            )}
             <BreadcrumbLd
               siteUrl={SITE_URL}
               items={[
@@ -180,6 +228,12 @@ export default async function ArticlePage({
             </div>
 
             <h1 className="font-display text-[1.7rem] leading-tight font-bold tracking-[-0.015em] text-balance sm:text-3xl md:text-4xl">
+              {isLive && (
+                <span className="mr-2 inline-flex items-center gap-1.5 rounded-xs bg-[var(--breaking)] px-2 py-1 align-middle font-body text-xs font-bold tracking-normal text-white">
+                  <span className="livedot" aria-hidden />
+                  LIVE
+                </span>
+              )}
               {article.title}
             </h1>
 
@@ -193,7 +247,19 @@ export default async function ArticlePage({
                 It used to follow four rows of controls -- byline, share, save,
                 text size -- so on a phone the first screen of a news story
                 was buttons. */}
-            {article.heroImage && (
+            {article.format === 'video' && article.videoUrl ? (
+              // The player stands where the photograph would: same box, same
+              // place, so a video story does not push its text further down
+              // than a text story does.
+              <div className="mt-5" data-nolisten>
+                <VideoPlayer
+                  url={article.videoUrl}
+                  poster={poster}
+                  title={article.title}
+                  duration={article.videoDuration}
+                />
+              </div>
+            ) : article.heroImage && (
               <figure className="mt-5">
                 <ArticleImage
                   image={article.heroImage}
@@ -220,9 +286,13 @@ export default async function ArticlePage({
             {/* One row of small controls instead of three rows of large
                 ones. The full-width share row is at the end of the story,
                 which is where a reader decides to share it. */}
-            <div className="mt-3 mb-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            <div
+              className="mt-3 mb-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-2"
+              data-nolisten
+            >
               <ShareRow url={url} title={article.title} compact />
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <ListenButton selector="#story" lang={lang} />
                 <BookmarkButton
                   articleId={Number(article.id)}
                   initial={false}
@@ -232,7 +302,12 @@ export default async function ArticlePage({
               </div>
             </div>
 
+            <Highlights points={article.highlights} />
+
             <RichText content={article.body} alsoRead={alsoRead} />
+
+            {isLive && <LiveTimeline updates={article.liveUpdates} lang={lang} />}
+            {article.format === 'photo' && <Gallery items={article.gallery} />}
 
             <AdSlot placement="article-end" size="336x280" className="my-8" />
 
@@ -246,10 +321,15 @@ export default async function ArticlePage({
               </div>
             )}
 
-            <div className="mt-8 border-t border-[var(--border)] pt-6">
-              <ShareRow url={url} title={article.title} />
+            <div data-nolisten>
+              <FollowRow social={config.social} />
+              <div className="mt-6 border-t border-[var(--border)] pt-6">
+                <ShareRow url={url} title={article.title} />
+              </div>
             </div>
           </article>
+
+          {nextStory && <NextStory article={nextStory} lang={lang} />}
 
           {related.length > 0 && (
             <section className="mt-10">

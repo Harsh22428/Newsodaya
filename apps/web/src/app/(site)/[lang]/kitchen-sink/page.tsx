@@ -50,6 +50,7 @@ const mockArticle = (id: number, title: string, breaking = false): Card => ({
   isBreaking: breaking,
   isEditorPick: false,
   language: 'hi',
+  format: 'standard',
 })
 
 const mockFlash = (id: number, editorial = false): ShortNewsItem => ({

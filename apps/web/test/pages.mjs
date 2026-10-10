@@ -64,6 +64,26 @@ check(
   reservedAds[0]?.slice(0, 80),
 )
 
+// --- formats and hubs ---------------------------------------------------------
+for (const [path, label] of [
+  ['/video', 'video hub'],
+  ['/photos', 'photo hub'],
+  ['/web-stories', 'web stories listing'],
+  ['/quiz', 'quiz'],
+  ['/short-news?view=cards', 'short news card view'],
+  ['/offline', 'offline page'],
+]) {
+  const r = await get(path)
+  check(`${label} (${path}) renders`, r.status === 200, `got ${r.status}`)
+}
+const manifest = await get('/manifest.webmanifest')
+check('web app manifest is served', manifest.status === 200 && manifest.body.includes('"icons"'))
+const sw = await get('/sw.js')
+check('service worker is served', sw.status === 200 && sw.body.includes('notificationclick'))
+check('nav marks the current page', /aria-current="page"[^>]*>होम|होम<\/a>/.test(home.body))
+check('home has a state-wise block', home.body.includes('राज्यवार खबरें'))
+check('Hindi labels carry no tracking override', home.body.includes('data-lang="hi"'))
+
 // --- section vs city resolver ----------------------------------------------
 const section = await get('/crime')
 check('/crime resolves as a section', section.status === 200, `got ${section.status}`)

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { AppConfig, AuthUser } from '@newsodaya/types'
 import { localePath, type Lang } from '@/lib/i18n'
-import { formatDateLine } from '@/lib/format'
+import { formatDateLine, formatTime } from '@/lib/format'
 import { Avatar, Chip, LinkButton } from '@/components/ui'
 import { BreakingTicker } from './BreakingTicker'
 import { Logo } from './Logo'
@@ -38,6 +38,12 @@ function PinIcon() {
   )
 }
 
+const FORMAT_NAV = [
+  { slug: 'video', hi: 'वीडियो', en: 'Video' },
+  { slug: 'photos', hi: 'फोटो', en: 'Photos' },
+  { slug: 'web-stories', hi: 'वेब स्टोरीज़', en: 'Web Stories' },
+]
+
 /**
  * Global chrome.
  *
@@ -59,13 +65,20 @@ export function Header({
   breaking,
   city,
   user,
+  updatedAt,
 }: {
   config: AppConfig
   lang: Lang
   breaking: { href: string; title: string }[]
   city?: { slug: string; name: string } | null
   user?: AuthUser | null
+  /** When the newest story was published, for the date line. */
+  updatedAt?: string
 }) {
+  // Only when it is today's: "updated" beside a time from last week would be
+  // a claim the page cannot back.
+  const fresh = updatedAt && Date.now() - new Date(updatedAt).getTime() < 24 * 60 * 60 * 1000
+
   const topNav = config.sections.filter((s) => (s as { isInTopNav?: boolean }).isInTopNav !== false)
   const otherLang: Lang = lang === 'hi' ? 'en' : 'hi'
 
@@ -75,7 +88,16 @@ export function Header({
           is; seven of the eight reference sites lead with one. */}
       <div className="border-b border-[var(--border)] bg-[var(--surface2)]">
         <div className="wrap flex items-center justify-between gap-3 py-1.5 text-xs text-[var(--fg-soft)]">
-          <time>{formatDateLine(new Date(), lang)}</time>
+          <span>
+            <time>{formatDateLine(new Date(), lang)}</time>
+            {fresh && (
+              <>
+                <span aria-hidden> · </span>
+                {lang === 'en' ? 'Updated' : 'अपडेटेड'}{' '}
+                <time dateTime={updatedAt}>{formatTime(updatedAt!, lang)}</time>
+              </>
+            )}
+          </span>
           <span className="hidden text-[var(--fg-faint)] xs:inline">
             {lang === 'en' ? 'The first ray of truth' : 'सच की पहली किरण'}
           </span>
@@ -155,11 +177,20 @@ export function Header({
           <NavRow
             homeHref={localePath('/', lang)}
             homeLabel={lang === 'en' ? 'Home' : 'होम'}
-            items={topNav.map((s) => ({
-              slug: s.slug,
-              href: localePath(`/${s.slug}`, lang),
-              label: lang === 'en' ? (s.name_en ?? s.name_hi) : s.name_hi,
-            }))}
+            items={[
+              ...topNav.map((s) => ({
+                slug: s.slug,
+                href: localePath(`/${s.slug}`, lang),
+                label: lang === 'en' ? (s.name_en ?? s.name_hi) : s.name_hi,
+              })),
+              // The format hubs are not CMS sections -- they cut across all
+              // of them -- so they are appended here rather than seeded.
+              ...FORMAT_NAV.map((f) => ({
+                slug: f.slug,
+                href: localePath(`/${f.slug}`, lang),
+                label: lang === 'en' ? f.en : f.hi,
+              })),
+            ]}
           />
         </nav>
       </header>

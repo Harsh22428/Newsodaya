@@ -5,11 +5,16 @@ import {
   getBreaking,
   getCityFeed,
   getConfig,
+  getFormatFeed,
   getHomeFeed,
   getPublicReports,
+  getQuizzes,
+  getRelated,
   getSectionFeed,
   getShortNews,
   getStates,
+  getWeather,
+  getWebStories,
 } from '@/lib/api'
 import { isLang, localePath } from '@/lib/routing'
 import { istDateKey } from '@/lib/format'
@@ -28,6 +33,8 @@ import { ShortNewsPreview, ShortNewsRail } from '@/components/shortnews'
 import { RashifalStrip } from '@/components/rashifal'
 import { AdSlot } from '@/components/ads/AdSlot'
 import { BlockTitle, Chip, EmptyState } from '@/components/ui'
+import { ElectionBoard, RatesStrip, VideoBlock, WebStoriesRow } from '@/components/formats'
+import { QuizCard } from '@/components/formats/QuizCard'
 import { ItemListLd } from '@/components/seo/JsonLd'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
@@ -100,7 +107,21 @@ export default async function HomePage({
 
   // Every one of these is independently cached and tagged, so a cold render
   // costs one round of parallel fetches.
-  const [breaking, feed, shorts, horoscopes, reports, states, cityFeed, strips] = await Promise.all(
+  const [
+    breaking,
+    feed,
+    shorts,
+    horoscopes,
+    reports,
+    states,
+    cityFeed,
+    strips,
+    videos,
+    photos,
+    stories,
+    quizzes,
+    weather,
+  ] = await Promise.all(
     [
       getBreaking(lang),
       getHomeFeed({ lang, city, limit: 18 }),
@@ -122,6 +143,14 @@ export default async function HomePage({
             .catch(() => ({ slug, articles: [], section: undefined })),
         ),
       ),
+      getFormatFeed('video', { lang, limit: 4 }),
+      getFormatFeed('photo', { lang, limit: 3 }),
+      getWebStories({ lang, limit: 8 }),
+      getQuizzes(lang, 1),
+      // Weather for the reader's own city, or Lucknow as the masthead city
+      // until they pick one -- a strip with a temperature in it is the proof
+      // that the page was made today.
+      getWeather(city ?? 'lucknow'),
     ],
   )
 
@@ -132,6 +161,8 @@ export default async function HomePage({
   const grid = rest.slice(4, 10)
   const more = rest.slice(10)
   const picks = articles.filter((a) => a.isEditorPick).slice(0, 5)
+  // One more cached read, and only when there is a lead to hang it on.
+  const leadRelated = lead ? await getRelated(lead.id) : []
   const today = istDateKey()
 
   const sectionName = (slug: string) =>
@@ -168,7 +199,7 @@ export default async function HomePage({
               goes back on top. */}
           {lead ? (
             <div className="grid gap-6 max-md:-order-1 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-              <LeadStory article={lead} lang={lang} />
+              <LeadStory article={lead} lang={lang} related={leadRelated} />
               <TopStories articles={topStories} lang={lang} />
             </div>
           ) : (
@@ -182,6 +213,13 @@ export default async function HomePage({
           {/* in-article, not 300x250: a fixed 300px creative centred in a
               700px column leaves ~200px of blank paper on each side and reads
               as a rendering failure. This unit fills the measure. */}
+          {/* Counting day only: the desk switches this on in the CMS. Under
+              the lead, not over it -- the board is context for the lead story,
+              and on results day the lead IS the result. */}
+          {config.election && <ElectionBoard election={config.election} lang={lang} />}
+
+          <RatesStrip rates={config.rates} weather={weather} />
+
           <AdSlot placement="home-atf" size="in-article" />
 
           {grid.length > 0 && (
@@ -227,9 +265,23 @@ export default async function HomePage({
             />
           ))}
 
+          <VideoBlock videos={videos.data} lang={lang} />
+
           {/* Mid-page on purpose: after the reader has seen what the national
               sections hold, before the long tail. */}
           <StateBlock states={states} lang={lang} />
+
+          <WebStoriesRow stories={stories} lang={lang} />
+
+          {photos.data.length > 0 && (
+            <SectionStrip
+              title="फोटो"
+              href={localePath('/photos', lang)}
+              articles={photos.data}
+              lang={lang}
+              variant={photos.data.length >= 3 ? 'cards' : 'lead'}
+            />
+          )}
 
           {liveStrips.slice(STRIPS_BEFORE_STATES).map((s, i) => (
             <SectionStrip
@@ -289,6 +341,13 @@ export default async function HomePage({
               )}
             </section>
           </div>
+
+          {quizzes[0] && (
+            <section className="railbox">
+              <BlockTitle title="आज का क्विज़" href={localePath('/quiz', lang)} more="पिछले सवाल" />
+              <QuizCard quiz={quizzes[0]} compact />
+            </section>
+          )}
 
           <section className="railbox">
             <BlockTitle title="पब्लिक रिपोर्ट" href={localePath('/public-report', lang)} />

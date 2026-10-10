@@ -137,6 +137,62 @@ const RATIO_CLASS = {
 } as const
 
 /**
+ * What a card says about how its story is told, set on the picture.
+ *
+ * A reader decides whether to tap a video differently from a text story --
+ * data, sound, time -- and "LIVE" is the one label that says a story is still
+ * moving. All eight reference sites mark these on the thumbnail.
+ */
+export function FormatBadge({
+  format,
+  duration,
+  size = 'md',
+}: {
+  format?: string | null
+  duration?: string | null
+  size?: 'sm' | 'md'
+}) {
+  if (!format || format === 'standard') return null
+  const base =
+    size === 'sm'
+      ? 'left-1 bottom-1 gap-1 px-1.5 py-0.5 text-[10px]'
+      : 'left-2 bottom-2 gap-1.5 px-2 py-1 text-xs'
+  const cls = `pointer-events-none absolute z-[1] inline-flex items-center rounded-xs font-bold text-white ${base}`
+
+  if (format === 'live') {
+    return (
+      <span className={`${cls} bg-[var(--breaking)]`}>
+        <span className="livedot" aria-hidden />
+        LIVE
+      </span>
+    )
+  }
+  if (format === 'video') {
+    return (
+      <span className={`${cls} bg-black/75`}>
+        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden focusable="false">
+          <path d="M1.5 0.8v8.4L9 5 1.5 0.8Z" fill="currentColor" />
+        </svg>
+        {duration ?? 'वीडियो'}
+      </span>
+    )
+  }
+  if (format === 'photo') {
+    return (
+      <span className={`${cls} bg-black/75`}>
+        <svg width="12" height="11" viewBox="0 0 12 11" fill="none" aria-hidden focusable="false">
+          <rect x="0.7" y="2.2" width="10.6" height="8.1" rx="1.4" stroke="currentColor" strokeWidth="1.4" />
+          <circle cx="6" cy="6.3" r="2" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M4 2.2 4.8.7h2.4L8 2.2" stroke="currentColor" strokeWidth="1.4" />
+        </svg>
+        फोटो
+      </span>
+    )
+  }
+  return null
+}
+
+/**
  * Article image with the right derivative per aspect ratio.
  *
  * The CMS generates 16:9, 4:3 and 1:1 crops at upload precisely so the layout
@@ -149,17 +205,26 @@ export function ArticleImage({
   sizes = '(max-width: 720px) 100vw, 640px',
   priority = false,
   className = '',
+  format,
+  duration,
+  label,
 }: {
   image?: ImageVariants | null
   ratio?: keyof typeof RATIO_CLASS
   sizes?: string
   priority?: boolean
   className?: string
+  /** Article format, for the badge on the picture. */
+  format?: string | null
+  duration?: string | null
+  /** Section name, shown on the branded card when there is no photograph. */
+  label?: string | null
 }) {
   // `card-media` carries the hover lift and the hairline inset -- see the
   // cards section of globals.css. It applies to the placeholder too, so an
   // image-less card still reads as the same object.
   const box = `${RATIO_CLASS[ratio]} card-media relative overflow-hidden rounded-md ${className}`
+  const small = ratio === '1/1'
 
   const src =
     ratio === '4/3'
@@ -168,9 +233,31 @@ export function ArticleImage({
         ? (image?.w1x1 ?? image?.thumb ?? image?.url)
         : (image?.w16x9 ?? image?.card ?? image?.url)
 
-  // No image: hold the box open anyway. A card that resizes when an image
-  // arrives is the same CLS problem as an ad slot without a height.
-  if (!src) return <div className={`${box} imgph`} aria-hidden />
+  // No image: hold the box open anyway, and make it a branded card rather
+  // than an empty gradient. A story without a photograph should look like a
+  // decision -- the masthead mark and the desk it came from -- not like an
+  // image that failed to load.
+  if (!src) {
+    return (
+      <div className={`${box} imgph grid place-items-center`} aria-hidden>
+        <span className="flex flex-col items-center gap-1.5 text-[var(--dawn3)] opacity-80">
+          <svg width={small ? 22 : 34} height={small ? 22 : 34} viewBox="0 0 32 32" fill="none">
+            <path d="M6 23a10 10 0 0 1 20 0Z" fill="currentColor" />
+            <path
+              d="M16 4v5M5.4 9.4l3.5 3.5M26.6 9.4l-3.5 3.5M2 27h28"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+          </svg>
+          {label && !small && (
+            <span className="font-display text-sm font-bold text-[var(--fg-soft)]">{label}</span>
+          )}
+        </span>
+        <FormatBadge format={format} duration={duration} size={small ? 'sm' : 'md'} />
+      </div>
+    )
+  }
 
   return (
     <div className={box}>
@@ -181,7 +268,12 @@ export function ArticleImage({
         sizes={sizes}
         priority={priority}
         className="object-cover"
+        // Local-disk media is proxied from the CMS, which has already cut
+        // every crop to size as webp. Sending it through the optimiser again
+        // would fetch from a private address, which next/image refuses.
+        unoptimized={src.startsWith('/api/media/')}
       />
+      <FormatBadge format={format} duration={duration} size={small ? 'sm' : 'md'} />
     </div>
   )
 }

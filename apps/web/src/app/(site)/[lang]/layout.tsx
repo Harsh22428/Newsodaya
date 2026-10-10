@@ -1,11 +1,12 @@
 import { notFound } from 'next/navigation'
-import { getBreaking, getCityFeed, getConfig, getStates } from '@/lib/api'
+import { getBreaking, getCityFeed, getConfig, getHomeFeed, getStates } from '@/lib/api'
 import { getCurrentUser, getSelectedCity } from '@/lib/session'
 import { isLang } from '@/lib/routing'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { BottomTabBar } from '@/components/layout/BottomTabBar'
 import { HeaderOffset } from '@/components/layout/HeaderOffset'
+import { AppShell } from '@/components/layout/AppShell'
 import { OrganizationLd, WebSiteLd } from '@/components/seo/JsonLd'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
@@ -27,13 +28,20 @@ export default async function SiteLayout({
 
   // Both are cached and tagged, so this is one edge hit rather than a
   // round-trip per page render.
-  const [config, breaking, user, citySlug, states] = await Promise.all([
+  const [config, breaking, user, citySlug, states, latest] = await Promise.all([
     getConfig(lang),
     getBreaking(lang),
     getCurrentUser(),
     getSelectedCity(),
     getStates(),
+    // The same cached read the home page makes; here it only supplies the
+    // "अपडेटेड" time in the date line.
+    getHomeFeed({ lang, limit: 18 }),
   ])
+  const updatedAt = latest.data
+    .map((a) => a.publishedAt)
+    .sort()
+    .at(-1)
 
   // The cookie holds a slug. Showing it raw put "kanpur-nagar" in the header
   // of a Hindi page; the city feed already carries both names and is cached.
@@ -60,6 +68,7 @@ export default async function SiteLayout({
         lang={lang}
         breaking={breaking}
         user={user}
+        updatedAt={updatedAt}
         city={citySlug ? { slug: citySlug, name: cityName ?? citySlug } : null}
       />
 
@@ -73,6 +82,7 @@ export default async function SiteLayout({
 
       <Footer config={config} lang={lang} states={states} />
       <BottomTabBar lang={lang} />
+      <AppShell citySlug={citySlug} />
     </div>
   )
 }
