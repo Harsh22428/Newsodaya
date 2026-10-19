@@ -26,6 +26,7 @@
     "@types/react-dom": "^19.0.2",
     "eslint": "^9.17.0",
     "postcss": "^8.5.1",
+    "react-grab": "^0.2.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.7.2"
   }

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import Script from 'next/script'
 import { ThemeProvider } from '@/components/layout/ThemeProvider'
 import { sans, serif } from './fonts'
 import '@/styles/globals.css'
@@ -57,6 +58,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // <html> in a blocking inline script before React hydrates, so the server
     // markup legitimately differs from the first client render.
     <html lang="hi" suppressHydrationWarning className={`${sans.variable} ${serif.variable}`}>
+      <head>
+        {process.env.NODE_ENV === 'development' && (
+          <Script
+            src="//unpkg.com/react-grab/dist/index.global.js"
+            crossOrigin="anonymous"
+            strategy="beforeInteractive"
+          />
+        )}
+      </head>
       <body className="font-body antialiased">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
