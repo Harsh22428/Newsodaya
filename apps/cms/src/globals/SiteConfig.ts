@@ -80,6 +80,138 @@ export const SiteConfig: GlobalConfig = {
           ],
         },
         {
+          label: 'सोशल',
+          fields: [
+            {
+              name: 'social',
+              type: 'group',
+              admin: {
+                description:
+                  'Full URLs. A button or icon appears on the site only for the ones filled in.',
+              },
+              fields: [
+                { name: 'whatsappChannelUrl', type: 'text', label: 'WhatsApp चैनल' },
+                { name: 'googleNewsUrl', type: 'text', label: 'Google News / preferred source' },
+                { name: 'facebookUrl', type: 'text' },
+                { name: 'xUrl', type: 'text', label: 'X (Twitter)' },
+                { name: 'instagramUrl', type: 'text' },
+                { name: 'youtubeUrl', type: 'text' },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'आज के भाव',
+          fields: [
+            {
+              name: 'rates',
+              type: 'group',
+              admin: {
+                description:
+                  'The daily rates strip. Entered by the desk each morning; the strip hides any figure left empty and hides itself when the date is more than two days old.',
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'asOf',
+                      type: 'date',
+                      admin: { width: '50%', date: { pickerAppearance: 'dayOnly' } },
+                    },
+                    {
+                      name: 'city',
+                      type: 'text',
+                      admin: { width: '50%', description: 'Which market, e.g. लखनऊ' },
+                    },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'gold', type: 'number', label: 'सोना ₹/10 ग्राम', admin: { width: '25%' } },
+                    { name: 'silver', type: 'number', label: 'चाँदी ₹/किलो', admin: { width: '25%' } },
+                    { name: 'petrol', type: 'number', label: 'पेट्रोल ₹/लीटर', admin: { width: '25%' } },
+                    { name: 'diesel', type: 'number', label: 'डीज़ल ₹/लीटर', admin: { width: '25%' } },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'mandi',
+              type: 'array',
+              labels: { singular: 'भाव', plural: 'मंडी भाव' },
+              maxRows: 8,
+              admin: { description: 'Up to eight crops. Price per quintal.' },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'crop', type: 'text', required: true, admin: { width: '40%' } },
+                    { name: 'market', type: 'text', admin: { width: '30%' } },
+                    { name: 'price', type: 'number', required: true, admin: { width: '30%' } },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'चुनाव',
+          fields: [
+            {
+              name: 'election',
+              type: 'group',
+              admin: {
+                description:
+                  'The results board. Switch it on for counting day; it appears at the top of the home page.',
+              },
+              fields: [
+                { name: 'enabled', type: 'checkbox', defaultValue: false },
+                { name: 'title', type: 'text', admin: { description: 'e.g. बिहार विधानसभा चुनाव 2026' } },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'totalSeats', type: 'number', admin: { width: '33%' } },
+                    { name: 'majority', type: 'number', admin: { width: '33%' } },
+                    {
+                      name: 'note',
+                      type: 'text',
+                      admin: { width: '34%', description: 'e.g. स्रोत: चुनाव आयोग' },
+                    },
+                  ],
+                },
+                {
+                  name: 'link',
+                  type: 'text',
+                  admin: { description: 'Path of the live blog or results story, e.g. /politics/…' },
+                },
+              ],
+            },
+            {
+              name: 'electionParties',
+              type: 'array',
+              labels: { singular: 'दल', plural: 'दल' },
+              maxRows: 10,
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'name', type: 'text', required: true, admin: { width: '34%' } },
+                    { name: 'won', type: 'number', defaultValue: 0, admin: { width: '22%' } },
+                    { name: 'leading', type: 'number', defaultValue: 0, admin: { width: '22%' } },
+                    {
+                      name: 'color',
+                      type: 'text',
+                      admin: { width: '22%', description: 'Hex, e.g. #f97316' },
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
           label: 'ऐप',
           fields: [
             {

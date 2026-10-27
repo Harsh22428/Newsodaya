@@ -11,6 +11,7 @@
 import 'dotenv/config'
 import { getPayload } from 'payload'
 import config from '../payload.config'
+import { MORE_ARTICLES, QUIZZES, RATES, WEB_STORY, type DemoArticle } from './demo-extra'
 
 const hoursAgo = (h: number) => new Date(Date.now() - h * 3600_000).toISOString()
 
@@ -221,9 +222,42 @@ async function main() {
   }
   log(`tags: ${TAGS.length} ensured`)
 
+  // --- photos ----------------------------------------------------------
+  // Real photographs, fetched at seed time from Lorem Picsum (Unsplash
+  // licence) and never committed. They are not OF the stories -- a demo
+  // front page needs pictures to be judged as a front page, and a grid of
+  // placeholders hides every layout problem a real photo would show.
+  // Offline, the fetch fails and the stories are simply created without one.
+  const photo = async (seed: string, w = 1600, h = 900): Promise<number | null> => {
+    const name = `demo-${seed}`
+    const existing = await payload.find({
+      collection: 'media',
+      where: { filename: { like: name } },
+      limit: 1,
+      depth: 0,
+    })
+    if (existing.docs[0]) return existing.docs[0].id as number
+    try {
+      const res = await fetch(`https://picsum.photos/seed/${seed}/${w}/${h}`, {
+        signal: AbortSignal.timeout(20_000),
+      })
+      if (!res.ok) return null
+      const data = Buffer.from(await res.arrayBuffer())
+      const doc = await payload.create({
+        collection: 'media',
+        data: { alt_hi: 'डेमो फोटो', credit: 'डेमो फोटो: Lorem Picsum' } as never,
+        file: { data, mimetype: 'image/jpeg', name: `${name}.jpg`, size: data.length },
+      })
+      return doc.id as number
+    } catch {
+      return null
+    }
+  }
+
   // --- articles --------------------------------------------------------
   let created = 0
-  for (const a of ARTICLES) {
+  const ALL: DemoArticle[] = [...(ARTICLES as DemoArticle[]), ...MORE_ARTICLES]
+  for (const a of ALL) {
     if (await findId('articles', a.slug)) continue
     const sectionId = await findId('sections', a.section)
     const cityId = await findId('cities', a.city)
@@ -233,6 +267,13 @@ async function main() {
       const c = await payload.findByID({ collection: 'cities', id: cityId, depth: 0 })
       stateId = (c as { state?: number }).state ?? null
       districtId = (c as { district?: number }).district ?? null
+    }
+
+    const heroId = await photo(a.slug)
+    const gallery: { image: number; caption: string }[] = []
+    for (const [i, caption] of (a.galleryCaptions ?? []).entries()) {
+      const image = await photo(`${a.slug}-g${i}`)
+      if (image) gallery.push({ image, caption })
     }
 
     await payload.create({
@@ -251,12 +292,129 @@ async function main() {
         isBreaking: a.isBreaking ?? false,
         isEditorPick: a.isEditorPick ?? false,
         publishedAt: hoursAgo(a.hours),
+        format: a.format ?? 'standard',
+        ...(heroId ? { heroImage: heroId } : {}),
+        ...(a.highlights ? { highlights: a.highlights.join('\n'), highlightsApproved: true } : {}),
+        ...(a.videoUrl ? { videoUrl: a.videoUrl, videoDuration: a.videoDuration } : {}),
+        ...(a.live
+          ? {
+              liveUpdates: a.live.map((u) => ({
+                at: new Date(Date.now() - u.minutesAgo * 60_000).toISOString(),
+                title: u.title,
+                text: u.text,
+              })),
+            }
+          : {}),
+        ...(gallery.length ? { gallery } : {}),
         _status: 'published',
       } as never,
     })
     created++
   }
-  log(`articles: ${created} created, ${ARTICLES.length - created} already present`)
+  log(`articles: ${created} created, ${ALL.length - created} already present`)
+
+  // Stories seeded before photos existed get one now.
+  let pictured = 0
+  for (const a of ALL) {
+    const r = await payload.find({
+      collection: 'articles',
+      where: { and: [{ slug: { equals: a.slug } }, { heroImage: { exists: false } }] },
+      limit: 1,
+      depth: 0,
+    })
+    const doc = r.docs[0]
+    if (!doc) continue
+    const heroId = await photo(a.slug)
+    if (!heroId) continue
+    await payload.update({
+      collection: 'articles',
+      id: doc.id,
+      data: { heroImage: heroId } as never,
+    })
+    pictured++
+  }
+  if (pictured) log(`articles: ${pictured} given a photo`)
+
+  // --- web story -------------------------------------------------------
+  if (!(await findId('web-stories', WEB_STORY.slug))) {
+    const cover = await photo(`${WEB_STORY.slug}-cover`, 1080, 1620)
+    const slides = []
+    for (const [i, sl] of WEB_STORY.slides.entries()) {
+      const image = await photo(`${WEB_STORY.slug}-${i}`, 1080, 1620)
+      if (image) slides.push({ image, heading: sl.heading, caption: sl.caption })
+    }
+    if (cover && slides.length >= 4) {
+      await payload.create({
+        collection: 'web-stories',
+        data: {
+          title: WEB_STORY.title,
+          slug: WEB_STORY.slug,
+          cover,
+          slides,
+          language: 'hi',
+          publishedAt: hoursAgo(5),
+        } as never,
+      })
+      log('web story created')
+    } else {
+      log('web story skipped (no photos -- offline?)')
+    }
+  }
+
+  // --- quiz ------------------------------------------------------------
+  created = 0
+  for (const q of QUIZZES) {
+    const existing = await payload.find({
+      collection: 'quizzes',
+      where: { question: { equals: q.question } },
+      limit: 1,
+    })
+    if (existing.totalDocs) continue
+    await payload.create({
+      collection: 'quizzes',
+      data: {
+        question: q.question,
+        options: q.options.map((text) => ({ text })),
+        answerIndex: q.answerIndex,
+        explanation: q.explanation,
+        date: new Date(Date.now() - q.daysAgo * 86_400_000 - 3600_000).toISOString(),
+        language: 'hi',
+      } as never,
+    })
+    created++
+  }
+  log(`quizzes: ${created} created`)
+
+  // --- rates, election board, follow links -------------------------------
+  // Refreshed on every run: the rates strip hides itself after two days.
+  await payload.updateGlobal({
+    slug: 'site-config',
+    data: {
+      rates: { ...RATES, mandi: undefined, asOf: new Date().toISOString() },
+      mandi: RATES.mandi,
+      election: {
+        enabled: true,
+        title: 'डेमो: विधानसभा चुनाव नतीजे',
+        totalSeats: 243,
+        majority: 122,
+        note: 'डेमो आँकड़े — असली नतीजे नहीं',
+      },
+      electionParties: [
+        { name: 'दल क', won: 68, leading: 41, color: '#f97316' },
+        { name: 'दल ख', won: 52, leading: 37, color: '#16a34a' },
+        { name: 'दल ग', won: 14, leading: 9, color: '#2563eb' },
+        { name: 'अन्य', won: 8, leading: 14, color: '#737373' },
+      ],
+      social: {
+        whatsappChannelUrl: 'https://whatsapp.com/channel/newsodaya-demo',
+        googleNewsUrl: 'https://news.google.com/publications/newsodaya-demo',
+        facebookUrl: 'https://facebook.com/newsodaya.demo',
+        xUrl: 'https://x.com/newsodaya_demo',
+        youtubeUrl: 'https://youtube.com/@newsodaya-demo',
+      },
+    } as never,
+  })
+  log('site config: rates, election board and follow links set')
 
   // --- short news ------------------------------------------------------
   created = 0

@@ -19,6 +19,7 @@ import { BookmarksModule } from './bookmarks/bookmarks.module'
 import { EventsModule } from './events/events.module'
 import { SearchModule } from './search/search.module'
 import { VerticalsModule } from './verticals/verticals.module'
+import { FormatsModule } from './formats/formats.module'
 
 @Module({
   imports: [
@@ -44,6 +45,7 @@ import { VerticalsModule } from './verticals/verticals.module'
     EventsModule,
     SearchModule,
     VerticalsModule,
+    FormatsModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: ProblemDetailsFilter },

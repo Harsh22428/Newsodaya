@@ -54,6 +54,17 @@ export class FeedController {
     return result
   }
 
+  @Public()
+  @CacheFor(60, 600)
+  @Get('feed/format/:format')
+  async format(@Param('format') format: string, @Query() query: Record<string, unknown>) {
+    if (format !== 'live' && format !== 'photo' && format !== 'video') {
+      throw new NotFoundException(`फ़ॉर्मेट नहीं मिला: ${format}`)
+    }
+    const q = this.parse(query)
+    return this.feed.byFormat({ format, lang: q.lang, cursor: q.cursor, limit: q.limit })
+  }
+
   /** Shorter TTL: the breaking box auto-refreshes every 60s on the client, so
    *  a 30s edge cache keeps it genuinely live without hammering the origin. */
   @Public()

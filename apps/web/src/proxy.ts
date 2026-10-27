@@ -12,11 +12,13 @@ import { NextResponse, type NextRequest } from 'next/server'
  *   /en/crime   -> rewrite to /en/crime   (already correct)
  *   /hi/crime   -> redirect to /crime     (one canonical URL per page)
  */
+// The manifest and the service worker are root files with no language: a
+// worker served from /hi/sw.js would also have the wrong scope.
 // rss and the sitemaps must be listed: without them /rss/news is rewritten
 // to /hi/rss/news, which happily matches [lang]/[segment]/[slug] and returns
 // an HTML article page where a feed reader expects XML.
 const PASSTHROUGH =
-  /^\/(_next|api|rss|favicon\.ico|robots\.txt|ads\.txt|.*sitemap.*\.xml|.*\.(?:png|jpg|jpeg|svg|webp|avif|ico|txt|xml|json))/
+  /^\/(_next|api|rss|favicon\.ico|robots\.txt|ads\.txt|manifest\.webmanifest|sw\.js|.*sitemap.*\.xml|.*\.(?:png|jpg|jpeg|svg|webp|avif|ico|txt|xml|json))/
 
 export default function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl

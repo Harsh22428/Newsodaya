@@ -3,6 +3,7 @@
 import { redirect } from 'next/navigation'
 import { RegisterBodySchema, LoginBodySchema } from '@newsodaya/types'
 import { API, clearSession, getRefreshToken, setSession, setSelectedCity } from '@/lib/session'
+import { localePath } from '@/lib/i18n'
 
 /**
  * Auth Server Actions.
@@ -135,8 +136,17 @@ export async function logoutAction() {
   redirect('/')
 }
 
+/**
+ * The city picker's submit. Saves the choice, then lands on that city's feed.
+ *
+ * The slug comes straight from a form, so it is checked against the slug shape
+ * before it reaches the cookie or redirect(): "//evil.com" would otherwise be
+ * an open redirect.
+ */
 export async function selectCityAction(formData: FormData) {
   const slug = String(formData.get('city') ?? '').trim()
-  if (slug) await setSelectedCity(slug)
-  redirect(slug ? `/${slug}` : '/')
+  const lang = formData.get('lang') === 'en' ? 'en' : 'hi'
+  if (!/^[a-z0-9-]+$/.test(slug)) redirect(localePath('/city', lang))
+  await setSelectedCity(slug)
+  redirect(localePath(`/${slug}`, lang))
 }

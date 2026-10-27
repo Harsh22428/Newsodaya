@@ -6,7 +6,11 @@ import type {
   BreakingLine,
   Horoscope,
   PublicReport,
+  Quiz,
   ShortNewsItem,
+  Weather,
+  WebStory,
+  WebStoryCard,
 } from '@newsodaya/types'
 
 /**
@@ -111,6 +115,9 @@ export const getConfig = (lang = 'hi') =>
         grievanceOfficer: null,
       },
       app: { minAppVersion: null, playStoreUrl: null, appStoreUrl: null },
+      social: {},
+      rates: null,
+      election: null,
     },
     { tags: ['config'], revalidate: 300, lang },
   )
@@ -152,6 +159,39 @@ export const getCityFeed = (
     tags: [`feed:city:${slug}`],
     revalidate: 60,
   }) as Promise<Envelope<ArticleCard[]> & { city?: { slug: string; name_hi?: string | null; name_en?: string | null } }>
+
+/** Everything in one format, newest first: the video and photo hubs, live blogs. */
+export const getFormatFeed = (
+  format: 'live' | 'photo' | 'video',
+  opts: { lang?: string; cursor?: string; limit?: number } = {},
+) =>
+  request<ArticleCard[]>(`/feed/format/${format}${qs({ ...opts, lang: opts.lang ?? 'hi' })}`, {
+    tags: ['feed:home', `feed:format:${format}`],
+    revalidate: 60,
+  }).catch(() => ({ data: [] as ArticleCard[], meta: { nextCursor: null } }))
+
+// --------------------------------------------------- stories, quiz, weather
+
+export const getWebStories = (opts: { lang?: string; limit?: number } = {}) =>
+  soft<WebStoryCard[]>(`/web-stories${qs({ ...opts, lang: opts.lang ?? 'hi' })}`, [], {
+    tags: ['web-stories'],
+    revalidate: 300,
+  })
+
+export const getWebStory = (slug: string) =>
+  request<WebStory>(`/web-stories/${encodeURIComponent(slug)}`, {
+    tags: ['web-stories'],
+    revalidate: 600,
+  }).then((r) => r.data)
+
+export const getQuizzes = (lang = 'hi', limit = 5) =>
+  soft<Quiz[]>(`/quiz${qs({ lang, limit })}`, [], { tags: ['quiz'], revalidate: 600 })
+
+/** Null when the city is unknown or the weather service is down. */
+export const getWeather = (citySlug: string) =>
+  request<Weather>(`/weather/${encodeURIComponent(citySlug)}`, { revalidate: 1800 })
+    .then((r) => r.data)
+    .catch(() => null)
 
 // ----------------------------------------------------------------- articles
 

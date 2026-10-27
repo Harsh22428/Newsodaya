@@ -8,6 +8,13 @@
       "when": 1787085547795,
       "tag": "0000_tan_agent_zero",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791621684906,
+      "tag": "0001_neat_hellfire_club",
+      "breakpoints": true
     }
   ]
 }

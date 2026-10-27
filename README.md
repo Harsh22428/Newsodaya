@@ -125,6 +125,12 @@ infra/
 
 ## Things that will bite you if you don't know them
 
+**The CMS dev server can look hung.** In development Payload pushes the schema
+on start, and it stops to ask on stdin whenever it would drop a column. If the
+admin stops responding, that prompt is usually why. Run it with
+`PAYLOAD_PUSH=false pnpm dev:cms` and apply schema changes with
+`pnpm --filter @newsodaya/cms db:migrate` instead.
+
 **Two schemas, two owners.** Payload owns `payload` and migrates it itself; NestJS owns
 `app` via Drizzle. `apps/api/drizzle.config.ts` sets `schemaFilter: ['app']` — without
 it, `drizzle-kit generate` introspects Payload's tables and emits `DROP` for all of

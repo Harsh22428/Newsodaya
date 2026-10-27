@@ -38,6 +38,10 @@ export const metadata: Metadata = {
   // share surface in this market.
   twitter: { card: 'summary_large_image' },
   formatDetection: { telephone: false },
+  // iOS ignores the manifest for these two; without them an installed copy
+  // opens in Safari with the address bar.
+  appleWebApp: { capable: true, title: 'न्यूज़ोदय', statusBarStyle: 'default' },
+  icons: { apple: '/icon-192.png' },
 }
 
 export const viewport: Viewport = {

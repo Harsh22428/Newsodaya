@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 /**
@@ -12,6 +13,7 @@ import { useEffect, useState } from 'react'
  */
 export function BreakingTicker({ items }: { items: { href: string; title: string }[] }) {
   const [i, setI] = useState(0)
+  const pathname = usePathname()
 
   useEffect(() => {
     if (items.length < 2) return
@@ -22,6 +24,11 @@ export function BreakingTicker({ items }: { items: { href: string; title: string
 
   const item = items[i] ?? items[0]
   if (!item) return null
+
+  // Home already opens with the breaking box. Running the same headlines in
+  // a red band two rows above it said everything twice and pushed the lead
+  // story most of a phone screen down the page.
+  if (pathname === '/' || pathname === '/en') return null
 
   return (
     // The red band stays full-bleed -- an inset breaking bar reads as a

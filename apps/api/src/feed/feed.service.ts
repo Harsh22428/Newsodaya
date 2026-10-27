@@ -11,6 +11,8 @@ import { decodeCursor, encodeCursor } from '../common'
  * order and the weights can be tuned without an app release
  * (ARCHITECTURE.md §8).
  */
+type CardRow = Awaited<ReturnType<FeedService['baseQuery']>>[number]
+
 @Injectable()
 export class FeedService {
   constructor(@Inject(DB) private readonly db: Db) {}
@@ -26,6 +28,8 @@ export class FeedService {
       isBreaking: articles.isBreaking,
       isEditorPick: articles.isEditorPick,
       language: articles.language,
+      format: articles.format,
+      videoDuration: articles.videoDuration,
       sectionId: articles.sectionId,
       sectionSlug: sections.slug,
       sectionNameHi: sections.nameHi,
@@ -72,7 +76,14 @@ export class FeedService {
     )!
   }
 
-  toCard(r: Awaited<ReturnType<FeedService['baseQuery']>>[number]) {
+  /**
+   * `format` and `videoDuration` are optional on the way in: several callers
+   * (related, bookmarks, search) select their own card columns, and a card
+   * without them is simply a standard story.
+   */
+  toCard(
+    r: Omit<CardRow, 'format' | 'videoDuration'> & Partial<Pick<CardRow, 'format' | 'videoDuration'>>,
+  ) {
     return {
       id: r.id,
       slug: r.slug ?? '',
@@ -115,6 +126,51 @@ export class FeedService {
       isBreaking: r.isBreaking ?? false,
       isEditorPick: r.isEditorPick ?? false,
       language: (r.language ?? 'hi') as 'hi' | 'en',
+      format: (r.format ?? 'standard') as 'standard' | 'live' | 'photo' | 'video',
+      videoDuration: r.videoDuration,
+    }
+  }
+
+  /**
+   * Everything in one format, newest first: the video hub, the photo hub and
+   * the list of running live blogs are all this query.
+   */
+  async byFormat(opts: {
+    format: 'live' | 'photo' | 'video'
+    lang: string
+    cursor?: string
+    limit: number
+  }) {
+    const conditions: SQL[] = [this.publishedWhere(opts.lang), eq(articles.format, opts.format)]
+
+    const cur = decodeCursor(opts.cursor)
+    if (cur) {
+      conditions.push(
+        or(
+          lt(articles.publishedAt, new Date(cur.t)),
+          and(eq(articles.publishedAt, new Date(cur.t)), lt(articles.id, cur.i)),
+        )!,
+      )
+    }
+
+    const rows = await this.baseQuery()
+      .where(and(...conditions))
+      .orderBy(desc(articles.publishedAt), desc(articles.id))
+      .limit(opts.limit + 1)
+
+    const hasMore = rows.length > opts.limit
+    const page = hasMore ? rows.slice(0, opts.limit) : rows
+    const last = page[page.length - 1]
+
+    return {
+      data: page.map((r) => this.toCard(r)),
+      meta: {
+        nextCursor:
+          hasMore && last
+            ? encodeCursor({ t: (last.publishedAt ?? new Date()).toISOString(), i: last.id })
+            : null,
+        count: page.length,
+      },
     }
   }
 

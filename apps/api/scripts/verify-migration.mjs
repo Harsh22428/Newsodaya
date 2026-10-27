@@ -18,6 +18,7 @@ const EXPECTED = [
   'device',
   'public_report_metoo',
   'audit_log',
+  'push_subscription',
 ]
 
 const url = process.env.DATABASE_URL
