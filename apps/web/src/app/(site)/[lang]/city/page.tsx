@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getCitiesByState, getStates, searchCities } from '@/lib/api'
-import { isLang, localePath } from '@/lib/routing'
+import { isLang, localePath, type Lang } from '@/lib/routing'
 import { EmptyState } from '@/components/ui'
+import { selectCityAction } from '@/app/actions/auth'
 
 export const revalidate = 86400
 
@@ -69,15 +70,16 @@ export default async function CityPage({
             <ul className="divide-y divide-[var(--border)]">
               {results.map((c) => (
                 <li key={c.id}>
-                  <Link
-                    href={localePath(`/${c.slug}`, lang)}
-                    className="flex items-baseline justify-between py-3 hover:text-[var(--dawn3)]"
+                  <CityChoice
+                    slug={c.slug}
+                    lang={lang}
+                    className="flex w-full items-baseline justify-between py-3 text-left hover:text-[var(--dawn3)]"
                   >
                     <span>{c.name_hi ?? c.name_en}</span>
                     <span className="text-xs text-[var(--fg-faint)]">
                       {c.state_hi ?? c.state_en}
                     </span>
-                  </Link>
+                  </CityChoice>
                 </li>
               ))}
             </ul>
@@ -93,12 +95,13 @@ export default async function CityPage({
           <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-3 md:grid-cols-4">
             {cities.map((c) => (
               <li key={c.id}>
-                <Link
-                  href={localePath(`/${c.slug}`, lang)}
-                  className="block py-1.5 text-sm hover:text-[var(--dawn3)]"
+                <CityChoice
+                  slug={c.slug}
+                  lang={lang}
+                  className="block w-full py-1.5 text-left text-sm hover:text-[var(--dawn3)]"
                 >
                   {c.name_hi ?? c.name_en}
-                </Link>
+                </CityChoice>
               </li>
             ))}
           </ul>
@@ -125,5 +128,31 @@ export default async function CityPage({
         </ul>
       </section>
     </div>
+  )
+}
+
+/**
+ * One city in the picker. A form rather than a link, because choosing has to
+ * save the city (the cookie the home page's आपके शहर की block reads) and not
+ * just visit it. Still works without JS.
+ */
+function CityChoice({
+  slug,
+  lang,
+  className,
+  children,
+}: {
+  slug: string
+  lang: Lang
+  className: string
+  children: React.ReactNode
+}) {
+  return (
+    <form action={selectCityAction}>
+      <input type="hidden" name="lang" value={lang} />
+      <button type="submit" name="city" value={slug} className={className}>
+        {children}
+      </button>
+    </form>
   )
 }

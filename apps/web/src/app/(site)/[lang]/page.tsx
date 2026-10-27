@@ -17,6 +17,7 @@ import {
   getWebStories,
 } from '@/lib/api'
 import { isLang, localePath } from '@/lib/routing'
+import { getSelectedCity } from '@/lib/session'
 import { istDateKey } from '@/lib/format'
 import {
   BreakingBox,
@@ -93,7 +94,10 @@ export default async function HomePage({
 }) {
   const { lang } = await params
   if (!isLang(lang)) notFound()
-  const { city } = await searchParams
+  // ?city= overrides for a one-off look; otherwise the reader's saved city.
+  // The layout already reads cookies, so this does not make the page any
+  // less cacheable than it is.
+  const city = (await searchParams).city ?? (await getSelectedCity()) ?? undefined
 
   // Config first: it decides which sections get a strip. It is cached for
   // five minutes and the layout has already asked for it on this request, so
@@ -234,7 +238,7 @@ export default async function HomePage({
             <CityStrip
               articles={cityFeed.data}
               cityName={cityName}
-              href={localePath(`/city/${city}`, lang)}
+              href={localePath(`/${city}`, lang)}
               lang={lang}
             />
           ) : (
