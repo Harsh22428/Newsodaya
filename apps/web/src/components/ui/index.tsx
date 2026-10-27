@@ -359,31 +359,6 @@ export function Avatar({ src, name, size = 32 }: { src?: string | null; name: st
   )
 }
 
-// ----------------------------------------------------------------- skeleton
-
-/**
- * Loading placeholder.
- *
- * Sized in the same units as the thing it stands in for, so the block does not
- * resize when content lands -- the same reserved-height rule that governs ad
- * slots and the breaking box.
- */
-export function Skeleton({ className = '' }: { className?: string }) {
-  return <span aria-hidden className={`skeleton block ${className}`} />
-}
-
-/** Card-shaped skeleton, matching ArticleCard's 4:3 + three title lines. */
-export function ArticleCardSkeleton() {
-  return (
-    <div>
-      <Skeleton className="aspect-4/3 w-full" />
-      <Skeleton className="mt-2.5 h-4 w-full" />
-      <Skeleton className="mt-1.5 h-4 w-4/5" />
-      <Skeleton className="mt-2 h-3 w-1/2" />
-    </div>
-  )
-}
-
 // --------------------------------------------------------------- empty state
 
 export function EmptyState({

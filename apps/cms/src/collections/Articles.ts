@@ -8,7 +8,7 @@ import {
   seoFields,
   slugField,
 } from '../fields/shared'
-import { revalidateArticle } from '../hooks/revalidate'
+import { revalidateArticle, revalidateOnDelete } from '../hooks/revalidate'
 import { enforceTranslationLink } from '../hooks/translation'
 import { publishGate } from '../hooks/publishGate'
 import { formatGate, highlightsDraft } from '../hooks/articleFormat'
@@ -38,6 +38,7 @@ export const Articles: CollectionConfig = {
     beforeValidate: [enforceTranslationLink],
     beforeChange: [publishGate, formatGate, highlightsDraft],
     afterChange: [revalidateArticle],
+    afterDelete: [revalidateOnDelete],
   },
   fields: [
     {

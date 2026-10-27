@@ -1,6 +1,6 @@
 import 'server-only'
 import { unstable_cache } from 'next/cache'
-import { getConfig, getStates } from './api'
+import { getConfig } from './api'
 
 /**
  * Root-segment resolution.
@@ -103,7 +103,3 @@ export async function resolveSegment(segment: string): Promise<ResolvedSegment> 
 }
 
 export { LANGS, isLang, localePath, parseArticleSlug, type Lang } from './i18n'
-
-export async function getStateOptions() {
-  return getStates()
-}

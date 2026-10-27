@@ -39,6 +39,7 @@ old one `Superseded by NNNN`.
 | [0023](0023-pwa-and-web-push.md) | PWA; web-push subscriptions stored, not yet sent | Accepted, sending pending |
 | [0024](0024-dev-scripts-per-app.md) | Per-app dev scripts; mobile bypasses Turbo | Accepted |
 | [0025](0025-front-page-structure.md) | Front page structured as a newspaper, not a card grid | Accepted |
+| [0026](0026-ui-review-summary-only.md) | Keep the UI review as a written summary, not raw crawl data | Accepted |
 
 ## Where the build differs from ARCHITECTURE.md
 

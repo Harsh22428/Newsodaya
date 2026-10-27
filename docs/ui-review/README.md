@@ -26,9 +26,9 @@ The recommended direction: **Bhaskar's calm single-feed layout, Aaj Tak's densit
 
 | | |
 |---|---|
-| Tool | Playwright 1.64, Chromium. Scripts are in [scripts/](scripts/). |
+| Tool | Playwright 1.64, Chromium. |
 | Pages per site | Home (desktop and mobile), one section page (desktop), one article (desktop and mobile), plus video, web-stories, photo or live-TV pages on mobile where the site has them. |
-| What was captured | Screenshots, navigation links, section order, type sizes, image shapes, sticky elements after scrolling, ad containers, request counts, layout shift, article anatomy. Raw output is in [data/](data/). |
+| What was captured | Screenshots, navigation links, section order, type sizes, image shapes, sticky elements after scrolling, ad containers, request counts, layout shift, article anatomy. |
 | Our site | The dev server on `localhost:3000` with the demo seed: home, `/news`, one article, short news, rashifal, public report, city, search, login, jobs, tag. |
 
 Limits to keep in mind when reading the numbers:
@@ -123,11 +123,7 @@ Two patterns: every Hindi site sets headlines in a sans face at 16–19px in fee
 
 **Aaj Tak** — The full-bleed photo hero with four sub-stories over it, a "सुपरफास्ट" fast-headline column, about 30 named section blocks on the home page, and a five-item bottom bar (होम, वीडियो, लाइव टीवी, न्यूज़ रील, मेन्यू). The top bar shrinks to 37px on scroll. Avoid: an ad sits above the lead on mobile, the article is cut after one paragraph behind an "और पढ़ें" button, and the first thing below it is a grid of low-quality sponsored links.
 
-![Aaj Tak desktop home](screenshots/aajtak-d-home.jpg)
-
 **ABP Live** — The lead headline starts at 135px on a phone, the best in the set. A left rail of utilities on desktop (EMI calculators, gold and silver price, PIN code, AQI), a red LIVE panel that pairs the lead with five linked updates, a language switcher, and a visible breadcrumb. Avoid: 17 screens of ad area on a mobile article.
-
-![ABP Live desktop home](screenshots/abplive-d-home.jpg)
 
 **Dainik Bhaskar** — One calm feed: headline left, 4:3 thumbnail right, section chip and a WhatsApp share on every card, video duration on thumbnails. A left navigation with coloured icons on desktop. The lightest ad load in the set (0.5 screens on an article). Avoid: a bottom sheet that pushes the app on first load, and articles locked behind "पूरी खबर पढ़ें ऐप पर".
 
@@ -141,20 +137,9 @@ Two patterns: every Hindi site sets headlines in a sans face at 16–19px in fee
 
 **Zee News** — A trending-chip row and a simple two-up photo grid under the lead. Avoid: on mobile a cookie bar, a menu sheet and a sticky header together leave about half the screen for content.
 
-Contact sheets for the six sites not shown above:
-
-![Mobile home: Bhaskar, Amar Ujala, Jagran](screenshots/mobile-home-bhaskar-amarujala-jagran.jpg)
-![Mobile home: NDTV, Times Now, Zee](screenshots/mobile-home-ndtv-timesnow-zee.jpg)
-![Mobile article: Bhaskar, Amar Ujala, Jagran](screenshots/mobile-article-bhaskar-amarujala-jagran.jpg)
-![Mobile article: NDTV, Times Now, Zee](screenshots/mobile-article-ndtv-timesnow-zee.jpg)
-![Desktop home: Bhaskar, Jagran](screenshots/desktop-home-bhaskar-jagran.jpg)
-![Desktop home: Amar Ujala, NDTV](screenshots/desktop-home-amarujala-ndtv.jpg)
-
 ---
 
 ## 5. Where Newsodaya stands
-
-![Newsodaya desktop home](screenshots/ours-d-home.jpg)
 
 ### 5.1 Keep these
 
@@ -192,12 +177,6 @@ Each row names the file to change.
 | 15 | **The masthead is a Latin wordmark only.** | Aaj Tak, Bhaskar, Amar Ujala and Jagran all lead with a Devanagari logo and a symbol. | Decided: add a Devanagari wordmark and symbol (section 8). [Header.tsx](../../apps/web/src/components/layout/Header.tsx), [Footer.tsx](../../apps/web/src/components/layout/Footer.tsx). |
 | 17 | **Empty ad boxes are visible.** With ads switched off, every slot still draws a dashed "विज्ञापन 300 × 250" box. | Home shows four, a short article two. They add to the mockup impression and there is no ad account yet. | [AdSlot.tsx](../../apps/web/src/components/ads/AdSlot.tsx). |
 | 16 | **No date or "updated at" line.** | Seven of eight show the date, and several the last-updated time, in the top bar. | [Header.tsx](../../apps/web/src/components/layout/Header.tsx). |
-
-![Newsodaya mobile home](screenshots/ours-m-home.jpg)
-![Newsodaya mobile article](screenshots/ours-m-article.jpg)
-![Newsodaya short news, rashifal, public report, city](screenshots/ours-m-verticals.jpg)
-
-Note on the screenshots: the tab bar drawn across the middle of our mobile captures is a full-page capture artefact, not a bug. On a real phone it sits at the bottom.
 
 ---
 
@@ -290,27 +269,16 @@ Done when: the photo starts above 600px on mobile, the reader has at least 12 on
 
 ---
 
-## 7. Re-running the crawl
+## 7. Raw data
 
-The scripts double as the acceptance test for the targets above.
-
-```bash
-cd docs/ui-review/scripts
-npm init -y && npm i playwright && npx playwright install chromium
-
-node crawl.mjs                      # all eight sites, writes ./out
-node crawl.mjs aajtak bhaskar       # a subset
-node digest.mjs aajtak bhaskar      # readable summary of ./out/*.json
-node sheet.mjs sheet.jpg 400 1560 a-m-home.jpg b-m-home.jpg   # side-by-side sheet
-```
-
-For our own site, pass it in as an extra target with fixed routes, because the automatic route picker is tuned to the competitors' URL shapes:
+This document is the record of the review. The raw crawl output (per-site JSON,
+about 40,000 lines), the screenshots and the Playwright crawl scripts are not
+kept in the repository. They remain in git history at commit `149277e`, under
+`docs/ui-review/data/`, `screenshots/` and `scripts/`:
 
 ```bash
-EXTRA='{"ours":"http://localhost:3000/"}' ROUTES='{"section":"http://localhost:3000/news","article":"http://localhost:3000/news/<slug>","special":{"shortnews":"http://localhost:3000/short-news"}}' SPECIALS=8 node crawl.mjs ours
+git checkout 149277e -- docs/ui-review/scripts   # restore the crawler to re-run it
 ```
-
-NDTV returns 403 to a headless browser. Run it in a visible Chrome window: `HEADED=1 CHANNEL=chrome node crawl.mjs ndtv`.
 
 ---
 

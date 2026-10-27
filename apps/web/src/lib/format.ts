@@ -139,11 +139,6 @@ export function istDateKey(d: Date = new Date()): string {
   }).format(d)
 }
 
-/** Devanagari digits, for counts where the design uses them. */
-export function toHindiDigits(n: number | string): string {
-  return String(n).replace(/\d/g, (d) => '०१२३४५६७८९'[Number(d)]!)
-}
-
 export function formatCount(n: number, lang: 'hi' | 'en' = 'hi'): string {
   if (n < 1000) return String(n)
   if (n < 100_000) return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}${lang === 'hi' ? ' हज़ार' : 'k'}`

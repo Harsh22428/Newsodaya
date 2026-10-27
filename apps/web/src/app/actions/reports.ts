@@ -160,10 +160,3 @@ export async function reportAbuseAction(
   }
 }
 
-export async function toggleBookmarkAction(articleId: number, bookmarked: boolean) {
-  const res = await apiFetch<{ ok: boolean }>(`/me/bookmarks/${articleId}`, {
-    method: bookmarked ? 'DELETE' : 'POST',
-  })
-  if (!res.ok && res.status === 401) redirect('/login')
-  return { bookmarked: !bookmarked }
-}
