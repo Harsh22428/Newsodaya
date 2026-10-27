@@ -78,11 +78,16 @@ export function formatDate(iso: string, lang: 'hi' | 'en' = 'hi'): string {
   return `${Number(get('day'))} ${month} ${get('year')}`
 }
 
-/** "9:12 AM" — the per-item timestamp in the short-news feed. */
-export function formatTime(iso: string): string {
+/**
+ * "दोपहर 1:00" — the per-item timestamp in the short-news feed.
+ *
+ * Hindi readers say the part of the day, not AM/PM, and a Latin "1:00 PM" in
+ * a Devanagari column reads as a foreign string. English keeps "1:00 PM".
+ */
+export function formatTime(iso: string, lang: 'hi' | 'en' = 'hi'): string {
   const d = new Date(iso)
   if (Number.isNaN(d.getTime())) return ''
-  return new Intl.DateTimeFormat('en-IN', {
+  const clock = new Intl.DateTimeFormat('en-IN', {
     hour: 'numeric',
     minute: '2-digit',
     hour12: true,
@@ -90,6 +95,38 @@ export function formatTime(iso: string): string {
   })
     .format(d)
     .toUpperCase()
+  if (lang === 'en') return clock
+
+  const hour24 = Number(
+    new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: IST }).format(d),
+  )
+  const period =
+    hour24 >= 4 && hour24 < 12
+      ? 'सुबह'
+      : hour24 >= 12 && hour24 < 16
+        ? 'दोपहर'
+        : hour24 >= 16 && hour24 < 20
+          ? 'शाम'
+          : 'रात'
+  return `${period} ${clock.replace(/\s?[AP]M$/, '')}`
+}
+
+const WEEKDAYS_HI = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार']
+
+/** "शनिवार, 10 अक्टूबर 2026" — the masthead date line. */
+export function formatDateLine(d: Date = new Date(), lang: 'hi' | 'en' = 'hi'): string {
+  if (lang === 'en') {
+    return new Intl.DateTimeFormat('en-IN', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: IST,
+    }).format(d)
+  }
+  const weekday = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: IST }).format(d)
+  const idx = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(weekday)
+  return `${WEEKDAYS_HI[idx] ?? ''}, ${formatDate(d.toISOString(), 'hi')}`
 }
 
 /** YYYY-MM-DD in IST, for /short-news/<date>/ */
@@ -100,11 +137,6 @@ export function istDateKey(d: Date = new Date()): string {
     month: '2-digit',
     day: '2-digit',
   }).format(d)
-}
-
-/** Devanagari digits, for counts where the design uses them. */
-export function toHindiDigits(n: number | string): string {
-  return String(n).replace(/\d/g, (d) => '०१२३४५६७८९'[Number(d)]!)
 }
 
 export function formatCount(n: number, lang: 'hi' | 'en' = 'hi'): string {

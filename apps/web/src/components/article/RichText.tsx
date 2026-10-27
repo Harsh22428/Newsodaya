@@ -144,9 +144,32 @@ function renderNode(node: LexicalNode, key: React.Key): React.ReactNode {
 /** Ad positions, counted in paragraphs (PRD §6.3). */
 const AD_AFTER_PARAGRAPHS = [2, 6]
 
-export function RichText({ content, withAds = true }: { content: unknown; withAds?: boolean }) {
+/**
+ * Below this many paragraphs the body carries no in-article ad at all. A
+ * three-paragraph brief with a 280px unit inside it is more ad than story,
+ * which is both a poor read and a documented AdSense rejection cause.
+ */
+const MIN_PARAGRAPHS_FOR_INLINE_AD = 5
+
+/** The one in-body onward link sits after this paragraph. */
+const ALSO_READ_AFTER = 3
+
+export function RichText({
+  content,
+  withAds = true,
+  alsoRead,
+}: {
+  content: unknown
+  withAds?: boolean
+  /** One related story, linked from inside the body. */
+  alsoRead?: { href: string; title: string } | null
+}) {
   const root = (content as { root?: LexicalNode })?.root
   if (!root?.children?.length) return null
+
+  const isParagraph = (n: LexicalNode) => n.type === 'paragraph' && Boolean(n.children?.length)
+  const total = root.children.filter(isParagraph).length
+  const inlineAds = withAds && total >= MIN_PARAGRAPHS_FOR_INLINE_AD
 
   const out: React.ReactNode[] = []
   let paragraphCount = 0
@@ -154,9 +177,21 @@ export function RichText({ content, withAds = true }: { content: unknown; withAd
   root.children.forEach((node, i) => {
     out.push(renderNode(node, i))
 
-    if (!withAds || node.type !== 'paragraph') return
+    if (!isParagraph(node)) return
     paragraphCount++
-    const slotIndex = AD_AFTER_PARAGRAPHS.indexOf(paragraphCount)
+
+    // Only when there is body left after it -- a link that is the last thing
+    // in the article is just the related block arriving early.
+    if (alsoRead && paragraphCount === ALSO_READ_AFTER && total > ALSO_READ_AFTER) {
+      out.push(
+        <p key="also-read" className="alsoread">
+          <b>ये भी पढ़ें</b>
+          <Link href={alsoRead.href}>{alsoRead.title}</Link>
+        </p>,
+      )
+    }
+
+    const slotIndex = inlineAds ? AD_AFTER_PARAGRAPHS.indexOf(paragraphCount) : -1
     if (slotIndex >= 0) {
       out.push(
         <AdSlot

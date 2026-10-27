@@ -1,6 +1,6 @@
 import 'server-only'
 import { unstable_cache } from 'next/cache'
-import { getConfig, getStates } from './api'
+import { getConfig } from './api'
 
 /**
  * Root-segment resolution.
@@ -47,6 +47,14 @@ export const RESERVED_SLUGS = new Set([
   'favicon.ico',
   '_next',
   'kitchen-sink',
+  'video',
+  'photos',
+  'web-stories',
+  'quiz',
+  'live',
+  'manifest.webmanifest',
+  'sw.js',
+  'offline',
 ])
 
 export type SegmentKind = 'section' | 'city' | 'unknown'
@@ -95,7 +103,3 @@ export async function resolveSegment(segment: string): Promise<ResolvedSegment> 
 }
 
 export { LANGS, isLang, localePath, parseArticleSlug, type Lang } from './i18n'
-
-export async function getStateOptions() {
-  return getStates()
-}

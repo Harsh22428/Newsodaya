@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getShortNews, getShortNewsDates } from '@/lib/api'
-import { isLang } from '@/lib/routing'
+import { isLang, localePath } from '@/lib/routing'
 import { istDateKey } from '@/lib/format'
-import { FlashHeader, FlashItem } from '@/components/shortnews'
+import { FlashHeader, FlashItem, ShortNewsDeck } from '@/components/shortnews'
 import { AdSlot } from '@/components/ads/AdSlot'
 import { EmptyState } from '@/components/ui'
 
@@ -17,9 +18,16 @@ export const metadata: Metadata = {
   alternates: { canonical: '/short-news', languages: { hi: '/short-news', en: '/en/short-news' } },
 }
 
-export default async function ShortNewsPage({ params }: { params: Promise<{ lang: string }> }) {
+export default async function ShortNewsPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ lang: string }>
+  searchParams: Promise<{ view?: string }>
+}) {
   const { lang } = await params
   if (!isLang(lang)) notFound()
+  const cards = (await searchParams).view === 'cards'
 
   const [feed, dates] = await Promise.all([
     getShortNews({ lang, limit: 40 }),
@@ -31,8 +39,31 @@ export default async function ShortNewsPage({ params }: { params: Promise<{ lang
     <div className="wrap max-w-[760px] py-6">
       <FlashHeader date={today} dates={dates} />
 
+      {/* Two views of one list. Links, not a client toggle: each is a URL a
+          reader can keep, and the choice survives a reload. */}
+      {feed.data.length > 0 && (
+        <nav aria-label="व्यू" className="mb-4 flex gap-2 text-sm">
+          <Link
+            href={localePath('/short-news', lang)}
+            aria-current={!cards ? 'page' : undefined}
+            className="chip"
+          >
+            सूची
+          </Link>
+          <Link
+            href={`${localePath('/short-news', lang)}?view=cards`}
+            aria-current={cards ? 'page' : undefined}
+            className="chip"
+          >
+            कार्ड — एक बार में एक खबर
+          </Link>
+        </nav>
+      )}
+
       {feed.data.length === 0 ? (
         <EmptyState title="आज अभी कोई शॉर्ट खबर नहीं" hint="दिन भर में खबरें जुड़ती रहेंगी।" />
+      ) : cards ? (
+        <ShortNewsDeck items={feed.data} siteUrl={SITE_URL} dateKey={today} />
       ) : (
         <div>
           {feed.data.map((item, i) => (

@@ -1,7 +1,13 @@
 import { Controller, Get, Inject, Module } from '@nestjs/common'
 import { asc, desc, eq } from 'drizzle-orm'
 import { DB, type Db } from '../database/database.module'
-import { sections, siteConfig, tags } from '../database/schema/payload'
+import {
+  sections,
+  siteConfig,
+  siteConfigElectionParties,
+  siteConfigMandi,
+  tags,
+} from '../database/schema/payload'
 import { CacheFor, Public } from '../common'
 
 /**
@@ -46,6 +52,29 @@ export class SiteConfigController {
 
     const cfg = cfgRows[0]
 
+    const [mandiRows, partyRows] = cfg
+      ? await Promise.all([
+          this.db
+            .select()
+            .from(siteConfigMandi)
+            .where(eq(siteConfigMandi.parentId, cfg.id))
+            .orderBy(asc(siteConfigMandi.order)),
+          cfg.electionEnabled
+            ? this.db
+                .select()
+                .from(siteConfigElectionParties)
+                .where(eq(siteConfigElectionParties.parentId, cfg.id))
+                .orderBy(asc(siteConfigElectionParties.order))
+            : Promise.resolve([]),
+        ])
+      : [[], []]
+
+    // Rates older than two days are worse than no rates: a reader acts on a
+    // gold price. The strip disappears rather than showing a stale figure.
+    const ratesFresh =
+      cfg?.ratesAsOf != null && Date.now() - cfg.ratesAsOf.getTime() < 2 * 24 * 60 * 60 * 1000
+    const num = (v: string | null | undefined) => (v == null ? null : Number(v))
+
     return {
       sections: navRows.map((s) => ({
         id: s.id,
@@ -83,6 +112,46 @@ export class SiteConfigController {
         playStoreUrl: cfg?.playStoreUrl ?? null,
         appStoreUrl: cfg?.appStoreUrl ?? null,
       },
+      social: {
+        whatsappChannelUrl: cfg?.socialWhatsappChannelUrl ?? null,
+        googleNewsUrl: cfg?.socialGoogleNewsUrl ?? null,
+        facebookUrl: cfg?.socialFacebookUrl ?? null,
+        xUrl: cfg?.socialXUrl ?? null,
+        instagramUrl: cfg?.socialInstagramUrl ?? null,
+        youtubeUrl: cfg?.socialYoutubeUrl ?? null,
+      },
+      rates:
+        cfg && ratesFresh
+          ? {
+              asOf: cfg.ratesAsOf!.toISOString(),
+              city: cfg.ratesCity,
+              gold: num(cfg.ratesGold),
+              silver: num(cfg.ratesSilver),
+              petrol: num(cfg.ratesPetrol),
+              diesel: num(cfg.ratesDiesel),
+              mandi: mandiRows
+                .filter((m) => m.crop && m.price != null)
+                .map((m) => ({ crop: m.crop!, market: m.market, price: Number(m.price) })),
+            }
+          : null,
+      election:
+        cfg?.electionEnabled && cfg.electionTitle
+          ? {
+              title: cfg.electionTitle,
+              totalSeats: num(cfg.electionTotalSeats),
+              majority: num(cfg.electionMajority),
+              note: cfg.electionNote,
+              link: cfg.electionLink,
+              parties: partyRows
+                .filter((p) => p.name)
+                .map((p) => ({
+                  name: p.name!,
+                  won: Number(p.won ?? 0),
+                  leading: Number(p.leading ?? 0),
+                  color: p.color,
+                })),
+            }
+          : null,
     }
   }
 

@@ -29,8 +29,6 @@ export const anyone: Access = () => true
 
 /** Field-level twins. Payload types these separately. */
 export const isAdminField: FieldAccess = ({ req: { user } }) => has(user as MaybeUser, 'admin')
-export const isEditorOrAboveField: FieldAccess = ({ req: { user } }) =>
-  has(user as MaybeUser, 'admin', 'editor')
 
 /**
  * Published-only for the public; everything for staff.
@@ -61,16 +59,6 @@ export const canUpdateArticle: Access = (({ req: { user } }) => {
   }
   return false
 }) as Access
-
-/** Own-document filter, for collections where ownership is the whole rule. */
-export const isOwnDoc =
-  (field = 'createdBy'): Access =>
-  ({ req: { user } }) => {
-    const u = user as MaybeUser
-    if (has(u, 'admin')) return true
-    if (!u?.id) return false
-    return { [field]: { equals: u.id } }
-  }
 
 /** CmsUsers: admins manage everyone, everyone else sees only themselves. */
 export const isAdminOrSelf: Access = ({ req: { user } }) => {

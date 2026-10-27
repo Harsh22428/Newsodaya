@@ -24,6 +24,7 @@ import {
   Pages,
   Redirects,
 } from './collections/Misc'
+import { Quizzes, WebStories } from './collections/Formats'
 import { SiteConfig } from './globals/SiteConfig'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -86,6 +87,8 @@ export default buildConfig({
     Articles,
     ShortNews,
     PublicReports,
+    WebStories,
+    Quizzes,
     AbuseReports,
     Media,
     Authors,
@@ -114,7 +117,12 @@ export default buildConfig({
     // `push` diffs the live database against the collection configs and will
     // DROP anything it does not recognise. Safe in dev, catastrophic anywhere
     // a real database exists.
-    push: process.env.NODE_ENV === 'development',
+    //
+    // PAYLOAD_PUSH=false turns it off in dev too, for a database that is kept
+    // in step with `payload migrate` instead. Push stops and asks on stdin
+    // whenever it sees a column it would drop, and a dev server waiting on a
+    // prompt nobody can see just looks hung.
+    push: process.env.NODE_ENV === 'development' && process.env.PAYLOAD_PUSH !== 'false',
     migrationDir: path.resolve(dirname, 'migrations'),
   }),
   sharp,

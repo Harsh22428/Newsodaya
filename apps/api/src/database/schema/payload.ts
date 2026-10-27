@@ -55,6 +55,65 @@ export const articles = payload.table('articles', {
   createdAt: timestamp('created_at', { withTimezone: true }),
   /** Payload's draft/published flag. Only ever 'published' for public reads. */
   status: varchar('_status'),
+  /** One point per line. Public only when highlightsApproved is true. */
+  highlights: varchar('highlights'),
+  highlightsApproved: boolean('highlights_approved'),
+  /** A Postgres enum in the database; read as text here. */
+  format: varchar('format'),
+  videoUrl: varchar('video_url'),
+  videoDuration: varchar('video_duration'),
+})
+
+/** Payload array-field tables: `_parent_id` is the article, `_order` the row. */
+export const articlesLiveUpdates = payload.table('articles_live_updates', {
+  id: varchar('id').primaryKey(),
+  order: integer('_order'),
+  parentId: integer('_parent_id'),
+  at: timestamp('at', { withTimezone: true }),
+  title: varchar('title'),
+  text: varchar('text'),
+})
+
+export const articlesGallery = payload.table('articles_gallery', {
+  id: varchar('id').primaryKey(),
+  order: integer('_order'),
+  parentId: integer('_parent_id'),
+  imageId: integer('image_id'),
+  caption: varchar('caption'),
+})
+
+export const webStories = payload.table('web_stories', {
+  id: serial('id').primaryKey(),
+  title: varchar('title'),
+  slug: varchar('slug'),
+  coverId: integer('cover_id'),
+  language: varchar('language'),
+  publishedAt: timestamp('published_at', { withTimezone: true }),
+})
+
+export const webStoriesSlides = payload.table('web_stories_slides', {
+  id: varchar('id').primaryKey(),
+  order: integer('_order'),
+  parentId: integer('_parent_id'),
+  imageId: integer('image_id'),
+  heading: varchar('heading'),
+  caption: varchar('caption'),
+})
+
+export const quizzes = payload.table('quizzes', {
+  id: serial('id').primaryKey(),
+  question: varchar('question'),
+  answerIndex: numeric('answer_index'),
+  explanation: varchar('explanation'),
+  date: timestamp('date', { withTimezone: true }),
+  language: varchar('language'),
+})
+
+export const quizzesOptions = payload.table('quizzes_options', {
+  id: varchar('id').primaryKey(),
+  order: integer('_order'),
+  parentId: integer('_parent_id'),
+  text: varchar('text'),
 })
 
 export const shortNews = payload.table('short_news', {
@@ -277,6 +336,43 @@ export const siteConfig = payload.table('site_config', {
   grievanceOfficerPhone: varchar('grievance_officer_phone'),
   grievanceOfficerAddress: varchar('grievance_officer_address'),
   leadStoryId: integer('lead_story_id'),
+  socialWhatsappChannelUrl: varchar('social_whatsapp_channel_url'),
+  socialGoogleNewsUrl: varchar('social_google_news_url'),
+  socialFacebookUrl: varchar('social_facebook_url'),
+  socialXUrl: varchar('social_x_url'),
+  socialInstagramUrl: varchar('social_instagram_url'),
+  socialYoutubeUrl: varchar('social_youtube_url'),
+  ratesAsOf: timestamp('rates_as_of', { withTimezone: true }),
+  ratesCity: varchar('rates_city'),
+  ratesGold: numeric('rates_gold'),
+  ratesSilver: numeric('rates_silver'),
+  ratesPetrol: numeric('rates_petrol'),
+  ratesDiesel: numeric('rates_diesel'),
+  electionEnabled: boolean('election_enabled'),
+  electionTitle: varchar('election_title'),
+  electionTotalSeats: numeric('election_total_seats'),
+  electionMajority: numeric('election_majority'),
+  electionNote: varchar('election_note'),
+  electionLink: varchar('election_link'),
+})
+
+export const siteConfigMandi = payload.table('site_config_mandi', {
+  id: varchar('id').primaryKey(),
+  order: integer('_order'),
+  parentId: integer('_parent_id'),
+  crop: varchar('crop'),
+  market: varchar('market'),
+  price: numeric('price'),
+})
+
+export const siteConfigElectionParties = payload.table('site_config_election_parties', {
+  id: varchar('id').primaryKey(),
+  order: integer('_order'),
+  parentId: integer('_parent_id'),
+  name: varchar('name'),
+  won: numeric('won'),
+  leading: numeric('leading'),
+  color: varchar('color'),
 })
 
 export const payloadSchema = {
@@ -297,4 +393,12 @@ export const payloadSchema = {
   adhyatmPosts,
   pages,
   siteConfig,
+  siteConfigMandi,
+  siteConfigElectionParties,
+  articlesLiveUpdates,
+  articlesGallery,
+  webStories,
+  webStoriesSlides,
+  quizzes,
+  quizzesOptions,
 }

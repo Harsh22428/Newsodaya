@@ -221,6 +221,25 @@ export const auditLog = app.table(
   ],
 )
 
+/**
+ * Browser web-push subscriptions. Separate from `device` (FCM tokens from the
+ * app): a browser subscription is an endpoint plus two keys, belongs to no
+ * account, and dies when the reader clears site data.
+ */
+export const pushSubscription = app.table(
+  'push_subscription',
+  {
+    id: bigserial('id', { mode: 'number' }).primaryKey(),
+    endpoint: text('endpoint').notNull(),
+    p256dh: varchar('p256dh', { length: 200 }).notNull(),
+    auth: varchar('auth', { length: 100 }).notNull(),
+    citySlug: varchar('city_slug', { length: 80 }),
+    lang: varchar('lang', { length: 4 }).notNull().default('hi'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('push_subscription_endpoint_idx').on(t.endpoint)],
+)
+
 export const appSchema = {
   appUser,
   refreshToken,
@@ -231,4 +250,5 @@ export const appSchema = {
   device,
   publicReportMetoo,
   auditLog,
+  pushSubscription,
 }

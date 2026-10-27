@@ -8,6 +8,10 @@ export const revalidate = 3600
 const STATIC_PATHS = [
   '',
   '/short-news',
+  '/video',
+  '/photos',
+  '/web-stories',
+  '/quiz',
   '/public-report',
   '/rashifal',
   '/city',

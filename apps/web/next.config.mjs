@@ -3,8 +3,18 @@ import { fileURLToPath } from 'node:url'
 
 const monorepoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
+// Where uploaded media lives. With local-disk storage (development) Payload
+// serves it itself at /api/media/file/*, so those paths are proxied to the
+// CMS and stay same-origin. With object storage the URLs are absolute and
+// MEDIA_HOST names the bucket's public host for next/image.
+const MEDIA_ORIGIN = process.env.MEDIA_ORIGIN ?? 'http://localhost:3001'
+const MEDIA_HOST = process.env.NEXT_PUBLIC_MEDIA_HOST
+
 /** @type {import('next').NextConfig} */
 export default {
+  async rewrites() {
+    return [{ source: '/api/media/:path*', destination: `${MEDIA_ORIGIN}/api/media/:path*` }]
+  },
   output: 'standalone',
   outputFileTracingRoot: monorepoRoot,
   transpilePackages: ['@newsodaya/ui-tokens'],
@@ -14,6 +24,7 @@ export default {
     deviceSizes: [360, 420, 640, 828, 1080, 1200, 1600],
     imageSizes: [80, 120, 240, 320],
     formats: ['image/avif', 'image/webp'],
+    remotePatterns: MEDIA_HOST ? [{ protocol: 'https', hostname: MEDIA_HOST }] : [],
   },
   poweredByHeader: false,
   // Trailing slashes match the URL scheme in PRD 5.2 (/crime/, /lucknow/).

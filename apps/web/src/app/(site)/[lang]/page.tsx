@@ -5,12 +5,19 @@ import {
   getBreaking,
   getCityFeed,
   getConfig,
+  getFormatFeed,
   getHomeFeed,
   getPublicReports,
+  getQuizzes,
+  getRelated,
   getSectionFeed,
   getShortNews,
+  getStates,
+  getWeather,
+  getWebStories,
 } from '@/lib/api'
 import { isLang, localePath } from '@/lib/routing'
+import { getSelectedCity } from '@/lib/session'
 import { istDateKey } from '@/lib/format'
 import {
   BreakingBox,
@@ -20,40 +27,61 @@ import {
   EditorPicks,
   LeadStory,
   SectionStrip,
+  StateBlock,
   TopStories,
 } from '@/components/home'
-import { ShortNewsPreview } from '@/components/shortnews'
+import { ShortNewsPreview, ShortNewsRail } from '@/components/shortnews'
 import { RashifalStrip } from '@/components/rashifal'
 import { AdSlot } from '@/components/ads/AdSlot'
 import { BlockTitle, Chip, EmptyState } from '@/components/ui'
+import { ElectionBoard, RatesStrip, VideoBlock, WebStoriesRow } from '@/components/formats'
+import { QuizCard } from '@/components/formats/QuizCard'
 import { ItemListLd } from '@/components/seo/JsonLd'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
 
 /**
- * Sections given their own strip on the home page, in priority order.
+ * Sections that never get a home strip, whatever the nav says.
  *
- * Three, not "all of them". Every strip is a fetch and roughly a screen of
- * height; sixteen would turn the home page into a sitemap. These three are
- * the ones the PRD's §5.1 ordering puts at the top of the section list, minus
- * `news` (which IS the main feed above) and the verticals (राशिफल, अध्यात्म
- * and जॉब्स already have their own rail boxes and tabs).
+ * `news` IS the main feed above. The rest are not article sections at all:
+ * they are products with their own page and their own block on this one.
  */
-const STRIP_SECTIONS = ['desh', 'rajya', 'crime'] as const
+const NO_STRIP = new Set(['news', 'rashifal', 'trending', 'public-report', 'short-news'])
+
+/**
+ * One strip per section in the top nav, in nav order, capped here.
+ *
+ * It used to be three hardcoded slugs, and the page that produced was six
+ * phone screens with 93 links on it -- against 18 to 37 screens and 230 to
+ * 660 links on the eight sites in docs/ui-review. A front page that short
+ * reads as a site with nothing on it, and a reader who wants खेल has to
+ * leave the page to find out whether there is any. The cap stops the page
+ * becoming a sitemap; a section with no stories drops out on its own.
+ *
+ * Each strip is one cached, tagged fetch, and all of them go out in the same
+ * parallel round as everything else on the page.
+ */
+const MAX_STRIPS = 10
 
 /**
  * Home (PRD §6.2).
  *
- * The block order below follows the sketch, with ONE deliberate change: the
- * 300×250 ATF ad now sits after the hero block instead of before it. Above
- * the lead story it pushed the LCP element off a 360px screen entirely, which
- * costs both the Core Web Vitals budget (PRD §10) and the one impression the
- * page exists to earn. Same slot, same reserved height, one position later.
+ * Block order, main column:
  *
- *   1. breaking box (6 lines)   5. आपके शहर की / अपना शहर चुनें
- *   2. lead + मुख्य खबरें stack  6. section strips (देश, राज्य, क्राइम)
- *   3. ad slot 300×250          7. शॉर्ट खबरें + राशिफल (mobile)
- *   4. ताज़ा खबरें grid          8. और खबरें
+ *   1. lead + मुख्य खबरें stack     (first on a phone)
+ *   2. breaking box                 (first from tablet up)
+ *   3. ad slot, when ads are on
+ *   4. ताज़ा खबरें grid
+ *   5. आपके शहर की / अपना शहर चुनें
+ *   6. शॉर्ट खबरें swipe row         (phone and tablet)
+ *   7. four section strips
+ *   8. राज्यवार खबरें
+ *   9. the remaining section strips
+ *  10. राशिफल                        (phone and tablet)
+ *  11. और खबरें
+ *
+ * The rail carries संपादक की पसंद, शॉर्ट खबरें, राशिफल, पब्लिक रिपोर्ट and
+ * ट्रेंडिंग on desktop and stacks below the main column on a phone.
  */
 export const revalidate = 60
 
@@ -66,32 +94,67 @@ export default async function HomePage({
 }) {
   const { lang } = await params
   if (!isLang(lang)) notFound()
-  const { city } = await searchParams
+  // ?city= overrides for a one-off look; otherwise the reader's saved city.
+  // The layout already reads cookies, so this does not make the page any
+  // less cacheable than it is.
+  const city = (await searchParams).city ?? (await getSelectedCity()) ?? undefined
 
-  // One waterfall level, not several. Every one of these is independently
-  // cached and tagged, so a cold render costs one round of parallel fetches.
-  const [breaking, feed, shorts, horoscopes, reports, config, cityFeed, strips] = await Promise.all(
+  // Config first: it decides which sections get a strip. It is cached for
+  // five minutes and the layout has already asked for it on this request, so
+  // this is a memoised read, not a second waterfall level.
+  const config = await getConfig(lang)
+  const stripSlugs = config.sections
+    .filter((s) => (s as { isInTopNav?: boolean }).isInTopNav !== false)
+    .map((s) => s.slug)
+    .filter((slug) => !NO_STRIP.has(slug))
+    .slice(0, MAX_STRIPS)
+
+  // Every one of these is independently cached and tagged, so a cold render
+  // costs one round of parallel fetches.
+  const [
+    breaking,
+    feed,
+    shorts,
+    horoscopes,
+    reports,
+    states,
+    cityFeed,
+    strips,
+    videos,
+    photos,
+    stories,
+    quizzes,
+    weather,
+  ] = await Promise.all(
     [
       getBreaking(lang),
       getHomeFeed({ lang, city, limit: 18 }),
-      getShortNews({ lang, limit: 5 }),
+      getShortNews({ lang, limit: 8 }),
       getAllHoroscopes(lang),
       getPublicReports({ limit: 3 }),
-      getConfig(lang),
+      getStates(),
       // Only fetched when a city is actually chosen -- the prompt is what
       // renders otherwise, and an unused feed is a wasted round trip.
       city
         ? getCityFeed(city, { lang, limit: 4 }).catch(() => null)
         : Promise.resolve(null),
       Promise.all(
-        STRIP_SECTIONS.map((slug) =>
-          getSectionFeed(slug, { lang, limit: 4 })
+        stripSlugs.map((slug) =>
+          getSectionFeed(slug, { lang, limit: 5 })
             .then((r) => ({ slug, articles: r.data, section: r.section }))
             // A section with no articles yet, or a failed fetch, drops out of
             // the page rather than rendering an empty block.
             .catch(() => ({ slug, articles: [], section: undefined })),
         ),
       ),
+      getFormatFeed('video', { lang, limit: 4 }),
+      getFormatFeed('photo', { lang, limit: 3 }),
+      getWebStories({ lang, limit: 8 }),
+      getQuizzes(lang, 1),
+      // Weather for the reader's own city, or Lucknow as the masthead city
+      // until they pick one -- a strip with a temperature in it is the proof
+      // that the page was made today.
+      getWeather(city ?? 'lucknow'),
     ],
   )
 
@@ -102,6 +165,8 @@ export default async function HomePage({
   const grid = rest.slice(4, 10)
   const more = rest.slice(10)
   const picks = articles.filter((a) => a.isEditorPick).slice(0, 5)
+  // One more cached read, and only when there is a lead to hang it on.
+  const leadRelated = lead ? await getRelated(lead.id) : []
   const today = istDateKey()
 
   const sectionName = (slug: string) =>
@@ -109,6 +174,9 @@ export default async function HomePage({
 
   const cityName =
     cityFeed?.city?.name_hi ?? cityFeed?.city?.name_en ?? city ?? 'आपका शहर'
+
+  const liveStrips = strips.filter((s) => s.articles.length > 0)
+  const STRIPS_BEFORE_STATES = 4
 
   return (
     <div className="wrap py-4 sm:py-5 lg:py-6">
@@ -121,13 +189,21 @@ export default async function HomePage({
           creative they reserve height for. */}
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] xl:gap-10 xl:grid-cols-[minmax(0,1fr)_336px]">
         {/* ------------------------------------------------ main column --- */}
-        <div className="min-w-0 space-y-8 sm:space-y-9">
+        {/* flex + gap rather than space-y, so the hero can be reordered
+            ahead of the breaking box on a phone without the margins landing
+            on the wrong siblings. */}
+        <div className="flex min-w-0 flex-col gap-8 sm:gap-9">
           <BreakingBox items={breaking} lang={lang} />
 
-          {/* --- the hero block: lead + companion headline stack --------- */}
+          {/* --- the hero block: lead + companion headline stack ---------
+              First on a phone, ahead of the breaking box. Box-then-lead put
+              the lead headline at 738px of an 839px screen; the lead is the
+              page's one editorial judgement and has to be what the first
+              screen shows. From md the box is a thin two-column strip and
+              goes back on top. */}
           {lead ? (
-            <div className="grid gap-6 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-              <LeadStory article={lead} lang={lang} />
+            <div className="grid gap-6 max-md:-order-1 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+              <LeadStory article={lead} lang={lang} related={leadRelated} />
               <TopStories articles={topStories} lang={lang} />
             </div>
           ) : (
@@ -141,6 +217,13 @@ export default async function HomePage({
           {/* in-article, not 300x250: a fixed 300px creative centred in a
               700px column leaves ~200px of blank paper on each side and reads
               as a rendering failure. This unit fills the measure. */}
+          {/* Counting day only: the desk switches this on in the CMS. Under
+              the lead, not over it -- the board is context for the lead story,
+              and on results day the lead IS the result. */}
+          {config.election && <ElectionBoard election={config.election} lang={lang} />}
+
+          <RatesStrip rates={config.rates} weather={weather} />
+
           <AdSlot placement="home-atf" size="in-article" />
 
           {grid.length > 0 && (
@@ -155,46 +238,73 @@ export default async function HomePage({
             <CityStrip
               articles={cityFeed.data}
               cityName={cityName}
-              href={localePath(`/city/${city}`, lang)}
+              href={localePath(`/${city}`, lang)}
               lang={lang}
             />
           ) : (
             !city && <CityPrompt lang={lang} />
           )}
 
-          {/* --- one strip per top section ------------------------------- */}
-          {strips.map((s) =>
-            s.articles.length > 0 ? (
-              <SectionStrip
-                key={s.slug}
-                title={s.section?.name_hi ?? sectionName(s.slug)}
-                href={localePath(`/${s.slug}`, lang)}
-                articles={s.articles}
-                lang={lang}
-              />
-            ) : null,
+          {/* --- शॉर्ट खबरें, for phones and tablets ----------------------
+              A swipe row, high on the page. It has a rail box on desktop; on
+              a phone the rail stacks below EVERYTHING, so without this a
+              reader would scroll past the whole feed to reach one of the
+              five things in the bottom tab bar. */}
+          {shorts.data.length > 0 && (
+            <section className="lg:hidden">
+              <BlockTitle title="शॉर्ट खबरें" href={localePath('/short-news', lang)} />
+              <ShortNewsRail items={shorts.data} href={localePath('/short-news', lang)} />
+            </section>
           )}
 
-          {/* --- verticals, for mobile ----------------------------------
-              These have rail boxes on desktop. On a phone the rail stacks
-              below EVERYTHING, so without this a reader would have to scroll
-              past the entire feed to reach शॉर्ट खबरें -- one of the five
-              things in the bottom tab bar. Hidden from lg up so desktop does
-              not show them twice. */}
-          <div className="grid gap-6 md:grid-cols-2 lg:hidden">
-            {shorts.data.length > 0 && (
-              <section className="railbox">
-                <BlockTitle title="शॉर्ट खबरें" href={localePath('/short-news', lang)} />
-                <ShortNewsPreview items={shorts.data} />
-              </section>
-            )}
-            {horoscopes.length > 0 && (
-              <section className="railbox">
-                <BlockTitle title="आज का राशिफल" href={localePath('/rashifal', lang)} />
-                <RashifalStrip items={horoscopes} lang={lang} />
-              </section>
-            )}
-          </div>
+          {/* --- one strip per section, alternating shape ----------------- */}
+          {liveStrips.slice(0, STRIPS_BEFORE_STATES).map((s, i) => (
+            <SectionStrip
+              key={s.slug}
+              title={s.section?.name_hi ?? sectionName(s.slug)}
+              href={localePath(`/${s.slug}`, lang)}
+              articles={s.articles}
+              lang={lang}
+              variant={i % 2 === 0 ? 'lead' : 'cards'}
+            />
+          ))}
+
+          <VideoBlock videos={videos.data} lang={lang} />
+
+          {/* Mid-page on purpose: after the reader has seen what the national
+              sections hold, before the long tail. */}
+          <StateBlock states={states} lang={lang} />
+
+          <WebStoriesRow stories={stories} lang={lang} />
+
+          {photos.data.length > 0 && (
+            <SectionStrip
+              title="फोटो"
+              href={localePath('/photos', lang)}
+              articles={photos.data}
+              lang={lang}
+              variant={photos.data.length >= 3 ? 'cards' : 'lead'}
+            />
+          )}
+
+          {liveStrips.slice(STRIPS_BEFORE_STATES).map((s, i) => (
+            <SectionStrip
+              key={s.slug}
+              title={s.section?.name_hi ?? sectionName(s.slug)}
+              href={localePath(`/${s.slug}`, lang)}
+              articles={s.articles}
+              lang={lang}
+              variant={(i + STRIPS_BEFORE_STATES) % 2 === 0 ? 'lead' : 'cards'}
+            />
+          ))}
+
+          {/* राशिफल for phones; desktop has it in the rail. */}
+          {horoscopes.length > 0 && (
+            <section className="railbox lg:hidden">
+              <BlockTitle title="आज का राशिफल" href={localePath('/rashifal', lang)} />
+              <RashifalStrip items={horoscopes} lang={lang} />
+            </section>
+          )}
 
           {more.length > 0 && (
             <section>
@@ -235,6 +345,13 @@ export default async function HomePage({
               )}
             </section>
           </div>
+
+          {quizzes[0] && (
+            <section className="railbox">
+              <BlockTitle title="आज का क्विज़" href={localePath('/quiz', lang)} more="पिछले सवाल" />
+              <QuizCard quiz={quizzes[0]} compact />
+            </section>
+          )}
 
           <section className="railbox">
             <BlockTitle title="पब्लिक रिपोर्ट" href={localePath('/public-report', lang)} />

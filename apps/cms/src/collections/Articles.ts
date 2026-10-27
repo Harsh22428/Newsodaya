@@ -8,9 +8,10 @@ import {
   seoFields,
   slugField,
 } from '../fields/shared'
-import { revalidateArticle } from '../hooks/revalidate'
+import { revalidateArticle, revalidateOnDelete } from '../hooks/revalidate'
 import { enforceTranslationLink } from '../hooks/translation'
 import { publishGate } from '../hooks/publishGate'
+import { formatGate, highlightsDraft } from '../hooks/articleFormat'
 
 export const Articles: CollectionConfig = {
   slug: 'articles',
@@ -35,8 +36,9 @@ export const Articles: CollectionConfig = {
   defaultSort: '-publishedAt',
   hooks: {
     beforeValidate: [enforceTranslationLink],
-    beforeChange: [publishGate],
+    beforeChange: [publishGate, formatGate, highlightsDraft],
     afterChange: [revalidateArticle],
+    afterDelete: [revalidateOnDelete],
   },
   fields: [
     {
@@ -72,6 +74,100 @@ export const Articles: CollectionConfig = {
       type: 'richText',
       editor: lexicalEditor({}),
       required: true,
+    },
+    {
+      type: 'collapsible',
+      label: 'मुख्य बातें',
+      fields: [
+        {
+          name: 'highlights',
+          type: 'textarea',
+          maxLength: 600,
+          admin: {
+            rows: 4,
+            description:
+              'Three points, one per line, shown in a box above the story. Leave empty and save: a draft is written from the body. Edit it, then tick the box below.',
+          },
+        },
+        {
+          name: 'highlightsApproved',
+          type: 'checkbox',
+          defaultValue: false,
+          label: 'मुख्य बातें जाँच ली हैं — दिखाएँ',
+          admin: {
+            description:
+              'Nothing is shown to readers until an editor has read the points and ticked this.',
+          },
+        },
+      ],
+    },
+    {
+      name: 'format',
+      type: 'select',
+      required: true,
+      defaultValue: 'standard',
+      index: true,
+      options: [
+        { label: 'खबर (Standard)', value: 'standard' },
+        { label: 'लाइव ब्लॉग (Live)', value: 'live' },
+        { label: 'फोटो गैलरी (Photo)', value: 'photo' },
+        { label: 'वीडियो (Video)', value: 'video' },
+      ],
+      admin: {
+        position: 'sidebar',
+        description:
+          'Live adds a timeline of updates and a LIVE tag. Photo adds a gallery. Video adds a player and lists the story on /video.',
+      },
+    },
+    {
+      name: 'liveUpdates',
+      type: 'array',
+      labels: { singular: 'अपडेट', plural: 'लाइव अपडेट' },
+      admin: {
+        condition: (data) => data?.format === 'live',
+        description: 'Newest first on the page, whatever order they are entered in.',
+        initCollapsed: true,
+      },
+      fields: [
+        {
+          name: 'at',
+          type: 'date',
+          required: true,
+          admin: { date: { pickerAppearance: 'dayAndTime' } },
+        },
+        { name: 'title', type: 'text', maxLength: 140 },
+        { name: 'text', type: 'textarea', required: true, maxLength: 1200 },
+      ],
+    },
+    {
+      name: 'gallery',
+      type: 'array',
+      labels: { singular: 'फोटो', plural: 'गैलरी' },
+      admin: { condition: (data) => data?.format === 'photo', initCollapsed: true },
+      fields: [
+        { name: 'image', type: 'upload', relationTo: 'media', required: true },
+        { name: 'caption', type: 'text', maxLength: 200 },
+      ],
+    },
+    {
+      type: 'row',
+      admin: { condition: (data) => data?.format === 'video' },
+      fields: [
+        {
+          name: 'videoUrl',
+          type: 'text',
+          admin: {
+            width: '70%',
+            description: 'A YouTube link, or a direct .mp4 URL from our own storage.',
+          },
+        },
+        {
+          name: 'videoDuration',
+          type: 'text',
+          maxLength: 8,
+          admin: { width: '30%', description: 'As shown on the thumbnail, e.g. 2:14' },
+        },
+      ],
     },
     {
       type: 'row',

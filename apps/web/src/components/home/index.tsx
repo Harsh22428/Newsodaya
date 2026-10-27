@@ -3,6 +3,7 @@ import type { ArticleCard as Card, BreakingLine } from '@newsodaya/types'
 import { ArticleImage, BlockTitle, Kicker } from '@/components/ui'
 import { localePath, type Lang } from '@/lib/i18n'
 import { timeAgo } from '@/lib/format'
+import { orderStates, PRIORITY_STATE_COUNT, type StateRef } from '@/lib/geo'
 
 /**
  * Home-screen blocks, in the order the sketch specifies (PRD §6.2):
@@ -10,18 +11,30 @@ import { timeAgo } from '@/lib/format'
  */
 
 /**
- * The red bordered box. The sketch is explicit: "6 लाइन होगी".
+ * The red bordered box.
  *
- * It renders six ROWS regardless of how many stories exist -- the empty ones
- * are dashes. A box that grows from three lines to six as stories land is a
- * layout shift on the highest-value block on the page, which is exactly what
- * the reserved-height rule exists to prevent.
+ * It lists what is live and nothing else: up to six rows from tablet up,
+ * three on a phone. It used to pad itself to six rows with dashes so the box
+ * never changed height, but on a quiet day that was a red-bordered box of
+ * dashes above the lead story, and on a phone six rows was most of the first
+ * screen. The page is server-rendered, so a box that is three rows on this
+ * request and five on the next does not shift anything the reader is looking
+ * at. With nothing live it is not rendered.
  */
-export function BreakingBox({ items, lang }: { items: BreakingLine[]; lang: Lang }) {
-  const rows = Array.from({ length: 6 }, (_, i) => items[i] ?? null)
+export function BreakingBox({
+  items,
+  lang,
+  className = '',
+}: {
+  items: BreakingLine[]
+  lang: Lang
+  className?: string
+}) {
+  const rows = items.slice(0, 6)
+  if (rows.length === 0) return null
 
   return (
-    <section className="breakingbox" aria-labelledby="breaking-heading">
+    <section className={`breakingbox ${className}`} aria-labelledby="breaking-heading">
       <header>
         <h2 id="breaking-heading" className="flex items-center gap-2">
           <span className="livedot" aria-hidden />
@@ -29,28 +42,23 @@ export function BreakingBox({ items, lang }: { items: BreakingLine[]; lang: Lang
         </h2>
         {/* Count, not a bare bullet. It tells the reader whether the box is
             worth scanning before they scan it. */}
-        <span className="tabular text-[11px] opacity-90">
-          {items.length > 0 ? `${items.length} लाइव` : 'शांत'}
-        </span>
+        <span className="tabular text-xs opacity-90">{items.length} लाइव</span>
       </header>
       <ol>
         {rows.map((item, i) => (
-          <li key={item?.id ?? `empty-${i}`} className="flex items-baseline gap-2 px-3 py-2">
+          <li
+            key={item.id}
+            className={`flex items-baseline gap-2 px-3 py-2.5 ${i >= 3 ? 'max-md:hidden' : ''}`}
+          >
             <span aria-hidden className="text-[10px] font-bold text-[var(--breaking)]">
               ●
             </span>
-            {item ? (
-              <Link
-                href={localePath(item.href, lang)}
-                className="line-clamp-1 flex-1 text-[14.5px] leading-snug hover:text-[var(--breaking)]"
-              >
-                {item.title}
-              </Link>
-            ) : (
-              <span className="flex-1 text-[14.5px] text-[var(--fg-faint)]" aria-hidden>
-                —
-              </span>
-            )}
+            <Link
+              href={localePath(item.href, lang)}
+              className="line-clamp-2 flex-1 text-base leading-snug hover:text-[var(--breaking)] md:line-clamp-1"
+            >
+              {item.title}
+            </Link>
           </li>
         ))}
       </ol>
@@ -67,18 +75,37 @@ export function BreakingBox({ items, lang }: { items: BreakingLine[]; lang: Lang
  * before they have read a word, and putting it inline would add a fourth
  * horizontal band between the image and the headline.
  */
-export function LeadStory({ article, lang }: { article: Card; lang: Lang }) {
+export function LeadStory({
+  article,
+  lang,
+  related = [],
+}: {
+  article: Card
+  lang: Lang
+  /**
+   * Up to three more stories on the same subject, linked under the lead. A
+   * big story is never one story: the reader who cares wants the reaction
+   * and the explainer too, and the lead is where they are looking.
+   */
+  related?: Card[]
+}) {
   const section = article.section?.name_hi
 
   return (
     <article>
-      <Link href={localePath(article.href, lang)} className="group block">
+      {/* flex-col so the headline can go first on a phone. Photo-then-
+          headline put the words a reader came for below a 215px picture; with
+          the chrome above it they started at the bottom edge of the first
+          screen. Four of the eight reference sites lead with the headline on
+          mobile for the same reason. From md the picture leads again. */}
+      <Link href={localePath(article.href, lang)} className="group flex flex-col">
         <div className="leadmedia">
           <ArticleImage
             image={article.heroImage}
             ratio="16/9"
             priority
             sizes="(max-width: 767px) 100vw, (max-width: 1023px) 60vw, 560px"
+            label={article.section?.name_hi}
           />
           {/* Section, city and time ON the photo. The lead is the one story
               whose desk and dateline the reader wants before they have read a
@@ -87,6 +114,12 @@ export function LeadStory({ article, lang }: { article: Card; lang: Lang }) {
               than a front page. */}
           <div className="leadmeta">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold tracking-[var(--tracking-label)] uppercase">
+              {article.format === 'live' && (
+                <span className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--breaking)] px-2 py-1 text-white">
+                  <span className="livedot" aria-hidden />
+                  LIVE
+                </span>
+              )}
               {section && (
                 <span className="rounded-xs bg-[var(--dawn3)] px-2 py-1 text-white">{section}</span>
               )}
@@ -103,7 +136,7 @@ export function LeadStory({ article, lang }: { article: Card; lang: Lang }) {
             </div>
           </div>
         </div>
-        <h2 className="mt-3.5 font-display text-[1.6rem] leading-[1.18] font-bold tracking-[-0.02em] text-balance group-hover:text-[var(--dawn3)] sm:text-[2rem] md:text-[2.4rem] lg:text-[2.1rem] xl:text-[2.6rem]">
+        <h2 className="mb-3 font-display text-[1.6rem] leading-[1.18] font-bold tracking-[-0.02em] text-balance group-hover:text-[var(--dawn3)] max-md:order-first sm:text-[2rem] md:mt-3.5 md:mb-0 md:text-[2.4rem] lg:text-[2.1rem] xl:text-[2.6rem]">
           {article.title}
         </h2>
       </Link>
@@ -118,6 +151,21 @@ export function LeadStory({ article, lang }: { article: Card; lang: Lang }) {
             {article.author.displayName}
           </span>
         </p>
+      )}
+      {related.length > 0 && (
+        <ul className="mt-3.5 space-y-2 border-t border-[var(--border)] pt-3">
+          {related.slice(0, 3).map((r) => (
+            <li key={r.id} className="flex gap-2 text-base leading-snug">
+              <span aria-hidden className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--dawn3)]" />
+              <Link
+                href={localePath(r.href, lang)}
+                className="font-semibold hover:text-[var(--dawn3)]"
+              >
+                {r.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
       )}
     </article>
   )
@@ -148,6 +196,9 @@ export function ArticleCard({
           image={article.heroImage}
           ratio={ratio}
           sizes="(max-width: 767px) 46vw, (max-width: 1023px) 31vw, 250px"
+          format={article.format}
+          duration={article.videoDuration}
+          label={article.section?.name_hi}
         />
         <h3 className="mt-2.5 line-clamp-2 font-display text-[1.0625rem] leading-[1.32] font-bold tracking-[-0.01em] group-hover:text-[var(--dawn3)]">
           {article.title}
@@ -170,7 +221,13 @@ export function ArticleRow({ article, lang }: { article: Card; lang: Lang }) {
     <article className="flex gap-3 border-b border-[var(--border)] py-4 last:border-0">
       <div className="w-24 shrink-0 xs:w-28 sm:w-36">
         <Link href={localePath(article.href, lang)}>
-          <ArticleImage image={article.heroImage} ratio="4/3" sizes="(max-width: 480px) 112px, 144px" />
+          <ArticleImage
+            image={article.heroImage}
+            ratio="4/3"
+            sizes="(max-width: 480px) 112px, 144px"
+            format={article.format}
+            duration={article.videoDuration}
+          />
         </Link>
       </div>
       <div className="min-w-0 flex-1">
@@ -226,11 +283,17 @@ export function TopStories({
         {articles.map((a) => (
           <li key={a.id}>
             <Link href={localePath(a.href, lang)} className="group flex items-start gap-3">
-              <div className="w-[68px] shrink-0">
-                <ArticleImage image={a.heroImage} ratio="1/1" sizes="68px" />
+              <div className="w-[76px] shrink-0">
+                <ArticleImage
+                  image={a.heroImage}
+                  ratio="1/1"
+                  sizes="76px"
+                  format={a.format}
+                  duration={a.videoDuration}
+                />
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="line-clamp-3 font-display text-[15px] leading-[1.34] font-bold group-hover:text-[var(--dawn3)]">
+                <h3 className="line-clamp-3 font-display text-[1.0625rem] leading-[1.34] font-bold group-hover:text-[var(--dawn3)]">
                   {a.title}
                 </h3>
                 <div className="mt-1.5">
@@ -263,14 +326,40 @@ export function SectionStrip({
   href,
   articles,
   lang,
+  variant = 'lead',
 }: {
   title: string
   href: string
   articles: Card[]
   lang: Lang
+  /**
+   * `lead` is one picture story beside a headline list; `cards` is a row of
+   * equal picture cards. The home page alternates them, because ten strips in
+   * one shape read as the same block ten times and the eye stops separating
+   * the sections.
+   */
+  variant?: 'lead' | 'cards'
 }) {
   const [lead, ...rest] = articles
   if (!lead) return null
+
+  // Cards need a full row to look intended; with fewer the lead layout
+  // degrades more gracefully.
+  if (variant === 'cards' && articles.length >= 3) {
+    return (
+      <section>
+        <BlockTitle title={title} href={href} />
+        <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-5 md:grid-cols-3">
+          {articles.slice(0, 3).map((a, i) => (
+            // The third card would sit alone on a two-column phone row.
+            <div key={a.id} className={i === 2 ? 'max-md:hidden' : ''}>
+              <ArticleCard article={a} lang={lang} />
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   const secondary = rest.slice(0, 4)
 
@@ -297,6 +386,9 @@ export function SectionStrip({
               image={lead.heroImage}
               ratio="16/9"
               sizes="(max-width: 767px) 100vw, (max-width: 1023px) 46vw, 360px"
+              format={lead.format}
+              duration={lead.videoDuration}
+              label={title}
             />
             <h3 className="mt-2.5 line-clamp-3 font-display text-xl leading-[1.3] font-bold tracking-[-0.012em] group-hover:text-[var(--dawn3)]">
               {lead.title}
@@ -318,7 +410,7 @@ export function SectionStrip({
           {secondary.map((a) => (
             <li key={a.id}>
               <Link href={localePath(a.href, lang)} className="group">
-                <h3 className="line-clamp-2 font-display text-[15px] leading-[1.34] font-bold group-hover:text-[var(--dawn3)]">
+                <h3 className="line-clamp-2 font-display text-base leading-[1.36] font-bold group-hover:text-[var(--dawn3)]">
                   {a.title}
                 </h3>
                 <div className="mt-1.5">
@@ -358,7 +450,7 @@ export function EditorPicks({ articles, lang }: { articles: Card[]; lang: Lang }
               {i + 1}
             </span>
             <Link href={localePath(a.href, lang)} className="group min-w-0 flex-1">
-              <h3 className="line-clamp-3 font-display text-[15px] leading-snug font-bold group-hover:text-[var(--dawn3)]">
+              <h3 className="line-clamp-3 font-display text-base leading-snug font-bold group-hover:text-[var(--dawn3)]">
                 {a.title}
               </h3>
               <div className="mt-1">
@@ -461,5 +553,50 @@ export function CityPrompt({ lang }: { lang: Lang }) {
         चुनें <span aria-hidden>▸</span>
       </span>
     </Link>
+  )
+}
+
+/**
+ * राज्यवार खबरें — every state, the most-read ones first.
+ *
+ * The site holds 36 states and 725 districts and showed none of them on the
+ * front page; a reader from Bihar had no visible way in. The twelve priority
+ * states are chips, the rest sit behind one link, and each chip opens that
+ * state's district list.
+ */
+export function StateBlock({ states, lang }: { states: StateRef[]; lang: Lang }) {
+  if (states.length === 0) return null
+  const ordered = orderStates(states)
+  const top = ordered.slice(0, PRIORITY_STATE_COUNT)
+  const restCount = ordered.length - top.length
+
+  return (
+    <section>
+      <BlockTitle
+        eyebrow="अपने राज्य की खबरें"
+        title="राज्यवार खबरें"
+        href={localePath('/city', lang)}
+        more="सभी राज्य"
+      />
+      <ul className="grid grid-cols-2 gap-2 xs:grid-cols-3 md:grid-cols-4">
+        {top.map((s) => (
+          <li key={s.slug}>
+            <Link
+              href={`${localePath('/city', lang)}?state=${s.slug}`}
+              className="block rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-base font-medium transition-colors hover:border-[var(--dawn2)] hover:text-[var(--dawn3)]"
+            >
+              {lang === 'en' ? (s.name_en ?? s.name_hi) : (s.name_hi ?? s.name_en)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {restCount > 0 && (
+        <p className="mt-3 text-sm text-[var(--fg-soft)]">
+          <Link href={localePath('/city', lang)} className="hover:text-[var(--dawn3)] hover:underline">
+            और {restCount} राज्य व केंद्र शासित प्रदेश <span aria-hidden>▸</span>
+          </Link>
+        </p>
+      )}
+    </section>
   )
 }
