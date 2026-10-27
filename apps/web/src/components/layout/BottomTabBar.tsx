@@ -45,11 +45,11 @@ const ICONS = {
 } as const
 
 const TABS = [
-  { href: '/', icon: 'home', label: 'होम' },
+  { href: '/', icon: 'home', label: 'Home' },
   { href: '/rashifal', icon: 'sun', label: 'राशिफल' },
-  { href: '/short-news', icon: 'flash', label: 'शॉर्ट खबरें' },
-  { href: '/public-report', icon: 'report', label: 'पब्लिक रिपोर्ट' },
-  { href: '/profile', icon: 'user', label: 'प्रोफाइल' },
+  { href: '/short-news', icon: 'flash', label: 'Short News' },
+  { href: '/public-report', icon: 'report', label: 'Public Report' },
+  { href: '/profile', icon: 'user', label: 'Profile' },
 ] as const
 
 export function BottomTabBar({ lang }: { lang: Lang }) {

@@ -38,10 +38,12 @@ function PinIcon() {
   )
 }
 
+// English on both editions: these are English words, and written in
+// Devanagari (वीडियो, वेब स्टोरीज़) they read worse, not more Hindi.
 const FORMAT_NAV = [
-  { slug: 'video', hi: 'वीडियो', en: 'Video' },
-  { slug: 'photos', hi: 'फोटो', en: 'Photos' },
-  { slug: 'web-stories', hi: 'वेब स्टोरीज़', en: 'Web Stories' },
+  { slug: 'video', label: 'Video' },
+  { slug: 'photos', label: 'Photos' },
+  { slug: 'web-stories', label: 'Web Stories' },
 ]
 
 /**
@@ -110,7 +112,7 @@ export function Header({
               chip: this row has six things in it and no wrap, so SOMETHING has
               to give when a 360px phone cannot hold them all. The chip is the
               one that can -- it truncates. */}
-          <Link href={localePath('/', lang)} className="shrink-0" aria-label="Newsodaya — होम">
+          <Link href={localePath('/', lang)} className="shrink-0" aria-label="Newsodaya — Home">
             <Logo lang={lang} />
           </Link>
 
@@ -154,11 +156,11 @@ export function Header({
               <Link
                 href={localePath('/profile', lang)}
                 className="ml-1 flex items-center gap-2 rounded-full py-1 pr-2.5 pl-1 hover:bg-[var(--surface2)]"
-                aria-label="प्रोफाइल"
+                aria-label="Profile"
               >
                 <Avatar name={user.name} size={28} />
                 <span className="hidden text-sm font-medium sm:inline">
-                  {user.name.split(' ')[0] ?? 'प्रोफाइल'}
+                  {user.name.split(' ')[0] ?? 'Profile'}
                 </span>
               </Link>
             ) : (
@@ -167,7 +169,7 @@ export function Header({
                 size="sm"
                 className="ml-1 shrink-0 px-2.5 whitespace-nowrap sm:px-3"
               >
-                लॉगिन
+                Login
               </LinkButton>
             )}
           </div>
@@ -176,7 +178,7 @@ export function Header({
         <nav className="wrap" aria-label="सेक्शन">
           <NavRow
             homeHref={localePath('/', lang)}
-            homeLabel={lang === 'en' ? 'Home' : 'होम'}
+            homeLabel="Home"
             items={[
               ...topNav.map((s) => ({
                 slug: s.slug,
@@ -188,7 +190,7 @@ export function Header({
               ...FORMAT_NAV.map((f) => ({
                 slug: f.slug,
                 href: localePath(`/${f.slug}`, lang),
-                label: lang === 'en' ? f.en : f.hi,
+                label: f.label,
               })),
             ]}
           />

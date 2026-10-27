@@ -70,7 +70,7 @@ console.log(`\nUser journey — ${WEB}\n`)
 // --- anonymous browsing ----------------------------------------------------
 const home = await visit('/')
 check('a logged-out reader can read the home page', home.status === 200)
-check('header offers login when logged out', home.body.includes('लॉगिन'))
+check('header offers login when logged out', home.body.includes('Login'))
 
 const search = await visit('/search?q=%E0%A4%B8%E0%A4%B0%E0%A4%AF%E0%A5%82')
 check('search returns 200', search.status === 200, `got ${search.status}`)

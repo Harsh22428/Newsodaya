@@ -1,5 +1,6 @@
 import * as migration_20260818_201544_initial from './20260818_201544_initial';
 import * as migration_20261010_082959_ui_review_formats from './20261010_082959_ui_review_formats';
+import * as migration_20261028_120000_english_nav_labels from './20261028_120000_english_nav_labels';
 
 export const migrations = [
   {
@@ -11,5 +12,10 @@ export const migrations = [
     up: migration_20261010_082959_ui_review_formats.up,
     down: migration_20261010_082959_ui_review_formats.down,
     name: '20261010_082959_ui_review_formats'
+  },
+  {
+    up: migration_20261028_120000_english_nav_labels.up,
+    down: migration_20261028_120000_english_nav_labels.down,
+    name: '20261028_120000_english_nav_labels',
   },
 ];
