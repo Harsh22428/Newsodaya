@@ -9,7 +9,6 @@ import {
   getHomeFeed,
   getPublicReports,
   getQuizzes,
-  getRelated,
   getSectionFeed,
   getShortNews,
   getStates,
@@ -165,8 +164,6 @@ export default async function HomePage({
   const grid = rest.slice(4, 10)
   const more = rest.slice(10)
   const picks = articles.filter((a) => a.isEditorPick).slice(0, 5)
-  // One more cached read, and only when there is a lead to hang it on.
-  const leadRelated = lead ? await getRelated(lead.id) : []
   const today = istDateKey()
 
   const sectionName = (slug: string) =>
@@ -203,7 +200,7 @@ export default async function HomePage({
               goes back on top. */}
           {lead ? (
             <div className="grid gap-6 max-md:-order-1 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-              <LeadStory article={lead} lang={lang} related={leadRelated} />
+              <LeadStory article={lead} lang={lang} />
               <TopStories articles={topStories} lang={lang} />
             </div>
           ) : (

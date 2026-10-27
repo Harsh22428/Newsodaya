@@ -312,7 +312,7 @@ All four phases have a working implementation on branch `ui/review-implementatio
 ### Phase 0 and 1
 
 - Header: only the logo row and nav are sticky; the logo row slides out on a phone while scrolling down. Date line with the last-updated time. Devanagari logo with a rising-sun mark (provisional artwork).
-- Nav highlights the current section. Breaking news is shown once and sits after the lead on a phone. The lead carries up to three linked sub-headlines.
+- Nav highlights the current section. Breaking news is shown once and sits after the lead on a phone. (The lead's three linked sub-headlines were built, then removed on 28 October 2026.)
 - Home: one strip per nav section in alternating layouts, state-wise block, swipeable short news, video band, web-story row, photo strip, rates strip, election board, quiz.
 - Article: breadcrumb, photo under the standfirst, one compact control row, "मुख्य बातें", in-body "ये भी पढ़ें", follow buttons, next story, more from the section, desktop rail.
 - Section and city pages: pagination, a rail, and state chips on राज्य.

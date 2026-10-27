@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { ArticleCard as Card, BreakingLine } from '@newsodaya/types'
-import { ArticleImage, BlockTitle, Kicker } from '@/components/ui'
+import { ArticleImage, BlockTitle, ChevronBullet, Kicker } from '@/components/ui'
 import { localePath, type Lang } from '@/lib/i18n'
 import { timeAgo } from '@/lib/format'
 import { orderStates, PRIORITY_STATE_COUNT, type StateRef } from '@/lib/geo'
@@ -48,14 +48,12 @@ export function BreakingBox({
         {rows.map((item, i) => (
           <li
             key={item.id}
-            className={`flex items-baseline gap-2 px-3 py-2.5 ${i >= 3 ? 'max-md:hidden' : ''}`}
+            className={`flex gap-1.5 px-3 py-2.5 text-base leading-snug ${i >= 3 ? 'max-md:hidden' : ''}`}
           >
-            <span aria-hidden className="text-[10px] font-bold text-[var(--breaking)]">
-              ●
-            </span>
+            <ChevronBullet className="text-[var(--breaking)]" />
             <Link
               href={localePath(item.href, lang)}
-              className="line-clamp-2 flex-1 text-base leading-snug hover:text-[var(--breaking)] md:line-clamp-1"
+              className="line-clamp-2 flex-1 hover:text-[var(--breaking)] md:line-clamp-1"
             >
               {item.title}
             </Link>
@@ -75,20 +73,7 @@ export function BreakingBox({
  * before they have read a word, and putting it inline would add a fourth
  * horizontal band between the image and the headline.
  */
-export function LeadStory({
-  article,
-  lang,
-  related = [],
-}: {
-  article: Card
-  lang: Lang
-  /**
-   * Up to three more stories on the same subject, linked under the lead. A
-   * big story is never one story: the reader who cares wants the reaction
-   * and the explainer too, and the lead is where they are looking.
-   */
-  related?: Card[]
-}) {
+export function LeadStory({ article, lang }: { article: Card; lang: Lang }) {
   const section = article.section?.name_hi
 
   return (
@@ -151,21 +136,6 @@ export function LeadStory({
             {article.author.displayName}
           </span>
         </p>
-      )}
-      {related.length > 0 && (
-        <ul className="mt-3.5 space-y-2 border-t border-[var(--border)] pt-3">
-          {related.slice(0, 3).map((r) => (
-            <li key={r.id} className="flex gap-2 text-base leading-snug">
-              <span aria-hidden className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--dawn3)]" />
-              <Link
-                href={localePath(r.href, lang)}
-                className="font-semibold hover:text-[var(--dawn3)]"
-              >
-                {r.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
       )}
     </article>
   )

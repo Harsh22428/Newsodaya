@@ -359,6 +359,33 @@ export function Avatar({ src, name, size = 32 }: { src?: string | null; name: st
   )
 }
 
+// ---------------------------------------------------------- chevron bullet
+
+/**
+ * The arrow in front of headline lists (breaking box, short news), as ABP
+ * Live's lists use. Drawn, not a ▸ glyph, so it looks the same on every
+ * Android font. 1lh tall, so it centres on the first line of the parent's
+ * text however the item wraps; colour comes from `className`.
+ */
+export function ChevronBullet({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 14 20"
+      className={`h-[1lh] w-[0.85em] shrink-0 ${className}`}
+    >
+      <path
+        d="m5 6 4 4-4 4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 // --------------------------------------------------------------- empty state
 
 export function EmptyState({

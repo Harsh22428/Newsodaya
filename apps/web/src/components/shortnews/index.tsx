@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { ShortNewsItem } from '@newsodaya/types'
-import { ArticleImage, EditorialBadge } from '@/components/ui'
+import { ArticleImage, ChevronBullet, EditorialBadge } from '@/components/ui'
 import { formatDate, formatTime } from '@/lib/format'
 import { ShareRow } from '@/components/article/ShareRow'
 
@@ -183,20 +183,16 @@ export function ShortNewsRail({ items, href }: { items: ShortNewsItem[]; href: s
   )
 }
 
-/** The home-page teaser: last 5 flashes + "और भी ▸". */
+/** The home-page teaser: last 5 flashes, chevron-bulleted, + "और भी ▸". */
 export function ShortNewsPreview({ items }: { items: ShortNewsItem[] }) {
   if (!items.length) return null
   return (
     <ul className="divide-y divide-[var(--border)]">
       {items.slice(0, 5).map((f) => (
-        <li key={f.id} className="flex gap-3 py-3">
-          <time
-            dateTime={f.publishedAt}
-            className="shrink-0 text-sm font-semibold text-[var(--dawn3)] tabular-nums"
-          >
-            {formatTime(f.publishedAt)}
-          </time>
-          <p className="line-clamp-2 text-sm">
+        <li key={f.id} className="flex gap-1.5 py-3 text-sm">
+          {/* The clock time read as noise beside a two-line flash. */}
+          <ChevronBullet className="text-[var(--dawn3)]" />
+          <p className="line-clamp-2">
             {f.isEditorial && <EditorialBadge />} {f.text}
           </p>
         </li>

@@ -241,12 +241,14 @@
   .navrow::-webkit-scrollbar {
     display: none;
   }
+  /* 4px "you are here" bar: at 2px it was easy to miss. The extra 2px comes
+     out of padding-bottom, so the sticky nav is no taller. */
   .navrow a {
     flex: none;
-    padding: 10px 0;
+    padding: 10px 0 8px;
     color: var(--fg-soft);
     white-space: nowrap;
-    border-bottom: 2px solid transparent;
+    border-bottom: 4px solid transparent;
     transition:
       color 0.15s,
       border-color 0.15s;
@@ -257,7 +259,7 @@
   }
   @media (pointer: coarse) {
     .navrow a {
-      padding-block: 12px;
+      padding-block: 12px 10px;
     }
   }
   .navrow a[aria-current='page'] {
