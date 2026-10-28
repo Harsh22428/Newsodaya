@@ -231,6 +231,13 @@
   }
 
   /* ------------------------------------------------------------- nav ---- */
+  /* The section nav sits on a full-width band of night indigo, so it reads
+     as the front page's index rather than one more row of grey text -- the
+     way Aaj Tak and ABP set theirs. The dawn orange marks where you are. */
+  .navband {
+    background: var(--nav-bg);
+    color: var(--nav-fg);
+  }
   .navrow {
     display: flex;
     gap: 18px;
@@ -246,7 +253,8 @@
   .navrow a {
     flex: none;
     padding: 10px 0 8px;
-    color: var(--fg-soft);
+    color: var(--nav-fg-soft);
+    font-weight: 500;
     white-space: nowrap;
     border-bottom: 4px solid transparent;
     transition:
@@ -254,18 +262,50 @@
       border-color 0.15s;
   }
   .navrow a:hover {
-    color: var(--fg);
-    border-bottom-color: var(--border);
+    color: var(--nav-fg);
+    border-bottom-color: color-mix(in srgb, var(--nav-fg) 35%, transparent);
+  }
+  .navrow a:focus-visible {
+    outline: 2px solid var(--nav-accent);
+    outline-offset: -2px;
+    border-radius: 2px;
   }
   @media (pointer: coarse) {
     .navrow a {
       padding-block: 12px 10px;
     }
   }
+  /* The item whose hover panel is open. A tint of the active bar, so it reads
+     as "this one" without competing with "you are here". */
+  .navrow a[data-preview] {
+    color: var(--nav-fg);
+    border-bottom-color: color-mix(in srgb, var(--nav-accent) 55%, transparent);
+  }
   .navrow a[aria-current='page'] {
-    color: var(--fg);
-    font-weight: 600;
-    border-bottom-color: var(--dawn3);
+    color: var(--nav-fg);
+    font-weight: 700;
+    border-bottom-color: var(--nav-accent);
+  }
+
+  /* ------------------------------------------------- nav hover panel --- */
+  .navpreview {
+    box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.28);
+    animation: nd-drop 0.18s ease-out;
+  }
+  @keyframes nd-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .navpreview {
+      animation: none;
+    }
   }
 
   /* ----------------------------------------------------------- kicker --- */
@@ -643,7 +683,19 @@
   }
   .storylist a {
     display: block;
-    padding-block: 11px;
+    padding-block: 16px;
+  }
+
+  /* Devanagari vowel signs and anusvara (ि ी े ै ं) rise above the line box,
+     and a line-clamp's overflow:hidden sliced their tops off on every clamped
+     line on the site, serif and sans alike (शीतकालीन in मुख्य खबरें, पुलिस
+     and पदों in the breaking box). Top padding is inside the clip, so it
+     gives them room without revealing a hidden line; the matching negative
+     margin keeps the text where it was, so bullets and thumbnails beside it
+     stay aligned. An mt-* utility on the element still wins over the margin. */
+  [class*='line-clamp-'] {
+    padding-block-start: 0.2em;
+    margin-block-start: -0.2em;
   }
   .storylist > li:first-child a {
     padding-block-start: 0;

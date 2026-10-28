@@ -175,25 +175,28 @@ export function Header({
           </div>
         </div>
 
-        <nav className="wrap" aria-label="सेक्शन">
-          <NavRow
-            homeHref={localePath('/', lang)}
-            homeLabel="Home"
-            items={[
-              ...topNav.map((s) => ({
-                slug: s.slug,
-                href: localePath(`/${s.slug}`, lang),
-                label: lang === 'en' ? (s.name_en ?? s.name_hi) : s.name_hi,
-              })),
-              // The format hubs are not CMS sections -- they cut across all
-              // of them -- so they are appended here rather than seeded.
-              ...FORMAT_NAV.map((f) => ({
-                slug: f.slug,
-                href: localePath(`/${f.slug}`, lang),
-                label: f.label,
-              })),
-            ]}
-          />
+        <nav className="navband" aria-label="सेक्शन">
+          <div className="wrap">
+            <NavRow
+              homeHref={localePath('/', lang)}
+              homeLabel="Home"
+              lang={lang}
+              items={[
+                ...topNav.map((s) => ({
+                  slug: s.slug,
+                  href: localePath(`/${s.slug}`, lang),
+                  label: lang === 'en' ? (s.name_en ?? s.name_hi) : s.name_hi,
+                })),
+                // The format hubs are not CMS sections -- they cut across all
+                // of them -- so they are appended here rather than seeded.
+                ...FORMAT_NAV.map((f) => ({
+                  slug: f.slug,
+                  href: localePath(`/${f.slug}`, lang),
+                  label: f.label,
+                })),
+              ]}
+            />
+          </div>
         </nav>
       </header>
 

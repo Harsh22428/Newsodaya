@@ -57,6 +57,11 @@ export const semantic = {
     fgSoft: palette.textSoft,
     fgFaint: palette.textFaint,
     shadow: shadowLight,
+    /** Section nav band: night indigo with the dawn as its accent. */
+    navBg: palette.indigo,
+    navFg: palette.white,
+    navFgSoft: 'rgba(255,255,255,.78)',
+    navAccent: palette.dawn2,
   },
   dark: {
     bg: palette.ink,
@@ -67,6 +72,11 @@ export const semantic = {
     fgSoft: '#b6adbf',
     fgFaint: '#837a8e',
     shadow: shadowDark,
+    // Deeper than the dark surface, so the band still reads as a band.
+    navBg: '#17123a',
+    navFg: '#f3eee9',
+    navFgSoft: 'rgba(243,238,233,.72)',
+    navAccent: palette.dawn2,
   },
 } as const
 
