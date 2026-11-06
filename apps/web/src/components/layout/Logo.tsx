@@ -3,14 +3,8 @@ import type { Lang } from '@/lib/i18n'
 /**
  * The masthead lockup: a rising-sun mark and the wordmark.
  *
- * Hindi gets the Devanagari wordmark. Every established Hindi masthead leads
- * with its name in the script its readers read, and a Latin-only wordmark on
- * a Hindi front page is the first thing that says "not from here". English
- * keeps the Latin wordmark with the two-tone split.
- *
- * The Devanagari name is one colour on purpose: the natural split falls
- * inside a conjunct (ज़ + ो), and colouring half of one breaks the shaping.
- * The mark carries the brand colour instead.
+ * The wordmark is the Latin "Newsodaya" with the two-tone split on both the
+ * Hindi and the English site, so the name reads the same everywhere.
  *
  * The mark is the tagline drawn -- सच की पहली किरण, the first ray.
  */
@@ -38,25 +32,19 @@ export function LogoMark({ size = 26 }: { size?: number }) {
 }
 
 export function Logo({
-  lang,
   size = 'md',
 }: {
-  lang: Lang
+  /** Kept so call sites need not change; the wordmark is the same in both. */
+  lang?: Lang
   size?: 'md' | 'lg'
 }) {
   const text = size === 'lg' ? 'text-2xl' : 'text-[1.375rem] xs:text-2xl'
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
       <LogoMark size={size === 'lg' ? 28 : 26} />
-      {lang === 'en' ? (
-        <span className={`font-display font-bold tracking-[-0.02em] ${text}`}>
-          News<em className="not-italic text-[var(--dawn3)]">odaya</em>
-        </span>
-      ) : (
-        <span className={`font-display leading-none font-bold ${text}`} lang="hi">
-          न्यूज़ोदय
-        </span>
-      )}
+      <span className={`font-display font-bold tracking-[-0.02em] ${text}`} lang="en">
+        News<em className="not-italic text-[var(--dawn3)]">odaya</em>
+      </span>
     </span>
   )
 }

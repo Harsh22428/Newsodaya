@@ -72,6 +72,7 @@ export interface Config {
     'public-reports': PublicReport;
     'web-stories': WebStory;
     quizzes: Quiz;
+    cartoons: Cartoon;
     'abuse-reports': AbuseReport;
     media: Media;
     authors: Author;
@@ -99,6 +100,7 @@ export interface Config {
     'public-reports': PublicReportsSelect<false> | PublicReportsSelect<true>;
     'web-stories': WebStoriesSelect<false> | WebStoriesSelect<true>;
     quizzes: QuizzesSelect<false> | QuizzesSelect<true>;
+    cartoons: CartoonsSelect<false> | CartoonsSelect<true>;
     'abuse-reports': AbuseReportsSelect<false> | AbuseReportsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
@@ -665,6 +667,26 @@ export interface Quiz {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cartoons".
+ */
+export interface Cartoon {
+  id: number;
+  title: string;
+  image: number | Media;
+  /**
+   * Optional one-liner under the cartoon.
+   */
+  caption?: string | null;
+  /**
+   * The newest cartoon not dated in the future is the one shown.
+   */
+  date: string;
+  language: 'hi' | 'en';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "abuse-reports".
  */
 export interface AbuseReport {
@@ -896,6 +918,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'quizzes';
         value: number | Quiz;
+      } | null)
+    | ({
+        relationTo: 'cartoons';
+        value: number | Cartoon;
       } | null)
     | ({
         relationTo: 'abuse-reports';
@@ -1134,6 +1160,19 @@ export interface QuizzesSelect<T extends boolean = true> {
       };
   answerIndex?: T;
   explanation?: T;
+  date?: T;
+  language?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cartoons_select".
+ */
+export interface CartoonsSelect<T extends boolean = true> {
+  title?: T;
+  image?: T;
+  caption?: T;
   date?: T;
   language?: T;
   updatedAt?: T;

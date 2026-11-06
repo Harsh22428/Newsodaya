@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdmin, isEditorOrAbove, isStaff } from '../access'
 import { languageField, slugField } from '../fields/shared'
+import { revalidateCartoon } from '../hooks/revalidate'
 
 /**
  * वेब स्टोरी — a tap-through sequence of full-screen picture slides.
@@ -100,6 +101,44 @@ export const Quizzes: CollectionConfig = {
       required: true,
       index: true,
       admin: { position: 'sidebar', date: { pickerAppearance: 'dayOnly' } },
+    },
+    languageField,
+  ],
+}
+
+/**
+ * आज का कार्टून — one editorial cartoon a day, shown in the home page rail.
+ *
+ * The image goes through Media like any photo, so it gets the same EXIF strip
+ * and the same required credit: a cartoon drawn or generated in-house is
+ * credited "Newsodaya", and nothing lifted from another paper goes in.
+ */
+export const Cartoons: CollectionConfig = {
+  slug: 'cartoons',
+  labels: { singular: 'Cartoon', plural: 'कार्टून' },
+  admin: { useAsTitle: 'title', defaultColumns: ['title', 'date'], group: 'Content' },
+  access: { read: anyone, create: isStaff, update: isEditorOrAbove, delete: isAdmin },
+  defaultSort: '-date',
+  hooks: { afterChange: [revalidateCartoon] },
+  fields: [
+    { name: 'title', type: 'text', required: true, maxLength: 120 },
+    { name: 'image', type: 'upload', relationTo: 'media', required: true },
+    {
+      name: 'caption',
+      type: 'textarea',
+      maxLength: 200,
+      admin: { description: 'Optional one-liner under the cartoon.' },
+    },
+    {
+      name: 'date',
+      type: 'date',
+      required: true,
+      index: true,
+      admin: {
+        position: 'sidebar',
+        date: { pickerAppearance: 'dayOnly' },
+        description: 'The newest cartoon not dated in the future is the one shown.',
+      },
     },
     languageField,
   ],

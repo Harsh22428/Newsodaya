@@ -1,5 +1,7 @@
+import Image from 'next/image'
 import Link from 'next/link'
-import type { ArticleCard as Card, BreakingLine } from '@newsodaya/types'
+import type { ArticleCard as Card, BreakingLine, Cartoon } from '@newsodaya/types'
+import { ShareRow } from '@/components/article/ShareRow'
 import { ArticleImage, BlockTitle, ChevronBullet, Kicker } from '@/components/ui'
 import { localePath, type Lang } from '@/lib/i18n'
 import { timeAgo } from '@/lib/format'
@@ -11,15 +13,9 @@ import { orderStates, PRIORITY_STATE_COUNT, type StateRef } from '@/lib/geo'
  */
 
 /**
- * The red bordered box.
- *
- * It lists what is live and nothing else: up to six rows from tablet up,
- * three on a phone. It used to pad itself to six rows with dashes so the box
- * never changed height, but on a quiet day that was a red-bordered box of
- * dashes above the lead story, and on a phone six rows was most of the first
- * screen. The page is server-rendered, so a box that is three rows on this
- * request and five on the next does not shift anything the reader is looking
- * at. With nothing live it is not rendered.
+ * The red bordered box, as the body of the /breaking page that the ticker
+ * opens. Every row links to its published story. With nothing live it is not
+ * rendered.
  */
 export function BreakingBox({
   items,
@@ -30,33 +26,37 @@ export function BreakingBox({
   lang: Lang
   className?: string
 }) {
-  const rows = items.slice(0, 6)
-  if (rows.length === 0) return null
+  if (items.length === 0) return null
 
   return (
     <section className={`breakingbox ${className}`} aria-labelledby="breaking-heading">
       <header>
-        <h2 id="breaking-heading" className="flex items-center gap-2">
+        <h2 id="breaking-heading" className="flex items-center gap-2" lang="en">
           <span className="livedot" aria-hidden />
-          ब्रेकिंग न्यूज़
+          Breaking News
         </h2>
         {/* Count, not a bare bullet. It tells the reader whether the box is
             worth scanning before they scan it. */}
-        <span className="tabular text-xs opacity-90">{items.length} लाइव</span>
+        <span className="tabular text-xs opacity-90" lang="en">
+          {items.length} live
+        </span>
       </header>
       <ol>
-        {rows.map((item, i) => (
-          <li
-            key={item.id}
-            className={`flex gap-1.5 px-3 py-2.5 text-base leading-snug ${i >= 3 ? 'max-md:hidden' : ''}`}
-          >
+        {items.map((item) => (
+          <li key={item.id} className="flex gap-1.5 px-3 py-3 text-base leading-snug">
             <ChevronBullet className="text-[var(--breaking)]" />
             <Link
               href={localePath(item.href, lang)}
-              className="line-clamp-2 flex-1 hover:text-[var(--breaking)] md:line-clamp-1"
+              className="line-clamp-2 flex-1 hover:text-[var(--breaking)]"
             >
               {item.title}
             </Link>
+            <time
+              dateTime={item.publishedAt}
+              className="shrink-0 text-xs text-[var(--fg-faint)] tabular"
+            >
+              {timeAgo(item.publishedAt)}
+            </time>
           </li>
         ))}
       </ol>
@@ -567,6 +567,53 @@ export function StateBlock({ states, lang }: { states: StateRef[]; lang: Lang })
           </Link>
         </p>
       )}
+    </section>
+  )
+}
+
+/**
+ * आज का कार्टून, for the rail.
+ *
+ * The cartoon is shown whole at its own aspect ratio -- cropping one to fit a
+ * card slot cuts off the speech bubble, which is the joke. Width and height
+ * come from the upload, so the box reserves its height before the image loads.
+ */
+export function CartoonBox({ cartoon, siteUrl }: { cartoon: Cartoon; siteUrl: string }) {
+  const { image } = cartoon
+  return (
+    <section className="cartoonbox" aria-labelledby="cartoon-heading">
+      <header>
+        <h2 id="cartoon-heading">
+          आज का <span lang="en">AI</span> कार्टून
+        </h2>
+        <span className="text-xs opacity-80">{timeAgo(cartoon.date)}</span>
+      </header>
+      <figure className="p-3">
+        <Image
+          src={image.url}
+          alt={image.alt || cartoon.title}
+          width={image.width ?? 1080}
+          height={image.height ?? 1200}
+          sizes="(min-width: 1280px) 336px, (min-width: 1024px) 300px, 100vw"
+          className="h-auto w-full rounded-sm border border-[var(--border)]"
+          unoptimized={image.url.startsWith('/api/media/')}
+        />
+        <figcaption className="mt-2.5">
+          <b className="block font-display text-base leading-snug">{cartoon.title}</b>
+          {cartoon.caption && (
+            <span className="mt-0.5 block text-sm text-[var(--fg-soft)]">{cartoon.caption}</span>
+          )}
+          {image.credit && (
+            <span className="mt-1 block text-[11px] text-[var(--fg-faint)]">
+              कार्टून: {image.credit}
+            </span>
+          )}
+        </figcaption>
+      </figure>
+      <div className="border-t border-[var(--border)] px-3 py-2.5">
+        <span className="mb-2 block text-sm font-semibold">शेयर करें</span>
+        <ShareRow url={`${siteUrl}${image.url}`} title={cartoon.title} compact />
+      </div>
     </section>
   )
 }

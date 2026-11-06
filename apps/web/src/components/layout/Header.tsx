@@ -52,7 +52,7 @@ const FORMAT_NAV = [
  *   date line        scrolls away
  *   logo row         sticky  (slides out on a phone while scrolling down)
  *   section nav      sticky
- *   breaking ticker  scrolls away; not shown on home, which has the box
+ *   breaking ticker  scrolls away; opens the /breaking list
  *   trending chips   scrolls away
  *
  * All five used to sit inside one sticky element. Measured on a 412x839
@@ -202,7 +202,7 @@ export function Header({
 
       {/* Only rendered when there IS breaking news, so it does not occupy
           height on a quiet day. */}
-      {breaking.length > 0 && <BreakingTicker items={breaking} />}
+      {breaking.length > 0 && <BreakingTicker items={breaking} lang={lang} />}
 
       {config.trendingChips.length > 0 && (
         <div className="border-b border-[var(--border)] bg-[var(--surface)]">
@@ -212,7 +212,7 @@ export function Header({
                 aria-hidden
                 className="flex flex-none items-center pr-1 text-xs font-bold tracking-[var(--tracking-label)] text-[var(--fg-faint)] uppercase"
               >
-                ट्रेंडिंग
+                Trending
               </span>
               {config.trendingChips.map((t) => (
                 <Chip key={t.slug} href={localePath(`/tag/${t.slug}`, lang)}>

@@ -7,6 +7,7 @@ import type {
   Horoscope,
   PublicReport,
   Quiz,
+  Cartoon,
   ShortNewsItem,
   Weather,
   WebStory,
@@ -130,8 +131,8 @@ export const getAdsTxt = () =>
 
 // --------------------------------------------------------------------- feed
 
-export const getBreaking = (lang = 'hi') =>
-  soft<BreakingLine[]>(`/breaking${qs({ lang })}`, [], {
+export const getBreaking = (lang = 'hi', limit?: number) =>
+  soft<BreakingLine[]>(`/breaking${qs({ lang, limit })}`, [], {
     tags: ['breaking'],
     revalidate: 30,
   })
@@ -186,6 +187,13 @@ export const getWebStory = (slug: string) =>
 
 export const getQuizzes = (lang = 'hi', limit = 5) =>
   soft<Quiz[]>(`/quiz${qs({ lang, limit })}`, [], { tags: ['quiz'], revalidate: 600 })
+
+/** आज का कार्टून: the newest one, or null when none has been uploaded. */
+export const getCartoon = (lang = 'hi') =>
+  soft<Cartoon[]>(`/cartoons${qs({ lang, limit: 1 })}`, [], {
+    tags: ['cartoon'],
+    revalidate: 300,
+  }).then((list) => list[0] ?? null)
 
 /** Null when the city is unknown or the weather service is down. */
 export const getWeather = (citySlug: string) =>

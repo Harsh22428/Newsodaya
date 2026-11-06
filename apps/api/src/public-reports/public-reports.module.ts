@@ -12,7 +12,7 @@ import {
   Req,
 } from '@nestjs/common'
 import { Throttle } from '@nestjs/throttler'
-import { and, desc, eq, gt, isNull, lt, or, sql, type SQL } from 'drizzle-orm'
+import { and, asc, desc, eq, gt, inArray, isNull, lt, or, sql, type SQL } from 'drizzle-orm'
 import type { Request } from 'express'
 import {
   CreateAbuseReportBodySchema,
@@ -20,6 +20,7 @@ import {
   PublicReportQuerySchema,
   type CreateAbuseReportBody,
   type CreatePublicReportBody,
+  type ImageVariants,
 } from '@newsodaya/types'
 import {
   CacheFor,
@@ -32,7 +33,13 @@ import {
 } from '../common'
 import { DB, type Db } from '../database/database.module'
 import { appUser, auditLog, publicReportMetoo } from '../database/schema/app'
-import { abuseReports, cities, publicReports } from '../database/schema/payload'
+import {
+  abuseReports,
+  cities,
+  media,
+  publicReports,
+  publicReportsRels,
+} from '../database/schema/payload'
 
 /**
  * पब्लिक रिपोर्ट (PRD §6.5) -- the moat, and the reason this product is an
@@ -126,13 +133,62 @@ export class PublicReportsController {
       metooed = new Set(marks.map((m) => m.reportId))
     }
 
+    // Photos live in Payload's rels table (an upload hasMany). One query for
+    // the whole page, grouped by report, in the order the reporter added them.
+    const photos = new Map<number, ImageVariants[]>()
+    if (page.length) {
+      const pics = await this.db
+        .select({
+          reportId: publicReportsRels.parentId,
+          url: media.url,
+          altHi: media.altHi,
+          credit: media.credit,
+          width: media.width,
+          height: media.height,
+          w16x9: media.sizesW16x9Url,
+          w4x3: media.sizesW4x3Url,
+          w1x1: media.sizesW1x1Url,
+          card: media.sizesCardUrl,
+          thumb: media.sizesThumbUrl,
+        })
+        .from(publicReportsRels)
+        .innerJoin(media, eq(publicReportsRels.mediaId, media.id))
+        .where(
+          and(
+            eq(publicReportsRels.path, 'photos'),
+            inArray(
+              publicReportsRels.parentId,
+              page.map((p) => p.id),
+            ),
+          ),
+        )
+        .orderBy(asc(publicReportsRels.order))
+      for (const p of pics) {
+        if (!p.url || p.reportId == null) continue
+        const list = photos.get(p.reportId) ?? []
+        list.push({
+          url: p.url,
+          alt: p.altHi ?? '',
+          credit: p.credit ?? undefined,
+          width: p.width ? Number(p.width) : undefined,
+          height: p.height ? Number(p.height) : undefined,
+          w16x9: p.w16x9 ?? undefined,
+          w4x3: p.w4x3 ?? undefined,
+          w1x1: p.w1x1 ?? undefined,
+          card: p.card ?? undefined,
+          thumb: p.thumb ?? undefined,
+        })
+        photos.set(p.reportId, list)
+      }
+    }
+
     return {
       data: page.map((r) => ({
         id: r.id,
         title: r.title ?? '',
         description: r.description ?? '',
         category: r.category ?? 'other',
-        photos: [],
+        photos: photos.get(r.id) ?? [],
         city: r.cityId
           ? { id: r.cityId, slug: r.citySlug ?? '', name_hi: r.cityNameHi, name_en: r.cityNameEn }
           : null,

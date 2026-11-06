@@ -24,7 +24,7 @@ import {
   Pages,
   Redirects,
 } from './collections/Misc'
-import { Quizzes, WebStories } from './collections/Formats'
+import { Cartoons, Quizzes, WebStories } from './collections/Formats'
 import { SiteConfig } from './globals/SiteConfig'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -89,6 +89,7 @@ export default buildConfig({
     PublicReports,
     WebStories,
     Quizzes,
+    Cartoons,
     AbuseReports,
     Media,
     Authors,

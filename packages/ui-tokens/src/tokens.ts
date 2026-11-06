@@ -20,7 +20,7 @@ export const palette = {
 
   dawn1: '#f7c948', // first light
   dawn2: '#ef8a2b', // horizon
-  dawn3: '#c2410c', // deep sun -- primary action colour
+  dawn3: '#d61f26', // primary action colour -- the same red as `breaking`, so the site has one red
   indigo: '#2a2350', // night still on the page
 
   /** Semantic. Never used decoratively -- see design non-negotiable #5. */
@@ -57,11 +57,11 @@ export const semantic = {
     fgSoft: palette.textSoft,
     fgFaint: palette.textFaint,
     shadow: shadowLight,
-    /** Section nav band: night indigo with the dawn as its accent. */
-    navBg: palette.indigo,
+    /** Section nav band: royal blue with the dawn yellow as its accent. */
+    navBg: '#1e3a8a',
     navFg: palette.white,
-    navFgSoft: 'rgba(255,255,255,.78)',
-    navAccent: palette.dawn2,
+    navFgSoft: 'rgba(255,255,255,.86)',
+    navAccent: palette.dawn1,
   },
   dark: {
     bg: palette.ink,
@@ -72,11 +72,11 @@ export const semantic = {
     fgSoft: '#b6adbf',
     fgFaint: '#837a8e',
     shadow: shadowDark,
-    // Deeper than the dark surface, so the band still reads as a band.
-    navBg: '#17123a',
+    // Deeper than the light band, so it does not glare on a dark page.
+    navBg: '#172554',
     navFg: '#f3eee9',
-    navFgSoft: 'rgba(243,238,233,.72)',
-    navAccent: palette.dawn2,
+    navFgSoft: 'rgba(243,238,233,.8)',
+    navAccent: palette.dawn1,
   },
 } as const
 
@@ -152,8 +152,12 @@ export const space = {
 } as const
 
 export const layout = {
-  /** Content column max width, from --wrap in the design file. */
-  wrap: '1180px',
+  /**
+   * Content column max width. Was 1180px; on a 1920px monitor that left a
+   * third of the screen as empty paper, so the page now runs wider and the
+   * extra room goes to the main column (article text keeps its own measure).
+   */
+  wrap: '1440px',
   /** Breakpoints, matching the design file's media queries. */
   screens: {
     sm: '560px',

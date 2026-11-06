@@ -60,6 +60,11 @@ export const revalidatePublicReport: CollectionAfterChangeHook = async ({ doc, r
   return doc
 }
 
+export const revalidateCartoon: CollectionAfterChangeHook = async ({ doc, req }) => {
+  await purge(['cartoon'], req.payload.logger)
+  return doc
+}
+
 export const revalidateOnDelete: CollectionAfterDeleteHook = async ({ doc, req }) => {
   await purge(['feed:home', 'breaking', `article:${doc?.id}`], req.payload.logger)
   return doc

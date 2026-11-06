@@ -70,8 +70,10 @@ export class FeedController {
   @Public()
   @CacheFor(30, 300)
   @Get('breaking')
-  async breaking(@Query('lang') lang = 'hi') {
-    return this.feed.breaking(lang === 'en' ? 'en' : 'hi')
+  async breaking(@Query('lang') lang = 'hi', @Query('limit') limit?: string) {
+    // Six for the ticker; the /breaking list page asks for more.
+    const n = Math.min(Math.max(Number(limit) || 6, 1), 50)
+    return this.feed.breaking(lang === 'en' ? 'en' : 'hi', n)
   }
 }
 

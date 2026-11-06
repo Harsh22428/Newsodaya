@@ -89,47 +89,27 @@
   }
 
   /* ------------------------------------------------------ breaking box --- */
-  /* A full red box with six stacked rows stood 180px tall directly above the
-     lead story and simply out-shouted it -- and the same headline was already
-     rotating in the red ticker two rows up. It now reads as a masthead strip:
-     red only on the label rail, rows in two columns from md so it is three
-     rows deep instead of six. */
+  /* One even red border and a solid red label bar, one headline per row
+     across the full width of the main column. */
   .breakingbox {
-    border: 1px solid color-mix(in srgb, var(--breaking) 30%, var(--border));
-    border-left: 3px solid var(--breaking);
+    border: 1.5px solid var(--breaking);
     border-radius: var(--radius-md);
     overflow: hidden;
     background: var(--surface);
   }
   .breakingbox > header {
-    color: var(--breaking);
+    background: var(--breaking);
+    color: var(--white);
     font-size: var(--text-xs);
     font-weight: 700;
     letter-spacing: var(--tracking-label);
-    padding: 8px 12px 6px;
+    padding: 7px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--border);
   }
   .breakingbox li {
     border-bottom: 1px solid var(--border);
-  }
-  /* In two columns the last row of each column is a bottom edge, so the
-     divider has to come off both -- not just the final <li>. */
-  @media (min-width: 768px) {
-    .breakingbox ol {
-      columns: 2;
-      column-gap: 0;
-    }
-    .breakingbox li {
-      break-inside: avoid;
-    }
-    /* Tuck the last rule of each column under the box edge rather than
-       working out which rows end a column: the count is no longer six. */
-    .breakingbox ol {
-      margin-bottom: -1px;
-    }
   }
   .breakingbox li:last-child {
     border-bottom: 0;
@@ -138,6 +118,29 @@
      is the target the eye is already on. */
   .breakingbox li:hover {
     background: color-mix(in srgb, var(--breaking) 5%, transparent);
+  }
+
+  /* ------------------------------------------------------- cartoon box --- */
+  /* Same shape as the breaking box, in the nav band's blue: red stays
+     reserved for what is live. */
+  .cartoonbox {
+    border: 1.5px solid var(--nav-bg);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .cartoonbox > header {
+    background: var(--nav-bg);
+    color: var(--nav-fg);
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cartoonbox > header h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
   }
 
   /* The "live" dot. Motion is the only honest way to say "this is now" -- a
@@ -231,9 +234,10 @@
   }
 
   /* ------------------------------------------------------------- nav ---- */
-  /* The section nav sits on a full-width band of night indigo, so it reads
-     as the front page's index rather than one more row of grey text -- the
-     way Aaj Tak and ABP set theirs. The dawn orange marks where you are. */
+  /* The section nav sits on a full-width royal-blue band, so it reads as the
+     front page's index rather than one more row of grey text -- the way Aaj
+     Tak and ABP set theirs. The dawn yellow marks where you are; orange was
+     too close to the blue in value to stand out on it. */
   .navband {
     background: var(--nav-bg);
     color: var(--nav-fg);
