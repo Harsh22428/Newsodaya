@@ -1,6 +1,6 @@
 param(
   [Parameter(Mandatory = $true)][string]$ImageTag,
-  [ValidateSet('initialize','migrate','verify')][string]$Mode='migrate'
+  [ValidateSet('initialize','migrate','verify','geo')][string]$Mode='migrate'
 )
 $ErrorActionPreference = 'Stop'
 $subscription = 'd7ab52b4-ea38-41ad-962a-15402f929095'
@@ -22,6 +22,10 @@ $privateValues = @{
   PAYLOAD_SECRET=(Read-Secret $secrets.payload)
 }
 $command = @('node','infra/azure/migrate.mjs')
+if ($Mode -eq 'geo') {
+  $privateValues.Remove('DATABASE_URL')
+  $command=@('node','apps/cms/node_modules/tsx/dist/cli.mjs','apps/cms/src/seed/geo.ts')
+}
 if ($Mode -eq 'verify') {
   $privateValues = @{ SEED_ADMIN_PASSWORD=(Read-Secret $secrets.adminPassword) }
   $command=@('node','--input-type=module','-e',(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'verify-live.mjs') -Raw))

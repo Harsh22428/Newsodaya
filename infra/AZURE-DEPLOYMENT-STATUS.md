@@ -1,6 +1,6 @@
 # Azure pilot deployment
 
-Deployed 10 November 2026 (Asia/Calcutta). Live functional smoke tests passed; the complete automatic deployment workflow is undergoing its final verification run.
+Deployed 10 November 2026 (Asia/Calcutta). Live functional smoke tests and the full automatic build, migration, deployment, and HTTPS verification workflow passed.
 
 ## Live applications
 
@@ -29,13 +29,13 @@ Private repository Harsh22428/Newsodaya. Deployment branch: deployment/azure-pil
 
 Builds four SHA-tagged images, tests startup for all three applications, runs migrations once, updates API/CMS/web, and checks HTTPS endpoints. OIDC trust uses GitHub's actual repository-ID-based subject restricted to this branch. Custom deployment permissions apply only to the three apps and recurring job; registry push and environment read access have separate scopes. No resource-group Contributor or role-administration access was granted.
 
-Last manually verified application image: 7af64b5daf4d3f55a2639965dbf48570cf29b103. Retain known-good image tags for compatible application rollbacks. Reverting an image does not revert database migrations.
+Verified automatically deployed application image: 82271aec3b4fc4d5c922ffce08fa20441d49b2c4. Successful workflow: https://github.com/Harsh22428/Newsodaya/actions/runs/42696703769. Retain known-good image tags for compatible application rollbacks. Reverting an image does not revert database migrations.
 
 ## Validation and limitations
 
 Passed: CMS/web lint and typechecks; API build and 27 tests; all Linux image builds; application startup checks; recurring migration job; live database readiness, seeded taxonomy, admin authentication, private Blob upload and anonymous image delivery, deletion of test media, website HTML, health, and ads.txt.
 
-Database initialized fresh with taxonomy, policy drafts, site configuration, and generated admin. Local articles/media were not copied. Email delivery is not configured. Scheduled/background work requires a separately tested design with scale-to-zero. Custom domain connection is deferred as requested.
+Database initialized fresh with taxonomy, 36 states, 725 districts, 725 cities, policy drafts, site configuration, and generated admin. Public state lookup and city search passed. Local articles/media were not copied. Email delivery is not configured. Scheduled/background work requires a separately tested design with scale-to-zero. Custom domain connection is deferred as requested.
 
 ## Admin access
 
