@@ -5,10 +5,18 @@ ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
 WORKDIR /workspace
 RUN npm install --global pnpm@11.22.0
-COPY . .
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/api/package.json ./apps/api/package.json
+COPY apps/cms/package.json ./apps/cms/package.json
+COPY apps/web/package.json ./apps/web/package.json
+COPY packages/api-client/package.json ./packages/api-client/package.json
+COPY packages/config/package.json ./packages/config/package.json
+COPY packages/types/package.json ./packages/types/package.json
+COPY packages/ui-tokens/package.json ./packages/ui-tokens/package.json
 RUN --mount=type=cache,id=newsodaya-pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --filter '!@newsodaya/mobile' --store-dir=/pnpm/store
-RUN pnpm --filter @newsodaya/types build
+COPY . .
+RUN pnpm --filter @newsodaya/types build && pnpm --filter @newsodaya/ui-tokens build
 
 FROM dependencies AS web-build
 # Public values only. Never pass private credentials as Docker build args.
