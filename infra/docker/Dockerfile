@@ -28,6 +28,7 @@ ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
     NEXT_PUBLIC_MEDIA_HOST=$NEXT_PUBLIC_MEDIA_HOST \
     MEDIA_ORIGIN=$MEDIA_ORIGIN \
+    API_INTERNAL_URL=http://127.0.0.1:9/v1 \
     NEXT_TELEMETRY_DISABLED=1
 RUN test -n "$NEXT_PUBLIC_SITE_URL" && test -n "$NEXT_PUBLIC_API_URL" && test -n "$MEDIA_ORIGIN"
 RUN pnpm --filter @newsodaya/web build
@@ -73,4 +74,4 @@ CMD ["node", "dist/main.js"]
 FROM dependencies AS migrations
 ENV NODE_ENV=production PAYLOAD_PUSH=false
 USER node
-CMD ["pnpm", "--filter", "@newsodaya/cms", "db:migrate"]
+CMD ["node", "infra/azure/migrate.mjs"]
