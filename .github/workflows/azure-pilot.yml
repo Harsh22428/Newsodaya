@@ -1,0 +1,96 @@
+name: Azure pilot
+
+on:
+  push:
+    branches: [deployment/azure-pilot]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azure-pilot
+  cancel-in-progress: false
+
+env:
+  REGISTRY: newsodaya929095.azurecr.io
+  RESOURCE_GROUP: rg-newsodaya-pilot
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [web, cms, api, migrations]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: azure/login@8216e11d8cd9b42fe925c852af8e76311ff067ac
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - run: az acr login --name newsodaya929095
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8
+        with:
+          context: .
+          file: infra/docker/Dockerfile
+          target: ${{ matrix.target }}
+          push: true
+          tags: ${{ env.REGISTRY }}/newsodaya-${{ matrix.target }}:${{ github.sha }}
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=https://newsodaya-web.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io
+            NEXT_PUBLIC_API_URL=https://newsodaya-api.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io/v1
+            MEDIA_ORIGIN=https://newsodaya-cms.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io
+          cache-from: type=gha,scope=${{ matrix.target }}
+          cache-to: type=gha,mode=min,scope=${{ matrix.target }}
+
+  deploy:
+    if: vars.PILOT_DEPLOY_ENABLED == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: azure/login@8216e11d8cd9b42fe925c852af8e76311ff067ac
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Migrate once before deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          az containerapp job update -g "$RESOURCE_GROUP" -n newsodaya-migrate --image "$REGISTRY/newsodaya-migrations:$GITHUB_SHA" --output none
+          execution=$(az containerapp job start -g "$RESOURCE_GROUP" -n newsodaya-migrate --query name -o tsv)
+          for attempt in $(seq 1 90); do
+            status=$(az containerapp job execution show -g "$RESOURCE_GROUP" -n newsodaya-migrate --job-execution-name "$execution" --query properties.status -o tsv)
+            case "$status" in
+              Succeeded) exit 0 ;;
+              Failed|Stopped|Degraded) echo "Migration job ended: $status"; exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo 'Migration job timed out'; exit 1
+      - name: Deploy API, CMS, then website
+        shell: bash
+        run: |
+          set -euo pipefail
+          for service in api cms web; do
+            az containerapp update -g "$RESOURCE_GROUP" -n "newsodaya-$service" --image "$REGISTRY/newsodaya-$service:$GITHUB_SHA" --output none
+          done
+      - name: Verify public health endpoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --retry 8 --retry-all-errors --retry-delay 10 --max-time 120 https://newsodaya-api.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io/v1/health/ready
+          curl --fail --retry 8 --retry-all-errors --retry-delay 10 --max-time 120 https://newsodaya-cms.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io/health
+          curl --fail --retry 8 --retry-all-errors --retry-delay 10 --max-time 120 https://newsodaya-web.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io/api/health

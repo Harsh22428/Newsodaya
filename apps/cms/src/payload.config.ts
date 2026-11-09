@@ -4,6 +4,7 @@ import { buildConfig } from 'payload'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
+import { azureStorage } from '@payloadcms/storage-azure'
 import sharp from 'sharp'
 
 import { CmsUsers } from './collections/CmsUsers'
@@ -38,23 +39,34 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
  * Cloudflare R2, AWS S3, or GCS's S3 interoperability endpoint, so the
  * deployment target stays an open question (see docs/adr).
  */
-const storagePlugins = process.env.S3_BUCKET
+const storagePlugins = process.env.AZURE_STORAGE_CONNECTION_STRING
   ? [
-      s3Storage({
+      azureStorage({
+        // Keep Payload access checks and proxy downloads from the private bucket.
         collections: { media: { prefix: 'media' } },
-        bucket: process.env.S3_BUCKET,
-        config: {
-          region: process.env.S3_REGION ?? 'auto',
-          endpoint: process.env.S3_ENDPOINT,
-          forcePathStyle: true,
-          credentials: {
-            accessKeyId: process.env.S3_ACCESS_KEY_ID ?? '',
-            secretAccessKey: process.env.S3_SECRET_ACCESS_KEY ?? '',
-          },
-        },
+        connectionString: process.env.AZURE_STORAGE_CONNECTION_STRING,
+        containerName: process.env.AZURE_STORAGE_CONTAINER ?? 'media',
+        baseURL: process.env.AZURE_STORAGE_BASE_URL ?? '',
+        allowContainerCreate: false,
       }),
     ]
-  : []
+  : process.env.S3_BUCKET
+    ? [
+        s3Storage({
+          collections: { media: { prefix: 'media' } },
+          bucket: process.env.S3_BUCKET,
+          config: {
+            region: process.env.S3_REGION ?? 'auto',
+            endpoint: process.env.S3_ENDPOINT,
+            forcePathStyle: true,
+            credentials: {
+              accessKeyId: process.env.S3_ACCESS_KEY_ID ?? '',
+              secretAccessKey: process.env.S3_SECRET_ACCESS_KEY ?? '',
+            },
+          },
+        }),
+      ]
+    : []
 
 export default buildConfig({
   serverURL: process.env.PAYLOAD_PUBLIC_SERVER_URL ?? 'http://localhost:3001',
@@ -111,7 +123,7 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET ?? '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URI ?? '' },
+    pool: { connectionString: process.env.DATABASE_URI ?? '', max: 5 },
     // Payload owns this schema and nothing else. NestJS owns `app`, migrated
     // separately by Drizzle -- see infra/docker/initdb/01-schemas.sql.
     schemaName: 'payload',

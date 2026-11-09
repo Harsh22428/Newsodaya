@@ -12,6 +12,7 @@ out/
 coverage/
 
 # env & secrets
+.azure-deploy/
 .env
 .env.*
 !.env.example
