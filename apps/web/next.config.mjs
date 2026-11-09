@@ -17,6 +17,9 @@ export default {
   },
   output: 'standalone',
   outputFileTracingRoot: monorepoRoot,
+  outputFileTracingIncludes: {
+    '/*': ['../../node_modules/.pnpm/@swc+helpers@*/node_modules/@swc/helpers/**/*'],
+  },
   transpilePackages: ['@newsodaya/ui-tokens'],
   images: {
     // Discover wants >=1200px wide; these are the widths the layout actually

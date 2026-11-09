@@ -49,6 +49,26 @@ jobs:
             MEDIA_ORIGIN=https://newsodaya-cms.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io
           cache-from: type=gha,scope=${{ matrix.target }}
           cache-to: type=gha,mode=min,scope=${{ matrix.target }}
+      - name: Verify container process startup
+        if: matrix.target != 'migrations'
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          image="$REGISTRY/newsodaya-$TARGET:$GITHUB_SHA"
+          path=/api/health
+          if [ "$TARGET" = cms ]; then path=/health; fi
+          if [ "$TARGET" = api ]; then path=/v1/health; fi
+          docker pull "$image"
+          trap 'docker logs image-smoke; docker rm -f image-smoke' EXIT
+          docker run -d --name image-smoke -p 127.0.0.1:8080:8080 \
+            -e PORT=8080 -e HOSTNAME=0.0.0.0 \
+            -e DATABASE_URL=postgres://smoke:smoke@127.0.0.1:9/smoke \
+            -e JWT_ACCESS_SECRET=container-smoke-access-placeholder \
+            -e JWT_REFRESH_SECRET=container-smoke-refresh-placeholder \
+            -e PAYLOAD_SECRET=container-smoke-payload-placeholder "$image"
+          curl --fail --retry 12 --retry-all-errors --retry-delay 5 --max-time 10 "http://127.0.0.1:8080$path"
 
   deploy:
     if: vars.PILOT_DEPLOY_ENABLED == 'true'
