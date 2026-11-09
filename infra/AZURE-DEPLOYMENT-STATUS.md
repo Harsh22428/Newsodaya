@@ -1,32 +1,54 @@
-# Azure deployment status
+# Azure pilot deployment
 
-Deployment is not live. Account selection is on hold at the user's request.
+Deployed 10 November 2026 (Asia/Calcutta). Live functional smoke tests passed; the complete automatic deployment workflow is undergoing its final verification run.
 
-## Prepared locally
+## Live applications
 
-- Budget-first architecture: docs/AZURE-DEPLOYMENT-PLAN.md.
-- Container build targets for website, CMS, API, and migration jobs: infra/docker/Dockerfile.
-- Docker context exclusions for environment files, local media, credentials, and local builds.
+| Application | Address                                                                         |
+| ----------- | ------------------------------------------------------------------------------- |
+| Website     | https://newsodaya-web.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io       |
+| Admin CMS   | https://newsodaya-cms.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io/admin |
+| API         | https://newsodaya-api.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io/v1    |
 
-## Validation still required
+Azure account: sharma980446@gmail.com, Azure for Students, subscription ending 929095. Resource group: rg-newsodaya-pilot. Region: East Asia, allowed by subscription policy and supporting B1ms. The allowed India South Central database capability response did not list B1ms.
 
-Docker Desktop's Linux engine was unavailable during preparation. These images have not been built or run yet. Build each target and smoke-test it before provisioning.
+## Resources and spending
 
-Example, from repository root, after selecting the eventual public service URLs:
+- Consumption-only environment newsodaya-pilot-env; no paid log-ingestion workspace configured.
+- Three apps, minimum replicas 0 and maximum 1 each. Web/API: 0.25 vCPU and 0.5 GiB. CMS: 0.5 vCPU and 1 GiB.
+- PostgreSQL 16 newsodaya-pg-929095: B1ms, 32 GB, no HA, seven-day backups, storage autogrow disabled. Separate CMS/API roles and schemas; pools bounded to five connections per app instance.
+- TLS database endpoint, firewall limited to app outbound IP 20.255.135.115. Reconcile exact addresses if Azure changes egress. Temporary initializer IP removed.
+- Standard ACR newsodaya929095 with separate runtime-pull and GitHub-push identities.
+- LRS storage newsodayamedia929095, private media container, account anonymous Blob access disabled. Editorial images are delivered through Payload's access checks.
+- Recurring job newsodaya-migrate. One-time database-owner bootstrap job deleted after success.
+- Students spending limit is On. Monitor actual credit balance, benefit expiry, and billed usage in Cost Management; these settings do not guarantee a fixed monthly bill or a full year within $100.
+
+## GitHub deployment
+
+Private repository Harsh22428/Newsodaya. Deployment branch: deployment/azure-pilot. Main was not changed. Workflow: .github/workflows/azure-pilot.yml. PILOT_DEPLOY_ENABLED is true after initial verification.
+
+Builds four SHA-tagged images, tests startup for all three applications, runs migrations once, updates API/CMS/web, and checks HTTPS endpoints. OIDC trust uses GitHub's actual repository-ID-based subject restricted to this branch. Custom deployment permissions apply only to the three apps and recurring job; registry push and environment read access have separate scopes. No resource-group Contributor or role-administration access was granted.
+
+Last manually verified application image: 7af64b5daf4d3f55a2639965dbf48570cf29b103. Retain known-good image tags for compatible application rollbacks. Reverting an image does not revert database migrations.
+
+## Validation and limitations
+
+Passed: CMS/web lint and typechecks; API build and 27 tests; all Linux image builds; application startup checks; recurring migration job; live database readiness, seeded taxonomy, admin authentication, private Blob upload and anonymous image delivery, deletion of test media, website HTML, health, and ads.txt.
+
+Database initialized fresh with taxonomy, policy drafts, site configuration, and generated admin. Local articles/media were not copied. Email delivery is not configured. Scheduled/background work requires a separately tested design with scale-to-zero. Custom domain connection is deferred as requested.
+
+## Admin access
+
+Email: admin@newsodaya.com. Development default password is not used. Display the generated password locally as the Windows user who deployed:
 
 ```powershell
-docker build -f infra/docker/Dockerfile --target web --build-arg NEXT_PUBLIC_SITE_URL=https://WEB-HOST --build-arg NEXT_PUBLIC_API_URL=https://API-HOST/v1 --build-arg MEDIA_ORIGIN=https://CMS-HOST -t newsodaya-web:local .
-docker build -f infra/docker/Dockerfile --target cms -t newsodaya-cms:local .
-docker build -f infra/docker/Dockerfile --target api -t newsodaya-api:local .
-docker build -f infra/docker/Dockerfile --target migrations -t newsodaya-migrations:local .
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File infra/azure/show-admin-login.ps1
 ```
 
-## Resume requirements
+Credentials are DPAPI-encrypted under .azure-deploy and excluded from Git/Docker. Back them up in a password manager; these encrypted files are tied to the Windows user. Never upload decrypted contents.
 
-1. User selects the intended Azure account. Do not log in, switch subscriptions, or provision using the currently cached account.
-2. Verify the intended subscription's free-service meters, expiry, regional quotas, and cost estimate.
-3. Authenticate GitHub CLI for Harsh22428/Newsodaya when workflow configuration is needed. No GitHub authentication was available at preparation time.
-4. Finish Blob storage integration, production env validation, bounded CMS DB pool, health probes, API migration env handling, and secure production database bootstrap.
-5. Build/test containers, prepare infrastructure and OIDC workflow, provision, migrate, deploy, and verify live endpoints.
+Repeat functional checks:
 
-No Azure login, resource creation, DNS changes, or GitHub push was performed. A read-only CLI check observed an existing cached Azure for Students session, which has not been selected as the deployment account.
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File infra/azure/verify-live.ps1
+```
