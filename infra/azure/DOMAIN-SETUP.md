@@ -54,3 +54,9 @@ The custom domain does not change replica CPU/memory allocations, database confi
 Check DNS, the four certificate states, SNI hostname bindings, HTTPS without bypassing certificate validation, www-to-apex redirection, API database readiness, admin login, image delivery, cache invalidation, and the workflow's custom-domain health checks. The existing verify-live.ps1 helper uses these custom origins.
 
 Keep Azure-generated hostnames as infrastructure endpoints. Hostinger remains the registrar/DNS provider; no domain transfer or nameserver migration was required.
+
+### Completed release
+
+Verified on 11 November 2026: all four managed certificates succeeded and all four hostname bindings use SniEnabled. GitHub Actions run [42901164398](https://github.com/Harsh22428/Newsodaya/actions/runs/42901164398) successfully built, migrated, deployed, and checked release `e2b0eb0ba9d1eb50540911551a738965242d452e`.
+
+Post-release checks passed for API database readiness, administrator authentication, private Blob upload/read/delete, website health, and ads.txt. HTTP redirects to HTTPS. The www redirect returns 308 and preserves paths and query strings. The sitemap uses newsodaya.com and contains no Azure-generated hostname. The admin login page returns HTTP 200. Existing administrator credentials remain unchanged.

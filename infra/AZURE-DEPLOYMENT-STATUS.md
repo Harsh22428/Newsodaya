@@ -6,9 +6,9 @@ Deployed 10 November 2026 (Asia/Calcutta). Live functional smoke tests and the f
 
 | Application | Address                                                                         |
 | ----------- | ------------------------------------------------------------------------------- |
-| Website     | https://newsodaya-web.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io       |
-| Admin CMS   | https://newsodaya-cms.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io/admin |
-| API         | https://newsodaya-api.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io/v1    |
+| Website     | https://newsodaya.com       |
+| Admin CMS   | https://cms.newsodaya.com/admin |
+| API         | https://api.newsodaya.com/v1    |
 
 Azure account: sharma980446@gmail.com, Azure for Students, subscription ending 929095. Resource group: rg-newsodaya-pilot. Region: East Asia, allowed by subscription policy and supporting B1ms. The allowed India South Central database capability response did not list B1ms.
 
@@ -29,13 +29,13 @@ Private repository Harsh22428/Newsodaya. Deployment branch: deployment/azure-pil
 
 Builds four SHA-tagged images, tests startup for all three applications, runs migrations once, updates API/CMS/web, and checks HTTPS endpoints. OIDC trust uses GitHub's actual repository-ID-based subject restricted to this branch. Custom deployment permissions apply only to the three apps and recurring job; registry push and environment read access have separate scopes. No resource-group Contributor or role-administration access was granted.
 
-Verified automatically deployed application image: 82271aec3b4fc4d5c922ffce08fa20441d49b2c4. Successful workflow: https://github.com/Harsh22428/Newsodaya/actions/runs/42696703769. Retain known-good image tags for compatible application rollbacks. Reverting an image does not revert database migrations.
+Verified automatically deployed application image: e2b0eb0ba9d1eb50540911551a738965242d452e. Successful workflow: https://github.com/Harsh22428/Newsodaya/actions/runs/42901164398. Retain known-good image tags for compatible application rollbacks. Reverting an image does not revert database migrations.
 
 ## Validation and limitations
 
 Passed: CMS/web lint and typechecks; API build and 27 tests; all Linux image builds; application startup checks; recurring migration job; live database readiness, seeded taxonomy, admin authentication, private Blob upload and anonymous image delivery, deletion of test media, website HTML, health, and ads.txt.
 
-Database initialized fresh with taxonomy, 36 states, 725 districts, 725 cities, policy drafts, site configuration, and generated admin. Public state lookup and city search passed. Local articles/media were not copied. On 10 November 2026, the user explicitly requested the existing demo seed on this pilot: it added 33 articles with sample photos, 6 short-news items, 8 public reports, 12 Hindi horoscopes, 3 quizzes, one web story, and one cartoon. Images use private Blob Storage, content caches were refreshed, and the one-time seed job was removed. This is sample content for testing. Email delivery is not configured. Scheduled/background work requires a separately tested design with scale-to-zero. Custom domain connection is deferred as requested.
+Database initialized fresh with taxonomy, 36 states, 725 districts, 725 cities, policy drafts, site configuration, and generated admin. Public state lookup and city search passed. Local articles/media were not copied. On 10 November 2026, the user explicitly requested the existing demo seed on this pilot: it added 33 articles with sample photos, 6 short-news items, 8 public reports, 12 Hindi horoscopes, 3 quizzes, one web story, and one cartoon. Images use private Blob Storage, content caches were refreshed, and the one-time seed job was removed. This is sample content for testing. Email delivery is not configured. Scheduled/background work requires a separately tested design with scale-to-zero. Custom domains were connected on 11 November 2026 through Hostinger DNS and Azure managed HTTPS certificates. See [domain setup](azure/DOMAIN-SETUP.md).
 
 ## Admin access
 
