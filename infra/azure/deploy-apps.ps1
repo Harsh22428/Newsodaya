@@ -12,9 +12,9 @@ $resourceRoot = "/subscriptions/$subscription/resourceGroups/rg-newsodaya-pilot"
 $environmentId = "$resourceRoot/providers/Microsoft.App/managedEnvironments/newsodaya-pilot-env"
 $pullIdentity = "$resourceRoot/providers/Microsoft.ManagedIdentity/userAssignedIdentities/newsodaya-runtime-pull"
 $domain = 'greenisland-f5fc4a1f.eastasia.azurecontainerapps.io'
-$site = "https://newsodaya-web.$domain"
-$cms = "https://newsodaya-cms.$domain"
-$api = "https://newsodaya-api.$domain/v1"
+$site = 'https://newsodaya.com'
+$cms = 'https://cms.newsodaya.com'
+$api = 'https://api.newsodaya.com/v1'
 $databaseHost = 'newsodaya-pg-929095.postgres.database.azure.com'
 $blobConnection = az.cmd storage account show-connection-string -g rg-newsodaya-pilot -n newsodayamedia929095 --query connectionString -o tsv
 if ($LASTEXITCODE -ne 0) { throw 'Unable to read storage connection.' }
@@ -29,7 +29,7 @@ foreach ($service in @('api', 'cms', 'web')) {
     'api' {
       $port = 8080; $healthPath = '/v1/health'; $readinessPath = '/v1/health/ready'
       $privateValues = @{ DATABASE_URL=$apiDb; JWT_ACCESS_SECRET=(Read-Secret $secrets.jwtAccess); JWT_REFRESH_SECRET=(Read-Secret $secrets.jwtRefresh) }
-      $publicValues.PORT='8080'; $publicValues.CORS_ORIGINS="$site,$cms"; $publicValues.PAYLOAD_URL=$cms
+      $publicValues.PORT='8080'; $publicValues.CORS_ORIGINS="$site,https://www.newsodaya.com,$cms"; $publicValues.PAYLOAD_URL=$cms
     }
     'cms' {
       $port = 3001; $healthPath = '/health'; $readinessPath = '/health'; $cpu = 0.5; $memory = '1Gi'
@@ -74,6 +74,12 @@ foreach ($service in @('api', 'cms', 'web')) {
         scale=@{ minReplicas=0; maxReplicas=1; rules=@(@{ name='http'; http=@{ metadata=@{ concurrentRequests='10' } } }) }
       }
     }
+  }
+  # Preserve managed-certificate hostname bindings on a full redeployment.
+  $existingApp = az.cmd containerapp show -g rg-newsodaya-pilot -n "newsodaya-$service" -o json | ConvertFrom-Json
+  if ($LASTEXITCODE -ne 0) { throw 'Unable to read existing app domain bindings.' }
+  if ($existingApp.properties.configuration.ingress.customDomains) {
+    $spec.properties.configuration.ingress.customDomains = $existingApp.properties.configuration.ingress.customDomains
   }
   $specPath = Join-Path $secretDirectory "${service}-request.json"
   try {

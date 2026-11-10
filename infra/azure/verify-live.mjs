@@ -1,9 +1,8 @@
 import { readFile } from 'node:fs/promises'
 
-const suffix = 'greenisland-f5fc4a1f.eastasia.azurecontainerapps.io'
-const cms = `https://newsodaya-cms.${suffix}`
-const site = `https://newsodaya-web.${suffix}`
-const api = `https://newsodaya-api.${suffix}/v1`
+const cms = 'https://cms.newsodaya.com'
+const site = 'https://newsodaya.com'
+const api = 'https://api.newsodaya.com/v1'
 async function checked(url, init = {}) {
   const response = await fetch(url, { ...init, signal: AbortSignal.timeout(120_000) })
   if (!response.ok) throw new Error(`${new URL(url).pathname}: HTTP ${response.status}`)

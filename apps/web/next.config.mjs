@@ -12,6 +12,16 @@ const MEDIA_HOST = process.env.NEXT_PUBLIC_MEDIA_HOST
 
 /** @type {import('next').NextConfig} */
 export default {
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.newsodaya.com' }],
+        destination: 'https://newsodaya.com/:path*',
+        permanent: true,
+      },
+    ]
+  },
   async rewrites() {
     return [{ source: '/api/media/:path*', destination: `${MEDIA_ORIGIN}/api/media/:path*` }]
   },

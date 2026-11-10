@@ -44,9 +44,9 @@ jobs:
           push: true
           tags: ${{ env.REGISTRY }}/newsodaya-${{ matrix.target }}:${{ github.sha }}
           build-args: |
-            NEXT_PUBLIC_SITE_URL=https://newsodaya-web.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io
-            NEXT_PUBLIC_API_URL=https://newsodaya-api.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io/v1
-            MEDIA_ORIGIN=https://newsodaya-cms.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io
+            NEXT_PUBLIC_SITE_URL=https://newsodaya.com
+            NEXT_PUBLIC_API_URL=https://api.newsodaya.com/v1
+            MEDIA_ORIGIN=https://cms.newsodaya.com
           cache-from: type=gha,scope=${{ matrix.target }}
           cache-to: type=gha,mode=min,scope=${{ matrix.target }}
       - name: Verify container process startup
@@ -85,6 +85,8 @@ jobs:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Verify secured custom domains and runtime origins
+        run: node infra/azure/check-custom-domains.mjs --wait
       - name: Migrate once before deployment
         shell: bash
         run: |
@@ -111,6 +113,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl --fail --retry 8 --retry-all-errors --retry-delay 10 --max-time 120 https://newsodaya-api.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io/v1/health/ready
-          curl --fail --retry 8 --retry-all-errors --retry-delay 10 --max-time 120 https://newsodaya-cms.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io/health
-          curl --fail --retry 8 --retry-all-errors --retry-delay 10 --max-time 120 https://newsodaya-web.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io/api/health
+          curl --fail --retry 8 --retry-all-errors --retry-delay 10 --max-time 120 https://api.newsodaya.com/v1/health/ready
+          curl --fail --retry 8 --retry-all-errors --retry-delay 10 --max-time 120 https://cms.newsodaya.com/health
+          curl --fail --retry 8 --retry-all-errors --retry-delay 10 --max-time 120 https://newsodaya.com/api/health

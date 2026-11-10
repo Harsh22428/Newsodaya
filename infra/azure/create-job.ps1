@@ -49,8 +49,8 @@ if ($Mode -eq 'demo') {
   $jobEnvironment += @(
     @{name='AZURE_STORAGE_CONTAINER';value='media'},
     @{name='AZURE_STORAGE_BASE_URL';value='https://newsodayamedia929095.blob.core.windows.net'},
-    @{name='PAYLOAD_PUBLIC_SERVER_URL';value='https://newsodaya-cms.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io'},
-    @{name='NEXT_PUBLIC_SITE_URL';value='https://newsodaya-web.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io'}
+    @{name='PAYLOAD_PUBLIC_SERVER_URL';value='https://cms.newsodaya.com'},
+    @{name='NEXT_PUBLIC_SITE_URL';value='https://newsodaya.com'}
   )
 }
 $jobSecrets=@($privateValues.GetEnumerator() | ForEach-Object {
