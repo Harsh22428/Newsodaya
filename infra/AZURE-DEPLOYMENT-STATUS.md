@@ -35,7 +35,7 @@ Verified automatically deployed application image: 82271aec3b4fc4d5c922ffce08fa2
 
 Passed: CMS/web lint and typechecks; API build and 27 tests; all Linux image builds; application startup checks; recurring migration job; live database readiness, seeded taxonomy, admin authentication, private Blob upload and anonymous image delivery, deletion of test media, website HTML, health, and ads.txt.
 
-Database initialized fresh with taxonomy, 36 states, 725 districts, 725 cities, policy drafts, site configuration, and generated admin. Public state lookup and city search passed. Local articles/media were not copied. Email delivery is not configured. Scheduled/background work requires a separately tested design with scale-to-zero. Custom domain connection is deferred as requested.
+Database initialized fresh with taxonomy, 36 states, 725 districts, 725 cities, policy drafts, site configuration, and generated admin. Public state lookup and city search passed. Local articles/media were not copied. On 10 November 2026, the user explicitly requested the existing demo seed on this pilot: it added 33 articles with sample photos, 6 short-news items, 8 public reports, 12 Hindi horoscopes, 3 quizzes, one web story, and one cartoon. Images use private Blob Storage, content caches were refreshed, and the one-time seed job was removed. This is sample content for testing. Email delivery is not configured. Scheduled/background work requires a separately tested design with scale-to-zero. Custom domain connection is deferred as requested.
 
 ## Admin access
 

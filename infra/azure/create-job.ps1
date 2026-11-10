@@ -1,6 +1,6 @@
 param(
   [Parameter(Mandatory = $true)][string]$ImageTag,
-  [ValidateSet('initialize','migrate','verify','geo')][string]$Mode='migrate'
+  [ValidateSet('initialize','migrate','verify','geo','demo')][string]$Mode='migrate'
 )
 $ErrorActionPreference = 'Stop'
 $subscription = 'd7ab52b4-ea38-41ad-962a-15402f929095'
@@ -39,6 +39,20 @@ if ($Mode -eq 'initialize') {
   $command=@('sh','-c','node infra/azure/bootstrap-database.mjs && pnpm --filter @newsodaya/cms db:migrate && pnpm --filter @newsodaya/api db:migrate && node infra/azure/reconcile-grants.mjs && pnpm --filter @newsodaya/cms seed')
 }
 $jobEnvironment=@(@{name='NODE_ENV';value='production'}, @{name='PAYLOAD_PUSH';value='false'}, @{name='SEED_ADMIN_EMAIL';value='admin@newsodaya.com'})
+if ($Mode -eq 'demo') {
+  $privateValues.Remove('DATABASE_URL')
+  $storageConnection = az.cmd storage account show-connection-string -g rg-newsodaya-pilot -n newsodayamedia929095 --query connectionString -o tsv
+  if ($LASTEXITCODE -ne 0) { throw 'Unable to read durable media storage configuration.' }
+  $privateValues.AZURE_STORAGE_CONNECTION_STRING=$storageConnection
+  $privateValues.REVALIDATE_SECRET=Read-Secret $secrets.revalidate
+  $command=@('node','apps/cms/node_modules/tsx/dist/cli.mjs','apps/cms/src/seed/demo.ts')
+  $jobEnvironment += @(
+    @{name='AZURE_STORAGE_CONTAINER';value='media'},
+    @{name='AZURE_STORAGE_BASE_URL';value='https://newsodayamedia929095.blob.core.windows.net'},
+    @{name='PAYLOAD_PUBLIC_SERVER_URL';value='https://newsodaya-cms.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io'},
+    @{name='NEXT_PUBLIC_SITE_URL';value='https://newsodaya-web.greenisland-f5fc4a1f.eastasia.azurecontainerapps.io'}
+  )
+}
 $jobSecrets=@($privateValues.GetEnumerator() | ForEach-Object {
   $secretName=$_.Key.ToLower().Replace('_','-')
   $jobEnvironment += @{name=$_.Key;secretRef=$secretName}
