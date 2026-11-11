@@ -39,34 +39,35 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
  * Cloudflare R2, AWS S3, or GCS's S3 interoperability endpoint, so the
  * deployment target stays an open question (see docs/adr).
  */
-const storagePlugins = process.env.AZURE_STORAGE_CONNECTION_STRING
-  ? [
-      azureStorage({
-        // Keep Payload access checks and proxy downloads from the private bucket.
-        collections: { media: { prefix: 'media' } },
-        connectionString: process.env.AZURE_STORAGE_CONNECTION_STRING,
-        containerName: process.env.AZURE_STORAGE_CONTAINER ?? 'media',
-        baseURL: process.env.AZURE_STORAGE_BASE_URL ?? '',
-        allowContainerCreate: false,
-      }),
-    ]
-  : process.env.S3_BUCKET
-    ? [
-        s3Storage({
-          collections: { media: { prefix: 'media' } },
-          bucket: process.env.S3_BUCKET,
-          config: {
-            region: process.env.S3_REGION ?? 'auto',
-            endpoint: process.env.S3_ENDPOINT,
-            forcePathStyle: true,
-            credentials: {
-              accessKeyId: process.env.S3_ACCESS_KEY_ID ?? '',
-              secretAccessKey: process.env.S3_SECRET_ACCESS_KEY ?? '',
-            },
-          },
-        }),
-      ]
-    : []
+// Register both adapters even when disabled so Payload generates the same
+// admin import map without production storage credentials at build time.
+// Missing client-upload providers otherwise swallow the entire admin tree.
+const azureStorageEnabled = Boolean(process.env.AZURE_STORAGE_CONNECTION_STRING)
+const storagePlugins = [
+  azureStorage({
+    enabled: azureStorageEnabled,
+    // Keep Payload access checks and proxy downloads from the private bucket.
+    collections: { media: { prefix: 'media' } },
+    connectionString: process.env.AZURE_STORAGE_CONNECTION_STRING ?? '',
+    containerName: process.env.AZURE_STORAGE_CONTAINER ?? 'media',
+    baseURL: process.env.AZURE_STORAGE_BASE_URL ?? '',
+    allowContainerCreate: false,
+  }),
+  s3Storage({
+    enabled: !azureStorageEnabled && Boolean(process.env.S3_BUCKET),
+    collections: { media: { prefix: 'media' } },
+    bucket: process.env.S3_BUCKET ?? '',
+    config: {
+      region: process.env.S3_REGION ?? 'auto',
+      endpoint: process.env.S3_ENDPOINT,
+      forcePathStyle: true,
+      credentials: {
+        accessKeyId: process.env.S3_ACCESS_KEY_ID ?? '',
+        secretAccessKey: process.env.S3_SECRET_ACCESS_KEY ?? '',
+      },
+    },
+  }),
+]
 
 export default buildConfig({
   serverURL: process.env.PAYLOAD_PUBLIC_SERVER_URL ?? 'http://localhost:3001',
