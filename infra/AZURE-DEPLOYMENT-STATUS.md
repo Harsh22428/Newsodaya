@@ -29,7 +29,7 @@ Private repository Harsh22428/Newsodaya. Deployment branch: deployment/azure-pil
 
 Builds four SHA-tagged images, tests startup for all three applications, runs migrations once, updates API/CMS/web, and checks HTTPS endpoints. OIDC trust uses GitHub's actual repository-ID-based subject restricted to this branch. Custom deployment permissions apply only to the three apps and recurring job; registry push and environment read access have separate scopes. No resource-group Contributor or role-administration access was granted.
 
-Verified automatically deployed application image: e2b0eb0ba9d1eb50540911551a738965242d452e. Successful workflow: https://github.com/Harsh22428/Newsodaya/actions/runs/42901164398. Retain known-good image tags for compatible application rollbacks. Reverting an image does not revert database migrations.
+Verified automatically deployed application image: 630fc7672bc0fa062261527d49b4f5f653c9af22. Successful workflow: https://github.com/Harsh22428/Newsodaya/actions/runs/42968350195. Retain known-good image tags for compatible application rollbacks. Reverting an image does not revert database migrations.
 
 ## Validation and limitations
 
@@ -52,3 +52,12 @@ Repeat functional checks:
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File infra/azure/verify-live.ps1
 ```
+
+
+## CMS blank-page fix (11 November 2026)
+
+The CMS returned HTTP 200 but displayed a blank page because storage plugins were registered only when runtime credentials existed. The credential-free image build therefore generated an import map without the Azure upload provider. At runtime Payload wrapped all admin content in that missing provider and silently rendered null.
+
+Both storage adapters are now registered consistently, with storage operations enabled only for the configured backend. The CMS build checks every configured admin provider against the generated map. The check was verified with Azure enabled and with an intentionally missing provider, which it rejected.
+
+Release 630fc7672bc0fa062261527d49b4f5f653c9af22 passed the automatic build/migration/deployment workflow. A fresh Chrome session verified the visible login form, /admin redirect, successful administrator sign-in, and visible dashboard with no browser JavaScript errors. API/database, private Blob upload/read/delete, website health, and ads.txt checks also passed. HTTP-only health checks are insufficient to validate admin rendering.
