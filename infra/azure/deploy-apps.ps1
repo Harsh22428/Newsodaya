@@ -11,7 +11,6 @@ function Read-Secret($value) {
 $resourceRoot = "/subscriptions/$subscription/resourceGroups/rg-newsodaya-pilot"
 $environmentId = "$resourceRoot/providers/Microsoft.App/managedEnvironments/newsodaya-pilot-env"
 $pullIdentity = "$resourceRoot/providers/Microsoft.ManagedIdentity/userAssignedIdentities/newsodaya-runtime-pull"
-$domain = 'greenisland-f5fc4a1f.eastasia.azurecontainerapps.io'
 $site = 'https://newsodaya.com'
 $cms = 'https://cms.newsodaya.com'
 $api = 'https://api.newsodaya.com/v1'

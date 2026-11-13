@@ -50,11 +50,6 @@ export const OtpVerifyBodySchema = z.object({
 export type OtpRequestBody = z.infer<typeof OtpRequestBodySchema>
 export type OtpVerifyBody = z.infer<typeof OtpVerifyBodySchema>
 
-export const RefreshBodySchema = z.object({
-  /** App sends it in the body; web sends it in an httpOnly cookie. */
-  refreshToken: z.string().optional(),
-})
-
 export const AuthUserSchema = z.object({
   id: z.string(),
   name: z.string(),

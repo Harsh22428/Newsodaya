@@ -23,13 +23,6 @@ export const PageMetaSchema = z.object({
 })
 export type PageMeta = z.infer<typeof PageMetaSchema>
 
-/** Every successful response is { data, meta }. */
-export const envelope = <T extends z.ZodType>(data: T) =>
-  z.object({ data, meta: PageMetaSchema.partial().optional() })
-
-export const listEnvelope = <T extends z.ZodType>(item: T) =>
-  z.object({ data: z.array(item), meta: PageMetaSchema })
-
 /** RFC 7807 problem+json. Every error response uses this shape. */
 export const ProblemSchema = z.object({
   type: z.string().default('about:blank'),

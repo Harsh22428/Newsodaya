@@ -32,9 +32,6 @@ export const IS_PUBLIC_KEY = 'isPublic'
 /** Opt out of the global JWT guard. */
 export const Public = () => SetMetadata(IS_PUBLIC_KEY, true)
 
-export const ROLES_KEY = 'roles'
-export const Roles = (...roles: string[]) => SetMetadata(ROLES_KEY, roles)
-
 export const CACHE_KEY = 'cacheControl'
 /**
  * Public cache policy for anonymous GETs. stale-while-revalidate is what lets
@@ -249,18 +246,5 @@ export const decodeCursor = (raw?: string): Cursor | null => {
   } catch {
     // A malformed cursor is a client bug, not a server error -- start over.
     return null
-  }
-}
-
-export const listResponse = <T>(items: T[], toCursor: (item: T) => Cursor, limit: number) => {
-  const hasMore = items.length > limit
-  const data = hasMore ? items.slice(0, limit) : items
-  const last = data[data.length - 1]
-  return {
-    data,
-    meta: {
-      nextCursor: hasMore && last ? encodeCursor(toCursor(last)) : null,
-      count: data.length,
-    },
   }
 }
