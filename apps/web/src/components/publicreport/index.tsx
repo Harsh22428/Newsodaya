@@ -10,7 +10,7 @@ import { formatCount, timeAgo } from '@/lib/format'
  * Three things here are legal requirements, not design choices, and must not
  * be removed to tidy the layout:
  *
- *   1. The UGC disclaimer at the top of the feed — a reader must never
+ *   1. The UGC disclaimer after the feed — a reader must never
  *      mistake a citizen complaint for reporting (PRD §11.4).
  *   2. A report-abuse route on every post (IT Rules 2021 §3(1)(d)).
  *   3. No ads on this route at all until AdSense is approved, since UGC on an
@@ -25,14 +25,13 @@ export function UgcDisclaimer({ text }: { text: string }) {
   )
 }
 
-export function ReportIntro({ disclaimer }: { disclaimer: string }) {
+export function ReportIntro() {
   return (
     <div className="mb-6 space-y-3">
       <p className="text-[var(--fg-soft)]">
         अपने इलाके की समस्या — सड़क, पानी, बिजली, सफाई — फोटो के साथ यहाँ पोस्ट करें। हर पोस्ट
         मॉडरेशन के बाद ही सार्वजनिक होती है और सात दिन तक दिखती है।
       </p>
-      <UgcDisclaimer text={disclaimer} />
     </div>
   )
 }

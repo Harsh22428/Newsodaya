@@ -8,6 +8,7 @@ import {
   ReportIntro,
   ReportItem,
   ReportRail,
+  UgcDisclaimer,
 } from '@/components/publicreport'
 import { EmptyState } from '@/components/ui'
 
@@ -50,7 +51,7 @@ export default async function PublicReportPage({
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_336px] xl:gap-10">
         <div className="min-w-0">
           <h1 className="mb-4 font-display text-3xl font-bold tracking-[-0.015em]">पब्लिक रिपोर्ट</h1>
-          <ReportIntro disclaimer={disclaimer} />
+          <ReportIntro />
 
           {!first ? (
             <EmptyState
@@ -68,6 +69,10 @@ export default async function PublicReportPage({
         </div>
 
         <ReportRail reports={reports.data} active={category} />
+      </div>
+
+      <div className="mt-6">
+        <UgcDisclaimer text={disclaimer} />
       </div>
 
       {/* On a wide screen the rail carries the same call to action. */}
