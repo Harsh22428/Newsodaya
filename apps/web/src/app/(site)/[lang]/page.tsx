@@ -2,14 +2,13 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import {
   getAllHoroscopes,
-  getBreaking,
+  getCartoon,
   getCityFeed,
   getConfig,
   getFormatFeed,
   getHomeFeed,
   getPublicReports,
   getQuizzes,
-  getRelated,
   getSectionFeed,
   getShortNews,
   getStates,
@@ -20,11 +19,10 @@ import { isLang, localePath } from '@/lib/routing'
 import { getSelectedCity } from '@/lib/session'
 import { istDateKey } from '@/lib/format'
 import {
-  BreakingBox,
   CardGrid,
+  CartoonBox,
   CityPrompt,
   CityStrip,
-  EditorPicks,
   LeadStory,
   SectionStrip,
   StateBlock,
@@ -68,8 +66,8 @@ const MAX_STRIPS = 10
  *
  * Block order, main column:
  *
- *   1. lead + मुख्य खबरें stack     (first on a phone)
- *   2. breaking box                 (first from tablet up)
+ *   1. lead + मुख्य खबरें stack
+ *   2. rates strip
  *   3. ad slot, when ads are on
  *   4. ताज़ा खबरें grid
  *   5. आपके शहर की / अपना शहर चुनें
@@ -80,8 +78,10 @@ const MAX_STRIPS = 10
  *  10. राशिफल                        (phone and tablet)
  *  11. और खबरें
  *
- * The rail carries संपादक की पसंद, शॉर्ट खबरें, राशिफल, पब्लिक रिपोर्ट and
- * ट्रेंडिंग on desktop and stacks below the main column on a phone.
+ * Breaking news is the red ticker in the header, which opens /breaking.
+ *
+ * The rail carries Public Report, the cartoon, शॉर्ट खबरें, राशिफल and
+ * Trending on desktop and stacks below the main column on a phone.
  */
 export const revalidate = 60
 
@@ -112,7 +112,6 @@ export default async function HomePage({
   // Every one of these is independently cached and tagged, so a cold render
   // costs one round of parallel fetches.
   const [
-    breaking,
     feed,
     shorts,
     horoscopes,
@@ -125,9 +124,9 @@ export default async function HomePage({
     stories,
     quizzes,
     weather,
+    cartoon,
   ] = await Promise.all(
     [
-      getBreaking(lang),
       getHomeFeed({ lang, city, limit: 18 }),
       getShortNews({ lang, limit: 8 }),
       getAllHoroscopes(lang),
@@ -155,6 +154,7 @@ export default async function HomePage({
       // until they pick one -- a strip with a temperature in it is the proof
       // that the page was made today.
       getWeather(city ?? 'lucknow'),
+      getCartoon(lang),
     ],
   )
 
@@ -164,9 +164,6 @@ export default async function HomePage({
   const topStories = rest.slice(0, 4)
   const grid = rest.slice(4, 10)
   const more = rest.slice(10)
-  const picks = articles.filter((a) => a.isEditorPick).slice(0, 5)
-  // One more cached read, and only when there is a lead to hang it on.
-  const leadRelated = lead ? await getRelated(lead.id) : []
   const today = istDateKey()
 
   const sectionName = (slug: string) =>
@@ -189,21 +186,11 @@ export default async function HomePage({
           creative they reserve height for. */}
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] xl:gap-10 xl:grid-cols-[minmax(0,1fr)_336px]">
         {/* ------------------------------------------------ main column --- */}
-        {/* flex + gap rather than space-y, so the hero can be reordered
-            ahead of the breaking box on a phone without the margins landing
-            on the wrong siblings. */}
         <div className="flex min-w-0 flex-col gap-8 sm:gap-9">
-          <BreakingBox items={breaking} lang={lang} />
-
-          {/* --- the hero block: lead + companion headline stack ---------
-              First on a phone, ahead of the breaking box. Box-then-lead put
-              the lead headline at 738px of an 839px screen; the lead is the
-              page's one editorial judgement and has to be what the first
-              screen shows. From md the box is a thin two-column strip and
-              goes back on top. */}
+          {/* --- the hero block: lead + companion headline stack --------- */}
           {lead ? (
-            <div className="grid gap-6 max-md:-order-1 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-              <LeadStory article={lead} lang={lang} related={leadRelated} />
+            <div className="grid gap-6 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+              <LeadStory article={lead} lang={lang} />
               <TopStories articles={topStories} lang={lang} />
             </div>
           ) : (
@@ -220,6 +207,12 @@ export default async function HomePage({
           {/* Counting day only: the desk switches this on in the CMS. Under
               the lead, not over it -- the board is context for the lead story,
               and on results day the lead IS the result. */}
+          {cartoon && (
+            <div className="lg:hidden">
+              <CartoonBox cartoon={cartoon} siteUrl={SITE_URL} headingId="mobile-cartoon-heading" />
+            </div>
+          )}
+
           {config.election && <ElectionBoard election={config.election} lang={lang} />}
 
           <RatesStrip rates={config.rates} weather={weather} />
@@ -321,11 +314,39 @@ export default async function HomePage({
         <aside className="min-w-0 space-y-6 self-start">
           <AdSlot placement="rail-top" size="300x250" />
 
-          <EditorPicks articles={picks} lang={lang} />
+          <section className="railbox">
+            <BlockTitle title="Public Report" href={localePath('/public-report', lang)} />
+            {reports.data.length ? (
+              <ul className="space-y-2.5 text-sm">
+                {reports.data.map((r) => (
+                  <li key={r.id}>
+                    <Link href={localePath('/public-report', lang)} className="hover:underline">
+                      <b className="text-[var(--dawn3)]">
+                        {r.city?.name_hi ?? r.city?.name_en ?? 'स्थानीय'}
+                      </b>
+                      <span className="text-[var(--fg-soft)]">
+                        {' '}
+                        — {r.title} · {r.metooCount} प्रभावित
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-[var(--fg-soft)]">
+                अभी कोई रिपोर्ट प्रकाशित नहीं हुई है।
+              </p>
+            )}
+          </section>
+
+          {cartoon && (
+            <div className="hidden lg:block">
+              <CartoonBox cartoon={cartoon} siteUrl={SITE_URL} />
+            </div>
+          )}
 
           {/* Hidden below lg only because the mobile verticals block above
-              already renders these two, much further up the page. The ad and
-              the पब्लिक रिपोर्ट box below stay visible at every width. */}
+              already renders these two, much further up the page. */}
           <div className="hidden space-y-6 lg:block">
             <section className="railbox">
               <BlockTitle title="शॉर्ट खबरें" href={localePath('/short-news', lang)} />
@@ -353,30 +374,6 @@ export default async function HomePage({
             </section>
           )}
 
-          <section className="railbox">
-            <BlockTitle title="पब्लिक रिपोर्ट" href={localePath('/public-report', lang)} />
-            {reports.data.length ? (
-              <ul className="space-y-2.5 text-sm">
-                {reports.data.map((r) => (
-                  <li key={r.id}>
-                    <Link href={localePath('/public-report', lang)} className="hover:underline">
-                      <b className="text-[var(--dawn3)]">
-                        {r.city?.name_hi ?? r.city?.name_en ?? 'स्थानीय'}
-                      </b>
-                      <span className="text-[var(--fg-soft)]">
-                        {' '}
-                        — {r.title} · {r.metooCount} प्रभावित
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm text-[var(--fg-soft)]">
-                अभी कोई रिपोर्ट प्रकाशित नहीं हुई है।
-              </p>
-            )}
-          </section>
 
           {/* A second unit low in the rail. Without it the rail ended a third
               of the way down and the right half of a laptop screen was blank
@@ -387,7 +384,7 @@ export default async function HomePage({
 
           {config.trendingChips.length > 0 && (
             <section className="railbox hidden lg:block">
-              <BlockTitle title="ट्रेंडिंग" />
+              <BlockTitle title="Trending" />
               <div className="flex flex-wrap gap-2">
                 {config.trendingChips.map((t) => (
                   <Chip key={t.slug} href={localePath(`/tag/${t.slug}`, lang)}>

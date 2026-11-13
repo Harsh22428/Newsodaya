@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { ShortNewsItem } from '@newsodaya/types'
-import { ArticleImage, EditorialBadge } from '@/components/ui'
+import { ArticleImage, ChevronBullet, EditorialBadge } from '@/components/ui'
 import { formatDate, formatTime } from '@/lib/format'
 import { ShareRow } from '@/components/article/ShareRow'
 
@@ -92,65 +92,6 @@ export function FlashHeader({
 }
 
 /**
- * कार्ड व्यू — one flash per screen, flicked vertically.
- *
- * The format a 60-word flash was made for: nothing else on the screen, the
- * next one a thumb-flick away. It is a view of the same list at the same
- * URL (`?view=cards`), not a second page, so the no-per-item-URL rule in the
- * comment at the top of this file still holds.
- */
-export function ShortNewsDeck({
-  items,
-  siteUrl,
-  dateKey,
-}: {
-  items: ShortNewsItem[]
-  siteUrl: string
-  dateKey: string
-}) {
-  return (
-    <div className="deck" tabIndex={0} aria-label="शॉर्ट खबरें, कार्ड व्यू">
-      {items.map((f, i) => (
-        <article key={f.id}>
-          {f.image && (
-            <ArticleImage
-              image={f.image}
-              ratio="16/9"
-              sizes="(max-width: 760px) 100vw, 760px"
-              className="rounded-none"
-            />
-          )}
-          <div className="flex min-h-0 flex-1 flex-col p-5">
-            <p className="flex items-center gap-2 text-sm font-semibold text-[var(--dawn3)]">
-              <time dateTime={f.publishedAt}>{formatTime(f.publishedAt)}</time>
-              {f.city && (
-                <span className="font-normal text-[var(--fg-faint)]">
-                  · {f.city.name_hi ?? f.city.name_en}
-                </span>
-              )}
-              <span className="ml-auto font-normal text-[var(--fg-faint)] tabular-nums">
-                {i + 1}/{items.length}
-              </span>
-            </p>
-            <p className="mt-3 flex-1 overflow-y-auto text-xl leading-[1.6]">
-              {f.isEditorial && (
-                <>
-                  <EditorialBadge />{' '}
-                </>
-              )}
-              {f.text}
-            </p>
-            <div className="mt-4">
-              <ShareRow url={`${siteUrl}/short-news/${dateKey}`} title={f.text.slice(0, 120)} compact />
-            </div>
-          </div>
-        </article>
-      ))}
-    </div>
-  )
-}
-
-/**
  * The phone teaser: flashes as cards to flick through.
  *
  * A 60-word flash is the one format on the site that is complete on a single
@@ -183,20 +124,16 @@ export function ShortNewsRail({ items, href }: { items: ShortNewsItem[]; href: s
   )
 }
 
-/** The home-page teaser: last 5 flashes + "और भी ▸". */
+/** The home-page teaser: last 5 flashes, chevron-bulleted, + "और भी ▸". */
 export function ShortNewsPreview({ items }: { items: ShortNewsItem[] }) {
   if (!items.length) return null
   return (
     <ul className="divide-y divide-[var(--border)]">
       {items.slice(0, 5).map((f) => (
-        <li key={f.id} className="flex gap-3 py-3">
-          <time
-            dateTime={f.publishedAt}
-            className="shrink-0 text-sm font-semibold text-[var(--dawn3)] tabular-nums"
-          >
-            {formatTime(f.publishedAt)}
-          </time>
-          <p className="line-clamp-2 text-sm">
+        <li key={f.id} className="flex gap-1.5 py-3 text-sm">
+          {/* The clock time read as noise beside a two-line flash. */}
+          <ChevronBullet className="text-[var(--dawn3)]" />
+          <p className="line-clamp-2">
             {f.isEditorial && <EditorialBadge />} {f.text}
           </p>
         </li>

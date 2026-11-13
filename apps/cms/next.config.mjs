@@ -11,6 +11,11 @@ const nextConfig = {
   output: 'standalone',
   // Needed so `standalone` traces workspace packages outside apps/cms.
   outputFileTracingRoot: monorepoRoot,
+  // Next's runtime require hook loads SWC helpers dynamically. Include the
+  // complete package so pnpm standalone images retain its ESM entry points.
+  outputFileTracingIncludes: {
+    '/*': ['../../node_modules/.pnpm/@swc+helpers@*/node_modules/@swc/helpers/**/*'],
+  },
 }
 
 export default withPayload(nextConfig, { devBundleServerPackages: false })

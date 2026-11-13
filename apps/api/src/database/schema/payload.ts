@@ -116,6 +116,15 @@ export const quizzesOptions = payload.table('quizzes_options', {
   text: varchar('text'),
 })
 
+export const cartoons = payload.table('cartoons', {
+  id: serial('id').primaryKey(),
+  title: varchar('title'),
+  imageId: integer('image_id'),
+  caption: varchar('caption'),
+  date: timestamp('date', { withTimezone: true }),
+  language: varchar('language'),
+})
+
 export const shortNews = payload.table('short_news', {
   id: serial('id').primaryKey(),
   text: varchar('text'),
@@ -322,6 +331,15 @@ export const articlesRels = payload.table('articles_rels', {
   tagsId: integer('tags_id'),
 })
 
+/** Photos on a public report: an upload hasMany, so Payload keeps them here. */
+export const publicReportsRels = payload.table('public_reports_rels', {
+  id: serial('id').primaryKey(),
+  order: integer('order'),
+  parentId: integer('parent_id'),
+  path: varchar('path'),
+  mediaId: integer('media_id'),
+})
+
 export const siteConfig = payload.table('site_config', {
   id: serial('id').primaryKey(),
   adsTxt: varchar('ads_txt'),
@@ -387,6 +405,7 @@ export const payloadSchema = {
   districts,
   cities,
   publicReports,
+  publicReportsRels,
   horoscope,
   abuseReports,
   jobPosts,
@@ -401,4 +420,5 @@ export const payloadSchema = {
   webStoriesSlides,
   quizzes,
   quizzesOptions,
+  cartoons,
 }

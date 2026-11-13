@@ -356,9 +356,6 @@ export function RatesStrip({
   if (rates?.silver) cells.push({ k: 'चाँदी', v: rupee(rates.silver), sub: 'किलो' })
   if (rates?.petrol) cells.push({ k: 'पेट्रोल', v: rupee(rates.petrol), sub: 'लीटर' })
   if (rates?.diesel) cells.push({ k: 'डीज़ल', v: rupee(rates.diesel), sub: 'लीटर' })
-  for (const m of rates?.mandi ?? []) {
-    cells.push({ k: m.crop, v: rupee(m.price), sub: m.market ? `${m.market} मंडी · क्विंटल` : 'क्विंटल' })
-  }
   if (cells.length === 0) return null
 
   return (

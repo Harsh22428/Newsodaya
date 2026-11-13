@@ -80,14 +80,14 @@ const manifest = await get('/manifest.webmanifest')
 check('web app manifest is served', manifest.status === 200 && manifest.body.includes('"icons"'))
 const sw = await get('/sw.js')
 check('service worker is served', sw.status === 200 && sw.body.includes('notificationclick'))
-check('nav marks the current page', /aria-current="page"[^>]*>होम|होम<\/a>/.test(home.body))
+check('nav marks the current page', /aria-current="page"[^>]*>Home|Home<\/a>/.test(home.body))
 check('home has a state-wise block', home.body.includes('राज्यवार खबरें'))
 check('Hindi labels carry no tracking override', home.body.includes('data-lang="hi"'))
 
 // --- section vs city resolver ----------------------------------------------
 const section = await get('/crime')
 check('/crime resolves as a section', section.status === 200, `got ${section.status}`)
-check('section page shows its Hindi name', section.body.includes('क्राइम'))
+check('section page shows its name', section.body.includes('Crime'))
 
 const city = await get('/gonda')
 check('/gonda resolves as a city', city.status === 200, `got ${city.status}`)

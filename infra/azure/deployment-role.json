@@ -1,0 +1,20 @@
+{
+  "Name": "Newsodaya Pilot App Deployment",
+  "Description": "Update only assigned app/job resources and run migrations; no role management or secret-list permission.",
+  "IsCustom": true,
+  "Actions": [
+    "Microsoft.App/containerApps/read",
+    "Microsoft.App/containerApps/write",
+    "Microsoft.App/containerApps/revisions/read",
+    "Microsoft.App/jobs/read",
+    "Microsoft.App/jobs/write",
+    "Microsoft.App/jobs/start/action",
+    "Microsoft.App/jobs/executions/read"
+  ],
+  "NotActions": [],
+  "DataActions": [],
+  "NotDataActions": [],
+  "AssignableScopes": [
+    "/subscriptions/d7ab52b4-ea38-41ad-962a-15402f929095/resourceGroups/rg-newsodaya-pilot"
+  ]
+}

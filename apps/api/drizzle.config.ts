@@ -1,5 +1,9 @@
-import 'dotenv/config'
+import { existsSync } from 'node:fs'
 import { defineConfig } from 'drizzle-kit'
+
+// Local development can load .env; Azure jobs receive environment variables.
+// Use Node's built-in loader instead of an undeclared transitive dependency.
+if (existsSync('.env')) process.loadEnvFile('.env')
 
 export default defineConfig({
   dialect: 'postgresql',

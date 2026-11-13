@@ -110,6 +110,16 @@ export const QuizSchema = z.object({
 })
 export type Quiz = z.infer<typeof QuizSchema>
 
+/** आज का कार्टून. The newest one is what the rail shows. */
+export const CartoonSchema = z.object({
+  id: z.union([z.string(), z.number()]),
+  title: z.string(),
+  caption: z.string().nullable().optional(),
+  image: ImageVariantsSchema,
+  date: z.string(),
+})
+export type Cartoon = z.infer<typeof CartoonSchema>
+
 export const WeatherSchema = z.object({
   city: z.string(),
   tempC: z.number(),

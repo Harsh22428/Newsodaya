@@ -27,20 +27,20 @@
   --nd-indigo: #2a2350;
   --nd-dawn-1: #f7c948;
   --nd-dawn-2: #ef8a2b;
-  --nd-dawn-3: #c2410c;
+  --nd-dawn-3: #d61f26;
   --nd-breaking: #d61f26;
   --nd-ok: #1f7a4d;
   --nd-warn: #b26a00;
 
-  --nd-page: #f8f6f2;
-  --nd-surface: #ffffff;
+  --nd-page: oklch(0.975 0.008 80);
+  --nd-surface: oklch(0.997 0.002 80);
   --nd-surface-2: #faf8f5;
   --nd-line: #e7e2da;
   --nd-line-strong: #d8d1c6;
   --nd-muted: #6f6a67;
 
   --nd-accent: var(--nd-dawn-3);
-  --nd-accent-hover: #a8380a;
+  --nd-accent-hover: oklch(0.46 0.17 27);
   --nd-accent-soft: color-mix(in srgb, var(--nd-dawn-3) 10%, transparent);
   --nd-ring: color-mix(in srgb, var(--nd-dawn-2) 35%, transparent);
 
@@ -133,7 +133,7 @@ html {
 
 @media (max-width: 768px) {
   html {
-    font-size: 13px;
+    font-size: 14px;
   }
 }
 
@@ -149,9 +149,9 @@ h1,
 h2,
 h3,
 .list-header__title {
-  font-family: var(--nd-font-display);
+  font-family: var(--nd-font-body);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 .list-header__title {
@@ -223,10 +223,10 @@ a {
 }
 
 .nav-group__toggle {
-  color: var(--nd-nav-muted);
-  font-size: 0.72rem;
+  color: oklch(0.76 0.025 290);
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
   margin-bottom: 4px;
   padding-inline: 10px;
@@ -247,7 +247,7 @@ a {
   width: 100%;
   font-size: 0.98rem;
   line-height: 1.5;
-  padding: 6px 10px;
+  padding: 9px 12px;
   border-radius: 8px;
   color: var(--nd-nav-text);
   font-weight: 500;
@@ -343,15 +343,15 @@ a {
 .nd-navbrand__sub {
   font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
   color: var(--nd-nav-muted);
 }
 
 /* ------------------------------------------------------------- top header --- */
 .app-header__bg {
-  background: color-mix(in srgb, var(--nd-page) 88%, transparent);
-  backdrop-filter: saturate(1.4) blur(10px);
+  background: var(--nd-page);
+  backdrop-filter: none;
   border-bottom: 1px solid var(--nd-line);
 }
 
@@ -449,7 +449,7 @@ a {
   font-family: var(--nd-font-body);
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
   color: var(--nd-muted);
 }
@@ -461,10 +461,10 @@ a {
 .card {
   background: var(--nd-surface);
   border: 1px solid var(--nd-line);
-  border-radius: 12px;
-  box-shadow: var(--nd-shadow-sm);
-  padding: 16px 18px;
-  min-height: 72px;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 14px 18px;
+  min-height: 60px;
   align-items: center;
 }
 
@@ -511,7 +511,7 @@ a {
   color: var(--nd-muted);
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   text-transform: uppercase;
   padding-block: 11px;
   vertical-align: middle;
@@ -547,7 +547,8 @@ a {
 }
 
 /* The title column is what people aim at. Make it look like the target. */
-.table td:is(
+.table
+  td:is(
     .cell-title,
     .cell-text,
     .cell-name,
@@ -565,7 +566,8 @@ a {
   text-decoration: none;
 }
 
-.table td:is(
+.table
+  td:is(
     .cell-title,
     .cell-text,
     .cell-name,
@@ -629,8 +631,8 @@ html[data-theme='dark'] .pill--style-error {
 
 /* ------------------------------------------------------------- edit view --- */
 .doc-controls {
-  background: color-mix(in srgb, var(--nd-page) 92%, transparent);
-  backdrop-filter: saturate(1.4) blur(10px);
+  background: var(--nd-page);
+  backdrop-filter: none;
   border-bottom: 1px solid var(--nd-line);
 }
 
@@ -799,118 +801,118 @@ html[data-theme='dark'] .pill--style-error {
   color: #ffffff;
 }
 
+/* Queue rows keep the task first and the count secondary. */
+.nd-desk__queue-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 28px 0 12px;
+}
+
+.nd-desk__queue-heading h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.nd-desk__queue-heading > span {
+  color: var(--nd-muted);
+  font-size: 0.9rem;
+}
+
 .nd-desk__grid {
   display: grid;
-  gap: 14px;
-  /* Three across, so the six tiles land as two even rows rather than four
-     plus a ragged two. Steps down to two, then one. */
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--nd-line);
+  border-radius: 12px;
+  background: var(--nd-surface);
+  overflow: hidden;
 }
 
-@media (max-width: 1100px) {
-  .nd-desk__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  .nd-desk__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* Each tile is a LINK to the pre-filtered list, not a statistic. The count
-   says there is work; the link lets you start it in one click. */
 .nd-tile {
   position: relative;
   display: flex;
-  flex-direction: column;
-  padding: 16px 18px 16px;
-  border: 1px solid var(--nd-line);
-  border-radius: 14px;
-  background: var(--nd-surface);
-  box-shadow: var(--nd-shadow-sm);
-  color: inherit;
-  text-decoration: none;
-  overflow: hidden;
-  transition:
-    border-color 0.14s ease,
-    box-shadow 0.14s ease,
-    transform 0.14s ease;
-}
-
-.nd-tile:hover {
-  border-color: var(--nd-line-strong);
-  box-shadow: var(--nd-shadow-md);
-  transform: translateY(-1px);
-}
-
-.nd-tile__top {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 14px;
+  min-width: 0;
+  padding: 22px;
+  border-bottom: 1px solid var(--nd-line);
+  color: var(--theme-text);
+  text-decoration: none;
+  transition: background 180ms ease-out;
 }
 
+.nd-tile:nth-child(odd) {
+  border-right: 1px solid var(--nd-line);
+}
+.nd-tile:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+.nd-tile:hover {
+  background: var(--nd-surface-2);
+  text-decoration: none;
+}
+.nd-tile:focus-visible {
+  outline-offset: -3px;
+}
+
+.nd-tile__copy {
+  flex: 1;
+  min-width: 0;
+}
 .nd-tile__label {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--nd-muted);
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 650;
 }
-
 .nd-tile__icon {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 40px;
+  height: 40px;
   flex: none;
-  color: var(--nd-indigo);
-  background: color-mix(in srgb, var(--nd-indigo) 8%, transparent);
-}
-
-html[data-theme='dark'] .nd-tile__icon {
-  color: #c9c1f2;
-  background: rgb(201 193 242 / 0.1);
-}
-
-.nd-tile__value {
-  font-family: var(--nd-font-body);
-  font-size: 2.3rem;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  margin: 10px 0 6px;
+  border-radius: 10px;
   color: var(--theme-text);
+  background: var(--nd-surface-2);
 }
-
+.nd-tile__value {
+  flex: none;
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
 .nd-tile__hint {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.86rem;
+  margin-top: 5px;
+  font-size: 0.9rem;
+  line-height: 1.65;
   color: var(--nd-muted);
-  padding-right: 22px;
 }
-
 .nd-tile__go {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
+  display: flex;
+  flex: none;
   color: var(--nd-muted);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition:
-    opacity 0.14s ease,
-    transform 0.14s ease;
+}
+.nd-tile:hover .nd-tile__go {
+  color: var(--nd-accent);
 }
 
-.nd-tile:hover .nd-tile__go,
-.nd-tile:focus-visible .nd-tile__go {
-  opacity: 1;
-  transform: none;
-  color: var(--nd-accent);
+@media (max-width: 900px) {
+  .nd-desk__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nd-tile:nth-child(odd) {
+    border-right: 0;
+  }
+  .nd-tile:nth-last-child(2) {
+    border-bottom: 1px solid var(--nd-line);
+  }
+  .nd-tile {
+    padding: 18px 16px;
+  }
 }
 
 .nd-dot {
@@ -921,8 +923,7 @@ html[data-theme='dark'] .nd-tile__icon {
   flex: none;
 }
 
-/* Urgency, expressed once. A tile only takes colour when it needs a human:
-   a coloured top rule, a tinted icon chip, and a coloured hint line. */
+/* Queue state is expressed with a tinted icon and hint text. */
 .nd-tile--attention,
 .nd-tile--urgent,
 .nd-tile--clear {
@@ -935,15 +936,6 @@ html[data-theme='dark'] .nd-tile__icon {
 
 .nd-tile--clear {
   --tone: var(--nd-ok);
-}
-
-.nd-tile--attention::before,
-.nd-tile--urgent::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: var(--tone);
 }
 
 .nd-tile--attention .nd-tile__icon,
@@ -1003,8 +995,65 @@ html[data-theme='dark'] .nd-tile--urgent {
   .nd-action--primary {
     order: -1;
   }
+}
 
+/* Preserve joined Hindi letterforms across navigation and table labels. */
+.nd-desk__eyebrow,
+.collections__label,
+.table thead th {
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+
+.nd-desk__head {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--nd-line);
+}
+.nd-desk__sub {
+  max-width: 65ch;
+  line-height: 1.7;
+}
+.nd-action {
+  min-height: 44px;
+  height: auto;
+  padding-block: 10px;
+}
+.nd-action--primary {
+  order: -1;
+}
+.nd-desk__section {
+  margin-top: 32px;
+  font-size: 1.3rem;
+}
+
+@media (max-width: 480px) {
+  .nd-desk__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nd-action {
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+  .nd-tile {
+    gap: 10px;
+  }
+  .nd-tile__icon {
+    width: 32px;
+    height: 36px;
+  }
   .nd-tile__value {
-    font-size: 1.9rem;
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
   }
 }

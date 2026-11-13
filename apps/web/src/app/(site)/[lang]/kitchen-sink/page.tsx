@@ -217,7 +217,7 @@ export default async function KitchenSink({ params }: { params: Promise<{ lang: 
       <Section title="Public report">
         <UgcDisclaimer text={DISCLAIMER} />
         <div className="mt-4">
-          <ReportItem report={mockReport} disclaimer={DISCLAIMER} />
+          <ReportItem report={mockReport} />
         </div>
       </Section>
 

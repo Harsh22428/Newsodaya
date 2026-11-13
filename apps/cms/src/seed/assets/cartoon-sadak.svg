@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 120 1080 1080">
+  <!-- Demo editorial cartoon, drawn for Newsodaya. Original work. -->
+  <defs>
+    <style>
+      .ink { stroke: #1d1822; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+      .thin { stroke: #1d1822; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+      .hi { font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif; fill: #1d1822; }
+    </style>
+  </defs>
+
+  <!-- paper -->
+  <rect width="1080" height="1200" fill="#fffdf7"/>
+
+  <!-- yellow caption box -->
+  <rect x="60" y="160" width="960" height="150" rx="10" fill="#f7c948" class="ink"/>
+  <text x="540" y="222" text-anchor="middle" class="hi" style="font-size:44px;font-weight:700">नई सड़क का उद्घाटन — तीसरी बार</text>
+  <text x="540" y="280" text-anchor="middle" class="hi" style="font-size:34px">ठेकेदार बोले: इस बार गड्ढे भी नए डाले हैं</text>
+
+  <!-- sky + sun -->
+  <circle cx="930" cy="400" r="46" fill="#ef8a2b" opacity=".85"/>
+
+  <!-- road -->
+  <path d="M0 1200 L330 620 L750 620 L1080 1200 Z" fill="#8b8194"/>
+  <path d="M540 640 L540 700 M540 760 L540 840 M540 910 L540 1010 M540 1080 L540 1200" stroke="#fffdf7" stroke-width="12" stroke-dasharray="1 0"/>
+  <line x1="0" y1="620" x2="1080" y2="620" class="ink"/>
+
+  <!-- potholes -->
+  <ellipse cx="420" cy="760" rx="80" ry="22" fill="#3a3147" class="ink"/>
+  <ellipse cx="690" cy="880" rx="120" ry="34" fill="#3a3147" class="ink"/>
+  <ellipse cx="360" cy="1030" rx="150" ry="40" fill="#3a3147" class="ink"/>
+  <ellipse cx="820" cy="1110" rx="130" ry="36" fill="#3a3147" class="ink"/>
+
+  <!-- car stuck in the big pothole -->
+  <g transform="translate(250 900) rotate(-12)">
+    <rect x="0" y="40" width="220" height="70" rx="18" fill="#d61f26" class="ink"/>
+    <path d="M40 40 L70 0 L160 0 L190 40 Z" fill="#fca5a5" class="ink"/>
+    <circle cx="50" cy="118" r="26" fill="#1d1822"/>
+    <circle cx="175" cy="118" r="26" fill="#1d1822"/>
+  </g>
+  <text x="220" y="880" class="hi" style="font-size:40px;font-weight:700;fill:#d61f26">धड़ाम!</text>
+
+  <!-- ribbon + poles -->
+  <line x1="600" y1="560" x2="600" y2="760" class="ink"/>
+  <line x1="1000" y1="560" x2="1000" y2="760" class="ink"/>
+  <path d="M600 600 Q800 650 1000 600" stroke="#d61f26" stroke-width="14" fill="none"/>
+
+  <!-- the neta: kurta, cap, scissors -->
+  <g>
+    <!-- legs -->
+    <line x1="770" y1="840" x2="750" y2="960" class="ink"/>
+    <line x1="830" y1="840" x2="850" y2="960" class="ink"/>
+    <path d="M725 960 L760 960" class="thin"/>
+    <path d="M845 960 L880 960" class="thin"/>
+    <!-- kurta -->
+    <path d="M740 640 Q800 610 860 640 L880 850 L720 850 Z" fill="#ffffff" class="ink"/>
+    <!-- arm with scissors -->
+    <path d="M745 680 Q690 660 650 625" class="thin"/>
+    <g transform="translate(640 615)">
+      <circle cx="-10" cy="-8" r="10" class="thin"/>
+      <circle cx="-10" cy="14" r="10" class="thin"/>
+      <path d="M0 0 L-40 -30 M0 6 L-40 36" class="thin"/>
+    </g>
+    <path d="M855 680 Q900 720 890 780" class="thin"/>
+    <!-- head -->
+    <circle cx="800" cy="580" r="46" fill="#f3d2b3" class="ink"/>
+    <!-- gandhi cap -->
+    <path d="M752 552 Q800 500 848 552 Z" fill="#ffffff" class="ink"/>
+    <!-- face -->
+    <circle cx="784" cy="582" r="5" fill="#1d1822"/>
+    <circle cx="818" cy="582" r="5" fill="#1d1822"/>
+    <path d="M780 604 Q800 620 820 604" class="thin"/>
+    <path d="M776 596 Q800 590 824 596" class="thin"/>
+  </g>
+
+  <!-- speech bubble -->
+  <path d="M590 340 H1030 Q1050 340 1050 360 V470 Q1050 490 1030 490 H850 L815 535 L820 490 H590 Q570 490 570 470 V360 Q570 340 590 340 Z" fill="#ffffff" class="ink"/>
+  <text x="810" y="400" text-anchor="middle" class="hi" style="font-size:36px;font-weight:700">सड़क नई है,</text>
+  <text x="810" y="456" text-anchor="middle" class="hi" style="font-size:36px;font-weight:700">गड्ढे तो पुराने हैं!</text>
+
+  <!-- bystander with a placard -->
+  <g>
+    <line x1="140" y1="560" x2="140" y2="760" class="ink"/>
+    <rect x="40" y="430" width="230" height="130" fill="#ffffff" class="ink"/>
+    <text x="155" y="485" text-anchor="middle" class="hi" style="font-size:32px;font-weight:700">गड्ढा मुक्त</text>
+    <text x="155" y="535" text-anchor="middle" class="hi" style="font-size:32px;font-weight:700">सड़क दो</text>
+    <circle cx="200" cy="640" r="34" fill="#f3d2b3" class="ink"/>
+    <path d="M200 674 L200 790 M200 700 L150 650 M200 790 L180 860 M200 790 L225 860" class="thin"/>
+    <path d="M188 652 Q200 644 212 652" class="thin"/>
+  </g>
+
+  <!-- signature -->
+  <text x="1040" y="1180" text-anchor="end" class="hi" style="font-size:28px;fill:#ffffff">— न्यूज़ोदय डेस्क</text>
+</svg>

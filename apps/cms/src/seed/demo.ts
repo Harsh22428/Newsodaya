@@ -9,9 +9,18 @@
  * that placeholder content on a live site is a rejection risk.
  */
 import 'dotenv/config'
+import { readFile } from 'node:fs/promises'
 import { getPayload } from 'payload'
+import sharp from 'sharp'
 import config from '../payload.config'
-import { MORE_ARTICLES, QUIZZES, RATES, WEB_STORY, type DemoArticle } from './demo-extra'
+import {
+  MORE_ARTICLES,
+  PUBLIC_REPORTS,
+  QUIZZES,
+  RATES,
+  WEB_STORY,
+  type DemoArticle,
+} from './demo-extra'
 
 const hoursAgo = (h: number) => new Date(Date.now() - h * 3600_000).toISOString()
 
@@ -384,6 +393,82 @@ async function main() {
     created++
   }
   log(`quizzes: ${created} created`)
+
+  // --- cartoon ---------------------------------------------------------
+  // Drawn for the demo and committed as SVG; rasterised here because Media
+  // takes raster images only.
+  const CARTOON_TITLE = 'नई सड़क का उद्घाटन — तीसरी बार'
+  const cartoonExists = await payload.find({
+    collection: 'cartoons',
+    where: { title: { equals: CARTOON_TITLE } },
+    limit: 1,
+  })
+  if (!cartoonExists.totalDocs) {
+    const svg = await readFile(new URL('./assets/cartoon-sadak.svg', import.meta.url))
+    const data = await sharp(svg).png().toBuffer()
+    const image = await payload.create({
+      collection: 'media',
+      data: {
+        alt_hi: 'कार्टून: नेता नई सड़क का फीता काट रहे हैं, सड़क पर गड्ढे और उनमें फँसी कार',
+        credit: 'न्यूज़ोदय',
+      } as never,
+      file: { data, mimetype: 'image/png', name: 'demo-cartoon-sadak.png', size: data.length },
+    })
+    await payload.create({
+      collection: 'cartoons',
+      data: {
+        title: CARTOON_TITLE,
+        image: image.id,
+        caption: 'ठेकेदार बोले: इस बार गड्ढे भी नए डाले हैं',
+        date: hoursAgo(1),
+        language: 'hi',
+      } as never,
+    })
+    log('cartoon created')
+  }
+
+  // --- public reports ----------------------------------------------------
+  // Created already approved; the beforeChange hook sets the 7-day expiry
+  // from publishedAt being new, so it is set explicitly to stay in step.
+  created = 0
+  for (const r of PUBLIC_REPORTS) {
+    const existing = await payload.find({
+      collection: 'public-reports',
+      where: { title: { equals: r.title } },
+      limit: 1,
+    })
+    if (existing.totalDocs) continue
+    const cityId = await findId('cities', r.city)
+    let stateId: number | null = null
+    if (cityId) {
+      const c = await payload.findByID({ collection: 'cities', id: cityId, depth: 0 })
+      stateId = (c as { state?: number }).state ?? null
+    }
+    const photos: number[] = []
+    for (let i = 0; i < r.photos; i++) {
+      const id = await photo(`report-${r.city}-${r.category}-${i}`, 1200, 900)
+      if (id) photos.push(id)
+    }
+    const publishedAt = hoursAgo(r.hours)
+    await payload.create({
+      collection: 'public-reports',
+      data: {
+        title: r.title,
+        description: r.description,
+        category: r.category,
+        photos,
+        status: 'approved',
+        ...(cityId ? { city: cityId } : {}),
+        ...(stateId ? { state: stateId } : {}),
+        authorName: r.reporter,
+        metooCount: r.metoo,
+        publishedAt,
+        expiresAt: new Date(Date.parse(publishedAt) + 7 * 86_400_000).toISOString(),
+      } as never,
+    })
+    created++
+  }
+  log(`public reports: ${created} created`)
 
   // --- rates, election board, follow links -------------------------------
   // Refreshed on every run: the rates strip hides itself after two days.

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm generate:importmap && next dev -p 3001",
-    "build": "pnpm generate:importmap && next build",
+    "build": "pnpm generate:importmap && pnpm verify:importmap && next build",
     "start": "next start -p 3001",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -17,13 +17,15 @@
     "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/index.ts",
     "seed:geo": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/geo.ts",
     "seed:demo": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/demo.ts",
-    "touch": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/touch.ts"
+    "touch": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/touch.ts",
+    "verify:importmap": "cross-env NODE_OPTIONS=--no-deprecation tsx src/verify-importmap.ts"
   },
   "dependencies": {
     "@newsodaya/types": "workspace:*",
     "@payloadcms/db-postgres": "3.88.0",
     "@payloadcms/next": "3.88.0",
     "@payloadcms/richtext-lexical": "3.88.0",
+    "@payloadcms/storage-azure": "3.88.0",
     "@payloadcms/storage-s3": "3.88.0",
     "@payloadcms/ui": "3.88.0",
     "cross-env": "^7.0.3",

@@ -15,6 +15,7 @@ import { z } from 'zod'
 import { DB, type Db } from '../database/database.module'
 import {
   articles,
+  cartoons,
   cities,
   media,
   quizzes,
@@ -199,6 +200,61 @@ export class QuizController {
   }
 }
 
+/** आज का कार्टून. Newest first, never one dated in the future. */
+@Controller('cartoons')
+export class CartoonsController {
+  constructor(@Inject(DB) private readonly db: Db) {}
+
+  @Public()
+  @CacheFor(300, 1800)
+  @Get()
+  async recent(@Query() query: Record<string, string>) {
+    const limit = Math.min(Number(query.limit) || 1, 10)
+    const rows = await this.db
+      .select({
+        id: cartoons.id,
+        title: cartoons.title,
+        caption: cartoons.caption,
+        date: cartoons.date,
+        url: media.url,
+        altHi: media.altHi,
+        credit: media.credit,
+        width: media.width,
+        height: media.height,
+      })
+      .from(cartoons)
+      .innerJoin(media, eq(cartoons.imageId, media.id))
+      .where(
+        and(
+          eq(cartoons.language, query.lang === 'en' ? 'en' : 'hi'),
+          isNotNull(cartoons.date),
+          lt(cartoons.date, sql`now()`),
+        ),
+      )
+      .orderBy(desc(cartoons.date), desc(cartoons.id))
+      .limit(limit)
+
+    // The original upload, not a cropped size: a cartoon cut to 16:9 loses
+    // its punchline.
+    const data = rows
+      .filter((r) => r.url)
+      .map((r) => ({
+        id: r.id,
+        title: r.title ?? '',
+        caption: r.caption,
+        image: {
+          url: r.url!,
+          alt: r.altHi ?? r.title ?? '',
+          credit: r.credit ?? undefined,
+          width: r.width ? Number(r.width) : undefined,
+          height: r.height ? Number(r.height) : undefined,
+        },
+        date: (r.date ?? new Date()).toISOString(),
+      }))
+    return { data, meta: { nextCursor: null, count: data.length } }
+  }
+}
+
 /**
  * Current weather for a city, from Open-Meteo (no key, no account).
  *
@@ -368,6 +424,7 @@ export class PushController {
   controllers: [
     WebStoriesController,
     QuizController,
+    CartoonsController,
     WeatherController,
     SuggestController,
     PushController,

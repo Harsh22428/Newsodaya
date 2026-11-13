@@ -382,7 +382,7 @@ export class FeedService {
    * Exactly six, because the sketch says "6 लाइन होगी" and the box is a fixed
    * height -- returning a variable count would make it shift.
    */
-  async breaking(lang: string) {
+  async breaking(lang: string, limit = 6) {
     const rows = await this.db
       .select({
         id: articles.id,
@@ -395,7 +395,7 @@ export class FeedService {
       .leftJoin(sections, eq(articles.sectionId, sections.id))
       .where(and(this.publishedWhere(lang), eq(articles.isBreaking, true)))
       .orderBy(desc(articles.publishedAt))
-      .limit(6)
+      .limit(limit)
 
     return rows.map((r) => ({
       id: r.id,

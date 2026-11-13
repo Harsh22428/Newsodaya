@@ -8,9 +8,7 @@ import { localePath, type Lang } from '@/lib/i18n'
  * The five-item bottom bar from the sketch (PRD §6.1).
  *
  * Five is the ceiling, not a target: Devanagari labels are wider than Latin
- * and a sixth item makes them collapse into ellipses on a 360px screen. That
- * is why शॉर्ट खबरें and सत्यापन/संपादकीय were merged into one tab with a
- * badge rather than given a tab each.
+ * and a sixth item makes them collapse into ellipses on a 360px screen.
  *
  * Profile is anchored bottom-right AND top-right, per the sketch note
  * "Profile नीचे-ऊपर सेम ही रहेगा".
@@ -29,7 +27,12 @@ const ICONS = {
       <path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" />
     </>
   ),
-  flash: <path d="M13 3 5 13.5h6L10 21l9-11h-6.2L13 3Z" />,
+  editorial: (
+    <>
+      <path d="M14 4H5v16h14v-9M10 14l1-4 7-7 3 3-7 7-4 1Z" />
+      <path d="m16 5 3 3M8 17h8" />
+    </>
+  ),
   report: (
     <>
       <path d="M4 10v4h3l8 4.5v-13L7 10H4Z" />
@@ -45,11 +48,11 @@ const ICONS = {
 } as const
 
 const TABS = [
-  { href: '/', icon: 'home', label: 'होम' },
+  { href: '/', icon: 'home', label: 'Home' },
   { href: '/rashifal', icon: 'sun', label: 'राशिफल' },
-  { href: '/short-news', icon: 'flash', label: 'शॉर्ट खबरें' },
-  { href: '/public-report', icon: 'report', label: 'पब्लिक रिपोर्ट' },
-  { href: '/profile', icon: 'user', label: 'प्रोफाइल' },
+  { href: '/sampadkiya', icon: 'editorial', label: 'संपादकीय' },
+  { href: '/public-report', icon: 'report', label: 'Public Report' },
+  { href: '/profile', icon: 'user', label: 'Profile' },
 ] as const
 
 export function BottomTabBar({ lang }: { lang: Lang }) {

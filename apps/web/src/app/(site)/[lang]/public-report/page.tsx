@@ -2,7 +2,14 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getConfig, getPublicReports } from '@/lib/api'
 import { isLang } from '@/lib/routing'
-import { ReportFab, ReportIntro, ReportItem } from '@/components/publicreport'
+import {
+  ReportFab,
+  ReportFeature,
+  ReportIntro,
+  ReportItem,
+  ReportRail,
+  UgcDisclaimer,
+} from '@/components/publicreport'
 import { EmptyState } from '@/components/ui'
 
 export const revalidate = 60
@@ -37,25 +44,41 @@ export default async function PublicReportPage({
   ])
   const disclaimer = config.legal.ugcDisclaimer
 
+  const [first, ...rest] = reports.data
+
   return (
-    <div className="wrap max-w-[760px] py-6">
-      <h1 className="mb-4 font-display text-3xl font-bold tracking-[-0.015em]">पब्लिक रिपोर्ट</h1>
-      <ReportIntro disclaimer={disclaimer} />
+    <div className="wrap py-6">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_336px] xl:gap-10">
+        <div className="min-w-0">
+          <h1 className="mb-4 font-display text-3xl font-bold tracking-[-0.015em]">पब्लिक रिपोर्ट</h1>
+          <ReportIntro />
 
-      {reports.data.length === 0 ? (
-        <EmptyState
-          title="अभी कोई रिपोर्ट प्रकाशित नहीं हुई है"
-          hint="पहली रिपोर्ट आप पोस्ट करें — मॉडरेशन के बाद यह सबको दिखेगी।"
-        />
-      ) : (
-        <div>
-          {reports.data.map((r) => (
-            <ReportItem key={r.id} report={r} disclaimer={disclaimer} />
-          ))}
+          {!first ? (
+            <EmptyState
+              title="अभी कोई रिपोर्ट प्रकाशित नहीं हुई है"
+              hint="पहली रिपोर्ट आप पोस्ट करें — मॉडरेशन के बाद यह सबको दिखेगी।"
+            />
+          ) : (
+            <div>
+              <ReportFeature report={first} />
+              {rest.map((r) => (
+                <ReportItem key={r.id} report={r} />
+              ))}
+            </div>
+          )}
         </div>
-      )}
 
-      <ReportFab />
+        <ReportRail reports={reports.data} active={category} />
+      </div>
+
+      <div className="mt-6">
+        <UgcDisclaimer text={disclaimer} />
+      </div>
+
+      {/* On a wide screen the rail carries the same call to action. */}
+      <div className="lg:hidden">
+        <ReportFab />
+      </div>
     </div>
   )
 }

@@ -38,10 +38,12 @@ function PinIcon() {
   )
 }
 
+// English on both editions: these are English words, and written in
+// Devanagari (वीडियो, वेब स्टोरीज़) they read worse, not more Hindi.
 const FORMAT_NAV = [
-  { slug: 'video', hi: 'वीडियो', en: 'Video' },
-  { slug: 'photos', hi: 'फोटो', en: 'Photos' },
-  { slug: 'web-stories', hi: 'वेब स्टोरीज़', en: 'Web Stories' },
+  { slug: 'video', label: 'Video' },
+  { slug: 'photos', label: 'Photos' },
+  { slug: 'web-stories', label: 'Web Stories' },
 ]
 
 /**
@@ -50,7 +52,7 @@ const FORMAT_NAV = [
  *   date line        scrolls away
  *   logo row         sticky  (slides out on a phone while scrolling down)
  *   section nav      sticky
- *   breaking ticker  scrolls away; not shown on home, which has the box
+ *   breaking ticker  scrolls away; opens the /breaking list
  *   trending chips   scrolls away
  *
  * All five used to sit inside one sticky element. Measured on a 412x839
@@ -110,7 +112,7 @@ export function Header({
               chip: this row has six things in it and no wrap, so SOMETHING has
               to give when a 360px phone cannot hold them all. The chip is the
               one that can -- it truncates. */}
-          <Link href={localePath('/', lang)} className="shrink-0" aria-label="Newsodaya — होम">
+          <Link href={localePath('/', lang)} className="shrink-0" aria-label="Newsodaya — Home">
             <Logo lang={lang} />
           </Link>
 
@@ -154,11 +156,11 @@ export function Header({
               <Link
                 href={localePath('/profile', lang)}
                 className="ml-1 flex items-center gap-2 rounded-full py-1 pr-2.5 pl-1 hover:bg-[var(--surface2)]"
-                aria-label="प्रोफाइल"
+                aria-label="Profile"
               >
                 <Avatar name={user.name} size={28} />
                 <span className="hidden text-sm font-medium sm:inline">
-                  {user.name.split(' ')[0] ?? 'प्रोफाइल'}
+                  {user.name.split(' ')[0] ?? 'Profile'}
                 </span>
               </Link>
             ) : (
@@ -167,37 +169,40 @@ export function Header({
                 size="sm"
                 className="ml-1 shrink-0 px-2.5 whitespace-nowrap sm:px-3"
               >
-                लॉगिन
+                Login
               </LinkButton>
             )}
           </div>
         </div>
 
-        <nav className="wrap" aria-label="सेक्शन">
-          <NavRow
-            homeHref={localePath('/', lang)}
-            homeLabel={lang === 'en' ? 'Home' : 'होम'}
-            items={[
-              ...topNav.map((s) => ({
-                slug: s.slug,
-                href: localePath(`/${s.slug}`, lang),
-                label: lang === 'en' ? (s.name_en ?? s.name_hi) : s.name_hi,
-              })),
-              // The format hubs are not CMS sections -- they cut across all
-              // of them -- so they are appended here rather than seeded.
-              ...FORMAT_NAV.map((f) => ({
-                slug: f.slug,
-                href: localePath(`/${f.slug}`, lang),
-                label: lang === 'en' ? f.en : f.hi,
-              })),
-            ]}
-          />
+        <nav className="navband" aria-label="सेक्शन">
+          <div className="wrap">
+            <NavRow
+              homeHref={localePath('/', lang)}
+              homeLabel="Home"
+              lang={lang}
+              items={[
+                ...topNav.map((s) => ({
+                  slug: s.slug,
+                  href: localePath(`/${s.slug}`, lang),
+                  label: lang === 'en' ? (s.name_en ?? s.name_hi) : s.name_hi,
+                })),
+                // The format hubs are not CMS sections -- they cut across all
+                // of them -- so they are appended here rather than seeded.
+                ...FORMAT_NAV.map((f) => ({
+                  slug: f.slug,
+                  href: localePath(`/${f.slug}`, lang),
+                  label: f.label,
+                })),
+              ]}
+            />
+          </div>
         </nav>
       </header>
 
       {/* Only rendered when there IS breaking news, so it does not occupy
           height on a quiet day. */}
-      {breaking.length > 0 && <BreakingTicker items={breaking} />}
+      {breaking.length > 0 && <BreakingTicker items={breaking} lang={lang} />}
 
       {config.trendingChips.length > 0 && (
         <div className="border-b border-[var(--border)] bg-[var(--surface)]">
@@ -207,7 +212,7 @@ export function Header({
                 aria-hidden
                 className="flex flex-none items-center pr-1 text-xs font-bold tracking-[var(--tracking-label)] text-[var(--fg-faint)] uppercase"
               >
-                ट्रेंडिंग
+                Trending
               </span>
               {config.trendingChips.map((t) => (
                 <Chip key={t.slug} href={localePath(`/tag/${t.slug}`, lang)}>

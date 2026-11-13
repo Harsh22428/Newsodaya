@@ -34,6 +34,12 @@ export const Media: CollectionConfig = {
   },
   fields: [
     {
+      name: 'prefix',
+      type: 'text',
+      defaultValue: 'media',
+      admin: { hidden: true, readOnly: true },
+    },
+    {
       name: 'alt_hi',
       type: 'text',
       required: true,

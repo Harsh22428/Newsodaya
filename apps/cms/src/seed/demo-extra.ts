@@ -446,3 +446,109 @@ export const RATES = {
     { crop: 'गन्ना', market: 'मेरठ', price: 370 },
   ],
 }
+
+/**
+ * Citizen reports, already approved, so the feed has something to show. In a
+ * real database these only ever arrive through the API as `pending`.
+ */
+export interface DemoReport {
+  title: string
+  description: string
+  category: 'road' | 'water' | 'electricity' | 'sanitation' | 'other'
+  city: string
+  reporter: string
+  hours: number
+  metoo: number
+  photos: number
+}
+
+export const PUBLIC_REPORTS: DemoReport[] = [
+  {
+    title: 'वार्ड 12 की मुख्य सड़क तीन महीने से खुदी पड़ी है',
+    description:
+      'पाइपलाइन डालने के लिए सड़क खोदी गई थी, लेकिन उसके बाद मरम्मत नहीं हुई। बारिश में पूरा रास्ता कीचड़ से भर जाता है और रोज़ दो-पहिया वाहन फिसलते हैं। स्कूल जाने वाले बच्चों को सबसे ज़्यादा दिक्कत है।',
+    category: 'road',
+    city: 'gonda',
+    reporter: 'सुनील यादव',
+    hours: 2,
+    metoo: 148,
+    photos: 2,
+  },
+  {
+    title: 'चार दिन से नलों में पानी नहीं, टैंकर भी नहीं पहुँचा',
+    description:
+      'आलमबाग की तीन गलियों में चार दिन से जलापूर्ति बंद है। जल संस्थान में शिकायत दर्ज कराई, पर अब तक कोई टैंकर नहीं आया। लोग हैंडपंप से पानी भरने को मजबूर हैं।',
+    category: 'water',
+    city: 'lucknow',
+    reporter: 'नेहा श्रीवास्तव',
+    hours: 5,
+    metoo: 96,
+    photos: 1,
+  },
+  {
+    title: 'ट्रांसफ़ॉर्मर जला, 200 घरों की बिजली एक हफ़्ते से गुल',
+    description:
+      'मोहल्ले का ट्रांसफ़ॉर्मर पिछले सोमवार को जल गया था। बिजली विभाग ने बदलने का भरोसा दिया, लेकिन अब तक नया ट्रांसफ़ॉर्मर नहीं लगा। गर्मी में बुज़ुर्गों और बीमारों की हालत खराब है।',
+    category: 'electricity',
+    city: 'bahraich',
+    reporter: 'मोहम्मद आरिफ़',
+    hours: 9,
+    metoo: 211,
+    photos: 1,
+  },
+  {
+    title: 'बस अड्डे के पास कूड़े का ढेर, हफ़्तों से नहीं उठा',
+    description:
+      'रोडवेज़ बस अड्डे के ठीक बगल में कूड़े का बड़ा ढेर लग गया है। बदबू के कारण यात्रियों का खड़ा होना मुश्किल है और आवारा पशु पूरे रास्ते में कूड़ा फैला देते हैं।',
+    category: 'sanitation',
+    city: 'balrampur',
+    reporter: 'राकेश मिश्रा',
+    hours: 14,
+    metoo: 73,
+    photos: 2,
+  },
+  {
+    title: 'स्कूल के सामने का नाला खुला, कभी भी हो सकता है हादसा',
+    description:
+      'प्राथमिक विद्यालय के गेट के सामने का नाला महीनों से खुला है। छोटे बच्चे रोज़ इसके किनारे से गुज़रते हैं। अभिभावकों ने कई बार नगर पालिका से ढक्कन लगाने की माँग की है।',
+    category: 'other',
+    city: 'varanasi',
+    reporter: 'पूजा पांडेय',
+    hours: 20,
+    metoo: 132,
+    photos: 1,
+  },
+  {
+    title: 'स्ट्रीट लाइटें बंद, शाम होते ही अँधेरे में डूब जाती है कॉलोनी',
+    description:
+      'कॉलोनी की 18 में से 15 स्ट्रीट लाइटें दो महीने से खराब हैं। रात में महिलाओं और बुज़ुर्गों का बाहर निकलना मुश्किल हो गया है। हाल में दो चेन-स्नैचिंग की घटनाएँ भी हुई हैं।',
+    category: 'electricity',
+    city: 'patna',
+    reporter: 'अमित कुमार',
+    hours: 28,
+    metoo: 58,
+    photos: 1,
+  },
+  {
+    title: 'हैंडपंप से निकल रहा है गंदा पानी',
+    description:
+      'गाँव के दोनों सरकारी हैंडपंपों से पीला और बदबूदार पानी निकल रहा है। कई बच्चों को पेट की शिकायत हुई है। ग्रामीणों ने पानी की जाँच कराने की माँग की है।',
+    category: 'water',
+    city: 'jaipur',
+    reporter: 'सीमा चौधरी',
+    hours: 40,
+    metoo: 47,
+    photos: 1,
+  },
+  {
+    title: 'हाईवे से जुड़ी लिंक रोड पर गहरे गड्ढे, रोज़ हो रहे हादसे',
+    description:
+      'लिंक रोड पर एक किलोमीटर में दर्जनों गड्ढे हैं। रात में ये दिखाई नहीं देते और पिछले एक महीने में पाँच बाइक सवार घायल हो चुके हैं।',
+    category: 'road',
+    city: 'bhopal',
+    reporter: 'विकास शर्मा',
+    hours: 55,
+    metoo: 89,
+    photos: 2,
+  },
+]
