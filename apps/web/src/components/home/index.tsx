@@ -400,41 +400,6 @@ export function SectionStrip({
 }
 
 /**
- * संपादक की पसंद, as a ranked list.
- *
- * Deliberately built from `isEditorPick` on the home feed rather than from a
- * "most read" endpoint -- there isn't one, and inventing a popularity ranking
- * out of nothing would be a lie in the shape of a number. The numerals are
- * editorial ordering, and the block is titled so it says exactly that.
- */
-export function EditorPicks({ articles, lang }: { articles: Card[]; lang: Lang }) {
-  if (articles.length === 0) return null
-
-  return (
-    <section className="railbox">
-      <BlockTitle title="संपादक की पसंद" />
-      <ol className="ranklist">
-        {articles.slice(0, 5).map((a, i) => (
-          <li key={a.id}>
-            <span className="rank" aria-hidden>
-              {i + 1}
-            </span>
-            <Link href={localePath(a.href, lang)} className="group min-w-0 flex-1">
-              <h3 className="line-clamp-3 font-display text-base leading-snug font-bold group-hover:text-[var(--dawn3)]">
-                {a.title}
-              </h3>
-              <div className="mt-1">
-                <Kicker section={a.section?.name_hi} publishedAt={a.publishedAt} lang={lang} />
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ol>
-    </section>
-  )
-}
-
-/**
  * आपके शहर की खबरें — the block the CityPrompt turns into once a city is set.
  *
  * PRD §6.2 block 5 has always specified both halves of this; only the prompt
@@ -578,12 +543,20 @@ export function StateBlock({ states, lang }: { states: StateRef[]; lang: Lang })
  * card slot cuts off the speech bubble, which is the joke. Width and height
  * come from the upload, so the box reserves its height before the image loads.
  */
-export function CartoonBox({ cartoon, siteUrl }: { cartoon: Cartoon; siteUrl: string }) {
+export function CartoonBox({
+  cartoon,
+  siteUrl,
+  headingId = 'cartoon-heading',
+}: {
+  cartoon: Cartoon
+  siteUrl: string
+  headingId?: string
+}) {
   const { image } = cartoon
   return (
-    <section className="cartoonbox" aria-labelledby="cartoon-heading">
+    <section className="cartoonbox" aria-labelledby={headingId}>
       <header>
-        <h2 id="cartoon-heading">
+        <h2 id={headingId}>
           आज का <span lang="en">AI</span> कार्टून
         </h2>
         <span className="text-xs opacity-80">{timeAgo(cartoon.date)}</span>

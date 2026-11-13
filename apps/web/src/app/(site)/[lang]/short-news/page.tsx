@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getShortNews, getShortNewsDates } from '@/lib/api'
+import { getArticle, getFormatFeed, getShortNews } from '@/lib/api'
 import { isLang, localePath } from '@/lib/routing'
 import { istDateKey } from '@/lib/format'
-import { FlashHeader, FlashItem, ShortNewsDeck } from '@/components/shortnews'
+import { FlashItem } from '@/components/shortnews'
 import { AdSlot } from '@/components/ads/AdSlot'
 import { EmptyState } from '@/components/ui'
+import { EditorialRail } from '@/components/home/EditorialRail'
+import { VideoReels } from '@/components/shortnews/VideoReels'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
 
@@ -27,24 +29,22 @@ export default async function ShortNewsPage({
 }) {
   const { lang } = await params
   if (!isLang(lang)) notFound()
-  const cards = (await searchParams).view === 'cards'
+  const cards = (await searchParams).view !== 'list'
 
-  const [feed, dates] = await Promise.all([
+  const [feed, videoFeed] = await Promise.all([
     getShortNews({ lang, limit: 40 }),
-    getShortNewsDates(lang),
+    getFormatFeed('video', { lang, limit: 20 }),
   ])
+  const videoResults = await Promise.allSettled(videoFeed.data.map((video) => getArticle(String(video.id), lang)))
+  const videos = videoResults.flatMap((result) => result.status === 'fulfilled' && result.value.videoUrl ? [result.value] : [])
   const today = istDateKey()
 
   return (
     <div className="wrap max-w-[760px] py-6">
-      <FlashHeader date={today} dates={dates} />
-
-      {/* Two views of one list. Links, not a client toggle: each is a URL a
-          reader can keep, and the choice survives a reload. */}
-      {feed.data.length > 0 && (
+      {(feed.data.length > 0 || videos.length > 0) && (
         <nav aria-label="व्यू" className="mb-4 flex gap-2 text-sm">
           <Link
-            href={localePath('/short-news', lang)}
+            href={`${localePath('/short-news', lang)}?view=list`}
             aria-current={!cards ? 'page' : undefined}
             className="chip"
           >
@@ -55,15 +55,23 @@ export default async function ShortNewsPage({
             aria-current={cards ? 'page' : undefined}
             className="chip"
           >
-            कार्ड — एक बार में एक खबर
+            वीडियो रील
           </Link>
         </nav>
       )}
 
-      {feed.data.length === 0 ? (
+      {cards && videos.length > 0 && (
+        <EditorialRail
+          title="शॉर्ट वीडियो"
+          lang={lang}
+          articles={videos.map((video) => ({ ...video, href: `/short-news?view=cards#video-${video.id}` }))}
+        />
+      )}
+
+      {cards ? (
+        videos.length > 0 ? <VideoReels videos={videos} /> : <EmptyState title="अभी कोई शॉर्ट वीडियो प्रकाशित नहीं हुआ है" />
+      ) : feed.data.length === 0 ? (
         <EmptyState title="आज अभी कोई शॉर्ट खबर नहीं" hint="दिन भर में खबरें जुड़ती रहेंगी।" />
-      ) : cards ? (
-        <ShortNewsDeck items={feed.data} siteUrl={SITE_URL} dateKey={today} />
       ) : (
         <div>
           {feed.data.map((item, i) => (

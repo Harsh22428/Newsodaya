@@ -207,6 +207,12 @@ export default async function HomePage({
           {/* Counting day only: the desk switches this on in the CMS. Under
               the lead, not over it -- the board is context for the lead story,
               and on results day the lead IS the result. */}
+          {cartoon && (
+            <div className="lg:hidden">
+              <CartoonBox cartoon={cartoon} siteUrl={SITE_URL} headingId="mobile-cartoon-heading" />
+            </div>
+          )}
+
           {config.election && <ElectionBoard election={config.election} lang={lang} />}
 
           <RatesStrip rates={config.rates} weather={weather} />
@@ -333,7 +339,11 @@ export default async function HomePage({
             )}
           </section>
 
-          {cartoon && <CartoonBox cartoon={cartoon} siteUrl={SITE_URL} />}
+          {cartoon && (
+            <div className="hidden lg:block">
+              <CartoonBox cartoon={cartoon} siteUrl={SITE_URL} />
+            </div>
+          )}
 
           {/* Hidden below lg only because the mobile verticals block above
               already renders these two, much further up the page. */}
