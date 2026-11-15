@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import type { AppConfig, AuthUser } from '@newsodaya/types'
 import { localePath, type Lang } from '@/lib/i18n'
-import { formatDateLine, formatTime } from '@/lib/format'
+import { formatTime } from '@/lib/format'
 import { Avatar, Chip, LinkButton } from '@/components/ui'
 import { BreakingTicker } from './BreakingTicker'
 import { Logo } from './Logo'
 import { NavRow } from './NavRow'
 import { ThemeToggle } from './ThemeToggle'
+import { HeaderCalendar } from './HeaderCalendar'
 
 /**
  * Inline SVG, not an icon package.
@@ -90,8 +91,8 @@ export function Header({
           is; seven of the eight reference sites lead with one. */}
       <div className="border-b border-[var(--border)] bg-[var(--surface2)]">
         <div className="wrap flex items-center justify-between gap-3 py-1.5 text-xs text-[var(--fg-soft)]">
-          <span>
-            <time>{formatDateLine(new Date(), lang)}</time>
+          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+            <HeaderCalendar lang={lang} />
             {fresh && (
               <>
                 <span aria-hidden> · </span>
@@ -99,8 +100,8 @@ export function Header({
                 <time dateTime={updatedAt}>{formatTime(updatedAt!, lang)}</time>
               </>
             )}
-          </span>
-          <span className="hidden text-[var(--fg-faint)] xs:inline">
+          </div>
+          <span className="hidden shrink-0 text-[var(--fg-faint)] lg:inline">
             {lang === 'en' ? 'The first ray of truth' : 'सच की पहली किरण'}
           </span>
         </div>
