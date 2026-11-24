@@ -255,18 +255,25 @@ export const publicReports = payload.table('public_reports', {
   updatedAt: timestamp('updated_at', { withTimezone: true }),
 })
 
+export const horoscopeEditions = payload.table('horoscope_editions', {
+  id: serial('id').primaryKey(),
+  date: varchar('date').notNull(),
+  publishAt: timestamp('publish_at', { withTimezone: true }),
+})
+
 export const horoscope = payload.table('horoscope', {
   id: serial('id').primaryKey(),
-  sign: varchar('sign'),
-  date: timestamp('date', { withTimezone: true }),
-  language: varchar('language'),
-  text: varchar('text'),
+  sign: varchar('sign').notNull(),
+  language: varchar('language').notNull(),
+  text: varchar('text').notNull(),
   love: varchar('love'),
   career: varchar('career'),
   health: varchar('health'),
   luckyColor: varchar('lucky_color'),
   luckyNumber: varchar('lucky_number'),
   direction: varchar('direction'),
+  editionId: integer('edition_id').notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }),
 })
 
 export const abuseReports = payload.table('abuse_reports', {
@@ -407,6 +414,7 @@ export const payloadSchema = {
   publicReports,
   publicReportsRels,
   horoscope,
+  horoscopeEditions,
   abuseReports,
   jobPosts,
   adhyatmPosts,

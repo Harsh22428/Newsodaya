@@ -5,9 +5,6 @@
  * `background: var(--surface)` so the value re-resolves when [data-theme]
  * flips. Plain `@theme` would bake in the light hex and dark mode would break.
  */
-@import 'tailwindcss';
-@import '@newsodaya/ui-tokens/css';
-
 @theme inline {
   /* Semantic -- what components should use */
   --color-bg: var(--bg);

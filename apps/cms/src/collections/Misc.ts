@@ -1,7 +1,8 @@
-import type { CollectionConfig } from 'payload'
+import { APIError, type CollectionConfig } from 'payload'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { anyone, isAdmin, isEditorOrAbove, isModeratorOrAbove } from '../access'
 import { slugField, languageField } from '../fields/shared'
+import { istDateKey } from '../fields/publicationTime'
 
 /**
  * Report-abuse sink. Required on every UGC post under IT Rules 2021 §3(1)(d)
@@ -117,14 +118,50 @@ export const Redirects: CollectionConfig = {
   ],
 }
 
-/** राशिफल — daily, auto-refreshed at 05:00 IST (PRD §6.6). */
 export const Horoscope: CollectionConfig = {
   slug: 'horoscope',
-  labels: { singular: 'Horoscope', plural: 'राशिफल' },
-  admin: { useAsTitle: 'sign', defaultColumns: ['sign', 'date', 'language'], group: 'Verticals' },
-  access: { read: anyone, create: isEditorOrAbove, update: isEditorOrAbove, delete: isAdmin },
+  labels: { singular: 'राशि का राशिफल', plural: 'राशिफल प्रविष्टियाँ' },
+  admin: { useAsTitle: 'sign', defaultColumns: ['sign', 'edition', 'language'], group: 'Verticals' },
+  access: {
+    read: ({ req }) => {
+      if (req.user) return true
+      const now = new Date()
+      return {
+        'edition.date': { less_than_equal: istDateKey(now) },
+        'edition.publishAt': { less_than_equal: now.toISOString() },
+      }
+    },
+    create: isEditorOrAbove,
+    update: isEditorOrAbove,
+    delete: isAdmin,
+  },
   defaultSort: '-date',
+  hooks: {
+    beforeValidate: [
+      async ({ data, originalDoc, req }) => {
+        const relation = data?.edition ?? originalDoc?.edition
+        const id = typeof relation === 'object' ? relation?.id : relation
+        if (!data || !id) return data
+        const edition = await req.payload.findByID({
+          collection: 'horoscope-editions',
+          id,
+          select: { date: true },
+          req,
+        })
+        if (!edition.date) throw new APIError('राशिफल की तारीख चुनें।', 400)
+        return { ...data, date: `${edition.date}T00:00:00.000Z` }
+      },
+    ],
+  },
   fields: [
+    {
+      name: 'edition',
+      type: 'relationship',
+      relationTo: 'horoscope-editions',
+      label: 'राशिफल की तारीख',
+      required: true,
+      index: true,
+    },
     {
       name: 'sign',
       type: 'select',
@@ -145,7 +182,7 @@ export const Horoscope: CollectionConfig = {
         { label: 'मीन (Pisces)', value: 'pisces' },
       ],
     },
-    { name: 'date', type: 'date', required: true, index: true },
+    { name: 'date', type: 'date', required: true, index: true, admin: { hidden: true } },
     languageField,
     { name: 'text', type: 'textarea', required: true, admin: { rows: 4 } },
     {

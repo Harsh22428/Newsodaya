@@ -81,6 +81,7 @@ export interface Config {
     states: State;
     districts: District;
     cities: City;
+    'horoscope-editions': HoroscopeEdition;
     horoscope: Horoscope;
     'adhyatm-posts': AdhyatmPost;
     'job-posts': JobPost;
@@ -93,7 +94,11 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    'horoscope-editions': {
+      predictions: 'horoscope';
+    };
+  };
   collectionsSelect: {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     'short-news': ShortNewsSelect<false> | ShortNewsSelect<true>;
@@ -109,6 +114,7 @@ export interface Config {
     states: StatesSelect<false> | StatesSelect<true>;
     districts: DistrictsSelect<false> | DistrictsSelect<true>;
     cities: CitiesSelect<false> | CitiesSelect<true>;
+    'horoscope-editions': HoroscopeEditionsSelect<false> | HoroscopeEditionsSelect<true>;
     horoscope: HoroscopeSelect<false> | HoroscopeSelect<true>;
     'adhyatm-posts': AdhyatmPostsSelect<false> | AdhyatmPostsSelect<true>;
     'job-posts': JobPostsSelect<false> | JobPostsSelect<true>;
@@ -256,9 +262,6 @@ export interface Article {
    */
   isBreaking?: boolean | null;
   isEditorPick?: boolean | null;
-  /**
-   * Set a future date to schedule.
-   */
   publishedAt?: string | null;
   viewCount?: number | null;
   createdBy?: (number | null) | CmsUser;
@@ -284,6 +287,7 @@ export interface Article {
  */
 export interface Media {
   id: number;
+  prefix?: string | null;
   /**
    * Describe the image for screen readers and for Google.
    */
@@ -708,11 +712,30 @@ export interface AbuseReport {
   createdAt: string;
 }
 /**
+ * तारीख सहेजें, राशियाँ जोड़ें और सभी के लिए एक प्रकाशन समय तय करें।
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "horoscope-editions".
+ */
+export interface HoroscopeEdition {
+  id: number;
+  date: string;
+  publishAt?: string | null;
+  predictions?: {
+    docs?: (number | Horoscope)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "horoscope".
  */
 export interface Horoscope {
   id: number;
+  edition: number | HoroscopeEdition;
   sign:
     | 'aries'
     | 'taurus'
@@ -954,6 +977,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'cities';
         value: number | City;
+      } | null)
+    | ({
+        relationTo: 'horoscope-editions';
+        value: number | HoroscopeEdition;
       } | null)
     | ({
         relationTo: 'horoscope';
@@ -1201,6 +1228,7 @@ export interface AbuseReportsSelect<T extends boolean = true> {
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
+  prefix?: T;
   alt_hi?: T;
   alt_en?: T;
   credit?: T;
@@ -1377,9 +1405,21 @@ export interface CitiesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "horoscope-editions_select".
+ */
+export interface HoroscopeEditionsSelect<T extends boolean = true> {
+  date?: T;
+  publishAt?: T;
+  predictions?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "horoscope_select".
  */
 export interface HoroscopeSelect<T extends boolean = true> {
+  edition?: T;
   sign?: T;
   date?: T;
   language?: T;

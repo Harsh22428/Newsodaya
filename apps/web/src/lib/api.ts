@@ -259,14 +259,13 @@ export const getPublicReports = (opts: { city?: string; category?: string; curso
 
 // ---------------------------------------------------------------- horoscope
 
-export const getHoroscope = (sign: string, lang = 'hi') =>
-  request<Horoscope>(`/horoscope/${sign}${qs({ lang })}`, {
-    tags: ['horoscope'],
-    revalidate: 1800,
+export const getHoroscope = (sign: string, lang = 'hi', date?: string) =>
+  request<Horoscope>(`/horoscope/${sign}${qs({ lang, date })}`, {
+    revalidate: 0,
   }).then((r) => r.data)
 
-export const getAllHoroscopes = (lang = 'hi') =>
-  soft<Horoscope[]>(`/horoscope${qs({ lang })}`, [], { tags: ['horoscope'], revalidate: 1800 })
+export const getAllHoroscopes = (lang = 'hi', date?: string) =>
+  soft<Horoscope[]>(`/horoscope${qs({ lang, date })}`, [], { revalidate: 0 })
 
 // --------------------------------------------------------------------- geo
 
