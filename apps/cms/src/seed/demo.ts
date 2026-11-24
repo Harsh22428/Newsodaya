@@ -13,6 +13,7 @@ import { readFile } from 'node:fs/promises'
 import { getPayload } from 'payload'
 import sharp from 'sharp'
 import config from '../payload.config'
+import { istDateKey } from '../fields/publicationTime'
 import {
   MORE_ARTICLES,
   PUBLIC_REPORTS,
@@ -527,12 +528,22 @@ async function main() {
   log(`short news: ${created} created, ${SHORT_NEWS.length - created} already present`)
 
   // --- horoscope -------------------------------------------------------
-  const today = new Date().toISOString().slice(0, 10)
+  const now = new Date()
+  const today = istDateKey(now)
+  const editionQuery = await payload.find({
+    collection: 'horoscope-editions',
+    where: { date: { equals: today } },
+    limit: 1,
+  })
+  const edition = editionQuery.docs[0] ?? await payload.create({
+    collection: 'horoscope-editions',
+    data: { date: today, publishAt: now.toISOString() },
+  })
   created = 0
   for (const [sign, text, colour, num] of SIGNS) {
     const existing = await payload.find({
       collection: 'horoscope',
-      where: { and: [{ sign: { equals: sign } }, { date: { equals: today } }] },
+      where: { edition: { equals: edition.id }, sign: { equals: sign }, language: { equals: 'hi' } },
       limit: 1,
     })
     if (existing.totalDocs) continue
@@ -540,6 +551,7 @@ async function main() {
       collection: 'horoscope',
       data: {
         sign,
+        edition: edition.id,
         date: today,
         language: 'hi',
         text,
@@ -549,7 +561,7 @@ async function main() {
         luckyColor: colour,
         luckyNumber: num,
         direction: 'उत्तर',
-      } as never,
+      },
     })
     created++
   }

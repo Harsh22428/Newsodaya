@@ -141,6 +141,29 @@ const dates = await get('/short-news/dates')
 check('/short-news/dates powers the archive picker', dates.status === 200 && (dates.json?.data ?? []).length > 0)
 
 // --- horoscope -------------------------------------------------------------
+const todayInIst = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Kolkata',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+}).format(new Date())
+const dailyRashi = await get(`/horoscope?lang=hi&date=${todayInIst}`)
+const dailyPredictions = dailyRashi.json?.data ?? []
+check(
+  'horoscope list returns predictions for the selected day only',
+  dailyRashi.status === 200 &&
+    dailyPredictions.length > 0 &&
+    dailyPredictions.every((row) => row.date === todayInIst),
+)
+const futureRashi = await get('/horoscope?lang=hi&date=2099-01-01')
+check(
+  'future horoscope editions are hidden',
+  futureRashi.status === 200 && futureRashi.json?.data?.length === 0,
+)
+const invalidRashi = await get('/horoscope?date=2026-02-30')
+check('invalid horoscope dates return 400', invalidRashi.status === 400)
+const invalidRashiLang = await get('/horoscope?lang=xx')
+check('invalid horoscope languages return 400', invalidRashiLang.status === 400)
 const rashi = await get('/horoscope/aries?lang=hi')
 check('/horoscope/aries returns 200', rashi.status === 200)
 check('horoscope has the fields the design shows', Boolean((rashi.json?.data ?? {}).luckyColor))

@@ -16,6 +16,7 @@ import { States, Districts, Cities } from './collections/Geo'
 import { Articles } from './collections/Articles'
 import { ShortNews } from './collections/ShortNews'
 import { PublicReports } from './collections/PublicReports'
+import { HoroscopeEditions } from './collections/HoroscopeEditions'
 import {
   AbuseReports,
   AdSlots,
@@ -111,6 +112,7 @@ export default buildConfig({
     States,
     Districts,
     Cities,
+    HoroscopeEditions,
     Horoscope,
     AdhyatmPosts,
     JobPosts,

@@ -1,4 +1,5 @@
 import type { Payload } from 'payload'
+import { istDateKey } from '../../fields/publicationTime'
 
 /**
  * "आज का डेस्क" — the work queue, rendered above the stock collection cards.
@@ -23,16 +24,6 @@ import type { Payload } from 'payload'
  * Read failures degrade to a dash rather than throwing. A dashboard that
  * 500s because one count query failed would lock staff out of the whole CMS.
  */
-
-/** IST is the newsroom's clock; the server's timezone is not. */
-function istDateKey(now = new Date()): string {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Kolkata',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(now)
-}
 
 function istLongDate(now = new Date()): string {
   return new Intl.DateTimeFormat('hi-IN', {
@@ -132,7 +123,7 @@ type Tile = {
 /** One-click starts for the things the desk creates most often. */
 const ACTIONS: { label: string; href: string; icon: IconName }[] = [
   { label: 'शॉर्ट खबर', href: '/admin/collections/short-news/create', icon: 'flash' },
-  { label: 'राशिफल', href: '/admin/collections/horoscope/create', icon: 'sun' },
+  { label: 'राशिफल शेड्यूल', href: '/admin/collections/horoscope-editions', icon: 'sun' },
   { label: 'मीडिया', href: '/admin/collections/media/create', icon: 'image' },
 ]
 
@@ -179,7 +170,7 @@ export async function BeforeDashboard({ payload, user }: { payload: Payload; use
           { publishedAt: { less_than_equal: nowIso } },
         ],
       }),
-      safeCount(payload, 'horoscope', { date: { equals: today } }),
+      safeCount(payload, 'horoscope', { 'edition.date': { equals: today } }),
     ])
 
   // 12 signs × 2 languages. Anything short of that and the राशिफल page has
@@ -216,7 +207,7 @@ export async function BeforeDashboard({ payload, user }: { payload: Payload; use
     {
       label: 'शेड्यूल्ड',
       hint: 'भविष्य में प्रकाशित होंगे',
-      href: '/admin/collections/articles?sort=-publishedAt',
+      href: `/admin/collections/articles?sort=publishedAt&where[or][0][and][0][_status][equals]=published&where[or][0][and][1][publishedAt][greater_than]=${encodeURIComponent(nowIso)}`,
       icon: 'clock',
       count: scheduled,
     },
@@ -236,7 +227,7 @@ export async function BeforeDashboard({ payload, user }: { payload: Payload; use
         horoscopeMissing === 0
           ? 'सभी 24 प्रविष्टियाँ तैयार'
           : 'प्रविष्टियाँ बाकी (12 राशि × 2 भाषा)',
-      href: '/admin/collections/horoscope?sort=-date',
+      href: '/admin/collections/horoscope-editions?sort=-date',
       icon: 'sun',
       count: horoscopeMissing,
       tone: 'attention',

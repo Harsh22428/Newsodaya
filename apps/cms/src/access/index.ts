@@ -37,7 +37,10 @@ export const isAdminField: FieldAccess = ({ req: { user } }) => has(user as Mayb
  */
 export const publishedOrStaff: Access = ({ req: { user } }) => {
   if (user) return true
-  return { _status: { equals: 'published' } }
+  return {
+    _status: { equals: 'published' },
+    publishedAt: { less_than_equal: new Date().toISOString() },
+  }
 }
 
 /**

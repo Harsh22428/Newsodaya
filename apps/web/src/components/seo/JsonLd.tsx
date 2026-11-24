@@ -11,6 +11,10 @@ import type { Article, ArticleCard } from '@newsodaya/types'
 
 const SITE_NAME = 'Newsodaya'
 
+function publisherLogo(siteUrl: string) {
+  return { '@type': 'ImageObject', url: `${siteUrl}/icon-512.png`, width: 512, height: 512 }
+}
+
 function Ld({ data }: { data: Record<string, unknown> }) {
   return (
     <script
@@ -30,7 +34,7 @@ export function OrganizationLd({ siteUrl }: { siteUrl: string }) {
         name: SITE_NAME,
         url: siteUrl,
         slogan: 'सच की पहली किरण',
-        logo: { '@type': 'ImageObject', url: `${siteUrl}/logo.png`, width: 600, height: 60 },
+        logo: publisherLogo(siteUrl),
         // 2026 Discover leans on local authority signals, so the country is
         // stated explicitly rather than inferred from the TLD.
         areaServed: { '@type': 'Country', name: 'India' },
@@ -98,7 +102,7 @@ export function NewsArticleLd({
         publisher: {
           '@type': 'NewsMediaOrganization',
           name: SITE_NAME,
-          logo: { '@type': 'ImageObject', url: `${siteUrl}/logo.png`, width: 600, height: 60 },
+          logo: publisherLogo(siteUrl),
         },
       }}
     />

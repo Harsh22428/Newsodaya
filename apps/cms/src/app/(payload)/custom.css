@@ -187,6 +187,39 @@ h3,
   white-space: nowrap;
 }
 
+.publication-time input {
+  width: 100%;
+  max-width: 23rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--nd-line-strong);
+  border-radius: var(--style-radius-s);
+  background: var(--theme-input-bg);
+  color: var(--theme-text);
+}
+
+.publication-time input:disabled {
+  background: var(--nd-surface-2);
+  color: var(--nd-muted);
+}
+
+.publication-time__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.publication-time__actions button {
+  min-height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--nd-accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 /* Payload's button links set their own foreground, including hover and
    disabled states. An unlayered link colour would override those rules. */
 a:not(.btn) {
@@ -314,8 +347,9 @@ a:not(.btn) {
 /* Brand block (components/admin/Brand.tsx#NavBrand). */
 .nd-navbrand {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
   width: 100%;
   padding: 4px 10px 18px;
   margin-bottom: 18px;
@@ -324,24 +358,13 @@ a:not(.btn) {
   text-decoration: none;
 }
 
-.nd-navbrand .nd-mark {
-  flex: none;
-  /* The mark is indigo on indigo here; a hairline keeps its edge. */
-  border-radius: 8px;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14);
-}
-
-.nd-navbrand__text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
-.nd-navbrand__name {
-  font-family: var(--nd-font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+.nd-navbrand__logo {
+  display: block;
+  width: min(100%, 180px);
+  height: auto;
+  padding: 0.5rem;
+  border-radius: var(--style-radius-s);
+  background: var(--color-base-50);
 }
 
 .nd-navbrand__sub {
@@ -349,7 +372,13 @@ a:not(.btn) {
   font-weight: 600;
   letter-spacing: 0.025em;
   text-transform: uppercase;
-  color: var(--nd-nav-muted);
+  color: var(--nd-nav-text);
+}
+
+.nd-mark {
+  display: block;
+  border-radius: 3px;
+  background: var(--color-base-50);
 }
 
 /* ------------------------------------------------------------- top header --- */
@@ -692,30 +721,15 @@ html[data-theme='dark'] .pill--style-error {
 }
 
 .nd-logo {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  display: block;
+  width: min(100%, 224px);
+  height: auto;
 }
 
-.nd-logo__name {
-  margin: 0;
-  font-family: var(--nd-font-display);
-  font-size: 1.9rem;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--theme-text);
-}
-
-.nd-logo__name em {
-  font-style: normal;
-  color: var(--nd-accent);
-}
-
-.nd-logo__tag {
-  margin: 4px 0 0;
-  font-size: 0.85rem;
-  color: var(--nd-muted);
+html[data-theme='dark'] .nd-logo {
+  padding: 0.5rem;
+  border-radius: var(--style-radius-s);
+  background: var(--color-base-50);
 }
 
 .template-minimal .btn--style-primary {

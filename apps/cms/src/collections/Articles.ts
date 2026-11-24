@@ -20,6 +20,7 @@ export const Articles: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'section', 'city', 'isBreaking', '_status', 'publishedAt'],
     group: 'Content',
+    components: { edit: { PublishButton: '/components/admin/PublicationTime#ArticlePublishButton' } },
     livePreview: {
       url: ({ data }) =>
         `${process.env.NEXT_PUBLIC_SITE_URL}/api/preview?slug=${data?.slug}&id=${data?.id}`,
@@ -224,12 +225,12 @@ export const Articles: CollectionConfig = {
     },
     {
       name: 'publishedAt',
+      label: 'प्रकाशन की तारीख और समय (IST)',
       type: 'date',
       index: true,
       admin: {
         position: 'sidebar',
-        date: { pickerAppearance: 'dayAndTime' },
-        description: 'Set a future date to schedule.',
+        components: { Field: '/components/admin/PublicationTime#ArticlePublicationTime' },
       },
       hooks: {
         beforeChange: [
