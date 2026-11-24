@@ -40,6 +40,7 @@
   --nd-muted: #6f6a67;
 
   --nd-accent: var(--nd-dawn-3);
+  --nd-accent-text: var(--color-base-50);
   --nd-accent-hover: oklch(0.46 0.17 27);
   --nd-accent-soft: color-mix(in srgb, var(--nd-dawn-3) 10%, transparent);
   --nd-ring: color-mix(in srgb, var(--nd-dawn-2) 35%, transparent);
@@ -107,6 +108,7 @@ html[data-theme='dark'] {
 
   /* Deep sun is too dark to read on a dark page; horizon orange is not. */
   --nd-accent: var(--nd-dawn-2);
+  --nd-accent-text: var(--color-base-1000);
   --nd-accent-hover: #f5a052;
   --nd-accent-soft: color-mix(in srgb, var(--nd-dawn-2) 14%, transparent);
 
@@ -185,7 +187,9 @@ h3,
   white-space: nowrap;
 }
 
-a {
+/* Payload's button links set their own foreground, including hover and
+   disabled states. An unlayered link colour would override those rules. */
+a:not(.btn) {
   color: var(--nd-accent);
 }
 
@@ -382,9 +386,9 @@ a {
 
 .btn--style-primary {
   --bg-color: var(--nd-accent);
-  --color: #ffffff;
+  --color: var(--nd-accent-text);
   --hover-bg: var(--nd-accent-hover);
-  --hover-color: #ffffff;
+  --hover-color: var(--nd-accent-text);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--nd-dawn-3) 35%, transparent);
 }
 
@@ -792,13 +796,13 @@ html[data-theme='dark'] .pill--style-error {
 .nd-action--primary {
   background: var(--nd-accent);
   border-color: var(--nd-accent);
-  color: #ffffff;
+  color: var(--nd-accent-text);
 }
 
 .nd-action--primary:hover {
   background: var(--nd-accent-hover);
   border-color: var(--nd-accent-hover);
-  color: #ffffff;
+  color: var(--nd-accent-text);
 }
 
 /* Queue rows keep the task first and the count secondary. */
