@@ -220,9 +220,8 @@ h3,
   text-underline-offset: 0.15em;
 }
 
-/* Payload's button links set their own foreground, including hover and
-   disabled states. An unlayered link colour would override those rules. */
-a:not(.btn) {
+/* Ordinary links use the accent. Buttons and navigation set their foreground. */
+:where(a:not(.btn)) {
   color: var(--nd-accent);
 }
 
@@ -235,6 +234,9 @@ a:not(.btn) {
  * chrome that says "this is the desk, not the live site" at a glance.
  */
 .nav {
+  align-self: start;
+  height: 100dvh;
+  overscroll-behavior-y: contain;
   background: var(--nd-nav-bg);
   border-right: 0;
   color: var(--nd-nav-text);
@@ -251,7 +253,62 @@ a:not(.btn) {
 }
 
 .nav__scroll {
+  overflow-anchor: none;
   scrollbar-width: none;
+}
+
+/* Keep the toggle at the viewport edge when the page or menu is scrolled. */
+.template-default__nav-toggler-wrapper {
+  position: fixed;
+}
+
+.template-default--nav-animate {
+  transition: none;
+}
+
+@media (max-width: 768px) {
+  .template-default.template-default--nav-hydrated,
+  .template-default.template-default--nav-open.template-default--nav-hydrated {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .template-default .nav {
+    position: fixed;
+    z-index: calc(var(--z-modal) + 1);
+    inset: 0 auto 0 0;
+    width: min(var(--nav-width), calc(100vw - 2rem));
+    visibility: hidden;
+  }
+
+  .template-default .nav--nav-open {
+    visibility: visible;
+  }
+
+  .template-default__nav-toggler-wrapper {
+    inset-inline-start: var(--gutter-h);
+  }
+
+  .template-default__nav-toggler-wrapper .hamburger {
+    display: block;
+  }
+
+  .template-default__wrap > .app-header {
+    position: sticky;
+    top: 0;
+    background: var(--nd-page);
+  }
+
+  .template-default__wrap .doc-controls {
+    top: var(--app-header-height);
+  }
+
+  .app-header__mobile-nav-toggler {
+    visibility: hidden;
+  }
+
+  .nav__header {
+    display: none;
+  }
 }
 
 /* Group headings: Content, Moderation, Geo... they are the map of the CMS. */
