@@ -85,7 +85,7 @@ export default async function SignPage({
 
       <AdSlot placement="rashifal-sign" size="336x280" className="my-7" />
 
-      <h2 className="mb-3 font-display text-xl font-bold">अन्य राशियाँ</h2>
+      <h2 className="mt-4 mb-3 font-display text-xl font-bold">अन्य राशियाँ</h2>
       <ZodiacGrid selected={sign} lang={lang} date={date === today ? undefined : date} />
     </div>
   )
