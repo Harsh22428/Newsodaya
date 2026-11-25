@@ -7,13 +7,15 @@ export function LogoMark({ size = 32 }: { size?: number }) {
 
 export function Logo({ size = 'md' }: { lang?: Lang; size?: 'md' | 'lg' }) {
   return (
-    <Image
-      src="/brand/newsodaya-horizontal-globe.png"
-      width={1000}
-      height={243}
-      alt="Newsodaya - Sach Ki Pahli Kiran"
-      priority={size === 'md'}
-      className={size === 'lg' ? 'h-auto w-[240px]' : 'h-auto w-[160px] sm:w-[200px]'}
-    />
+    <span className="site-wordmark">
+      <Image
+        src="/brand/newsodaya-horizontal-globe.png"
+        width={1000}
+        height={243}
+        alt="Newsodaya - Sach Ki Pahli Kiran"
+        priority={size === 'md'}
+        className={size === 'lg' ? 'h-auto w-[240px]' : 'h-auto w-[160px] sm:w-[200px]'}
+      />
+    </span>
   )
 }

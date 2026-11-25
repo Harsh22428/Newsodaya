@@ -40,6 +40,32 @@
     }
   }
 
+  .site-wordmark {
+    position: relative;
+    display: block;
+    width: fit-content;
+    isolation: isolate;
+  }
+
+  .site-wordmark::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -0.25rem -0.375rem;
+    border-radius: var(--radius-md);
+    background: var(--wordmark-bg, transparent);
+  }
+
+  :root[data-theme='dark'] .site-wordmark {
+    --wordmark-bg: var(--paper);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .site-wordmark {
+      --wordmark-bg: var(--paper);
+    }
+  }
+
   /* -------------------------------------------------------------- wrap ---
    * The page gutter.
    *
