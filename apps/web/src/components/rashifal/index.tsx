@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { Horoscope } from '@newsodaya/types'
+import { HOROSCOPE_DAYS_AHEAD, horoscopeDateAfter, type Horoscope } from '@newsodaya/types'
 import { z } from 'zod'
 import { localePath, type Lang } from '@/lib/i18n'
 
@@ -29,7 +29,9 @@ export const ZODIAC = [
 export function rashifalDay(value: string | string[] | undefined, today: string): string | null {
   if (value === undefined) return today
   const parsed = z.iso.date().safeParse(value)
-  return parsed.success && parsed.data <= today ? parsed.data : null
+  return parsed.success && parsed.data <= horoscopeDateAfter(today, HOROSCOPE_DAYS_AHEAD)
+    ? parsed.data
+    : null
 }
 
 export function RashifalDatePicker({
@@ -52,7 +54,7 @@ export function RashifalDatePicker({
           type="date"
           key={date}
           defaultValue={date}
-          max={today}
+          max={horoscopeDateAfter(today, HOROSCOPE_DAYS_AHEAD)}
           required
           className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2"
         />
