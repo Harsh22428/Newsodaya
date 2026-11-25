@@ -7,6 +7,12 @@ import { localePath, type Lang } from '@/lib/i18n'
 import { timeAgo } from '@/lib/format'
 import { orderStates, PRIORITY_STATE_COUNT, type StateRef } from '@/lib/geo'
 
+type StoryCardProps = {
+  article: Card
+  lang: Lang
+  showPublicationAge?: boolean
+}
+
 /**
  * Home-screen blocks, in the order the sketch specifies (PRD §6.2):
  * breaking box → ad → lead → card grid → city strip → short news → राशिफल.
@@ -73,8 +79,11 @@ export function BreakingBox({
  * before they have read a word, and putting it inline would add a fourth
  * horizontal band between the image and the headline.
  */
-export function LeadStory({ article, lang }: { article: Card; lang: Lang }) {
+export function LeadStory({ article, lang, showPublicationAge = true }: StoryCardProps) {
   const section = article.section?.name_hi
+  const city = article.city?.name_hi ?? article.city?.name_en
+  const live = article.format === 'live'
+  const publishedAt = showPublicationAge ? article.publishedAt : undefined
 
   return (
     <article>
@@ -92,34 +101,30 @@ export function LeadStory({ article, lang }: { article: Card; lang: Lang }) {
             sizes="(max-width: 767px) 100vw, (max-width: 1023px) 60vw, 560px"
             label={article.section?.name_hi}
           />
-          {/* Section, city and time ON the photo. The lead is the one story
-              whose desk and dateline the reader wants before they have read a
-              word, and stacking three separate bands between the picture and
-              the headline is what made the old hero feel like a card rather
-              than a front page. */}
-          <div className="leadmeta">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold tracking-[var(--tracking-label)] uppercase">
-              {article.format === 'live' && (
-                <span className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--breaking)] px-2 py-1 text-white">
-                  <span className="livedot" aria-hidden />
-                  LIVE
-                </span>
-              )}
-              {section && (
-                <span className="rounded-xs bg-[var(--dawn3)] px-2 py-1 text-white">{section}</span>
-              )}
-              {article.city && (
-                <span className="text-white/85">
-                  {article.city.name_hi ?? article.city.name_en}
-                </span>
-              )}
-              {article.publishedAt && (
-                <time dateTime={article.publishedAt} className="font-medium text-white/70 normal-case tracking-normal">
-                  {timeAgo(article.publishedAt, lang)}
-                </time>
-              )}
+          {(live || section || city || publishedAt) && (
+            <div className="leadmeta">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold tracking-[var(--tracking-label)] uppercase">
+                {live && (
+                  <span className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--breaking)] px-2 py-1 text-white">
+                    <span className="livedot" aria-hidden />
+                    LIVE
+                  </span>
+                )}
+                {section && (
+                  <span className="rounded-xs bg-[var(--dawn3)] px-2 py-1 text-white">{section}</span>
+                )}
+                {city && <span className="text-white/85">{city}</span>}
+                {publishedAt && (
+                  <time
+                    dateTime={publishedAt}
+                    className="font-medium text-white/70 normal-case tracking-normal"
+                  >
+                    {timeAgo(publishedAt, lang)}
+                  </time>
+                )}
+              </div>
             </div>
-          </div>
+          )}
         </div>
         <h2 className="mb-3 font-display text-[1.6rem] leading-[1.18] font-bold tracking-[-0.02em] text-balance group-hover:text-[var(--dawn3)] max-md:order-first sm:text-[2rem] md:mt-3.5 md:mb-0 md:text-[2.4rem] lg:text-[2.1rem] xl:text-[2.6rem]">
           {article.title}
@@ -154,9 +159,8 @@ export function ArticleCard({
   article,
   lang,
   ratio = '16/9',
-}: {
-  article: Card
-  lang: Lang
+  showPublicationAge = true,
+}: StoryCardProps & {
   ratio?: '16/9' | '4/3' | '1/1'
 }) {
   return (
@@ -174,19 +178,18 @@ export function ArticleCard({
           {article.title}
         </h3>
       </Link>
-      <div className="mt-1.5">
-        <Kicker
-          section={article.section?.name_hi}
-          publishedAt={article.publishedAt}
-          lang={lang}
-        />
-      </div>
+      <Kicker
+        className="mt-1.5"
+        section={article.section?.name_hi}
+        publishedAt={showPublicationAge ? article.publishedAt : undefined}
+        lang={lang}
+      />
     </article>
   )
 }
 
 /** A horizontal row card, for list contexts where an image column reads better. */
-export function ArticleRow({ article, lang }: { article: Card; lang: Lang }) {
+export function ArticleRow({ article, lang, showPublicationAge = true }: StoryCardProps) {
   return (
     <article className="flex gap-3 border-b border-[var(--border)] py-4 last:border-0">
       <div className="w-24 shrink-0 xs:w-28 sm:w-36">
@@ -209,14 +212,13 @@ export function ArticleRow({ article, lang }: { article: Card; lang: Lang }) {
         {article.standfirst && (
           <p className="mt-1 line-clamp-2 text-sm text-[var(--fg-soft)]">{article.standfirst}</p>
         )}
-        <div className="mt-1.5">
-          <Kicker
-            section={article.section?.name_hi}
-            city={article.city?.name_hi ?? article.city?.name_en}
-            publishedAt={article.publishedAt}
-            lang={lang}
-          />
-        </div>
+        <Kicker
+          className="mt-1.5"
+          section={article.section?.name_hi}
+          city={article.city?.name_hi ?? article.city?.name_en}
+          publishedAt={showPublicationAge ? article.publishedAt : undefined}
+          lang={lang}
+        />
       </div>
     </article>
   )
@@ -235,10 +237,12 @@ export function TopStories({
   articles,
   lang,
   title = 'मुख्य खबरें',
+  showPublicationAge = true,
 }: {
   articles: Card[]
   lang: Lang
   title?: string
+  showPublicationAge?: boolean
 }) {
   if (articles.length === 0) return null
 
@@ -266,13 +270,12 @@ export function TopStories({
                 <h3 className="line-clamp-3 font-display text-[1.0625rem] leading-[1.34] font-bold group-hover:text-[var(--dawn3)]">
                   {a.title}
                 </h3>
-                <div className="mt-1.5">
-                  <Kicker
-                    section={a.section?.name_hi}
-                    publishedAt={a.publishedAt}
-                    lang={lang}
-                  />
-                </div>
+                <Kicker
+                  className="mt-1.5"
+                  section={a.section?.name_hi}
+                  publishedAt={showPublicationAge ? a.publishedAt : undefined}
+                  lang={lang}
+                />
               </div>
             </Link>
           </li>
@@ -323,7 +326,7 @@ export function SectionStrip({
           {articles.slice(0, 3).map((a, i) => (
             // The third card would sit alone on a two-column phone row.
             <div key={a.id} className={i === 2 ? 'max-md:hidden' : ''}>
-              <ArticleCard article={a} lang={lang} />
+              <ArticleCard article={a} lang={lang} showPublicationAge={false} />
             </div>
           ))}
         </div>
@@ -341,7 +344,7 @@ export function SectionStrip({
     return (
       <section>
         <BlockTitle title={title} href={href} />
-        <ArticleRow article={lead} lang={lang} />
+        <ArticleRow article={lead} lang={lang} showPublicationAge={false} />
       </section>
     )
   }
@@ -367,13 +370,7 @@ export function SectionStrip({
           {lead.standfirst && (
             <p className="mt-1.5 line-clamp-2 text-sm text-[var(--fg-soft)]">{lead.standfirst}</p>
           )}
-          <div className="mt-1.5">
-            <Kicker
-              city={lead.city?.name_hi ?? lead.city?.name_en}
-              publishedAt={lead.publishedAt}
-              lang={lang}
-            />
-          </div>
+          <Kicker className="mt-1.5" city={lead.city?.name_hi ?? lead.city?.name_en} />
         </article>
 
         <ul className="storylist self-start">
@@ -383,13 +380,7 @@ export function SectionStrip({
                 <h3 className="line-clamp-2 font-display text-base leading-[1.36] font-bold group-hover:text-[var(--dawn3)]">
                   {a.title}
                 </h3>
-                <div className="mt-1.5">
-                  <Kicker
-                    city={a.city?.name_hi ?? a.city?.name_en}
-                    publishedAt={a.publishedAt}
-                    lang={lang}
-                  />
-                </div>
+                <Kicker className="mt-1.5" city={a.city?.name_hi ?? a.city?.name_en} />
               </Link>
             </li>
           ))}
@@ -424,7 +415,7 @@ export function CityStrip({
       <BlockTitle eyebrow="आपके शहर से" title={cityName} href={href} more="सभी खबरें" />
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4">
         {articles.slice(0, 4).map((a) => (
-          <ArticleCard key={a.id} article={a} lang={lang} />
+          <ArticleCard key={a.id} article={a} lang={lang} showPublicationAge={false} />
         ))}
       </div>
     </section>
@@ -438,11 +429,24 @@ export function CityStrip({
  * stops growing once the rail appears, so a fourth column there would only
  * shrink each card; the extra width goes to the rail instead.
  */
-export function CardGrid({ articles, lang }: { articles: Card[]; lang: Lang }) {
+export function CardGrid({
+  articles,
+  lang,
+  showPublicationAge = true,
+}: {
+  articles: Card[]
+  lang: Lang
+  showPublicationAge?: boolean
+}) {
   return (
     <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-5 md:grid-cols-3">
       {articles.map((a) => (
-        <ArticleCard key={a.id} article={a} lang={lang} />
+        <ArticleCard
+          key={a.id}
+          article={a}
+          lang={lang}
+          showPublicationAge={showPublicationAge}
+        />
       ))}
     </div>
   )
@@ -559,7 +563,6 @@ export function CartoonBox({
         <h2 id={headingId}>
           आज का <span lang="en">AI</span> कार्टून
         </h2>
-        <span className="text-xs opacity-80">{timeAgo(cartoon.date)}</span>
       </header>
       <figure className="p-3">
         <Image

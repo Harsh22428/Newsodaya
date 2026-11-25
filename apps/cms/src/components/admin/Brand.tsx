@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import horizontalLogo from '../../../../web/public/brand/newsodaya-horizontal-globe.png'
 import mark from '../../../../web/public/brand/newsodaya-mark.png'
 
@@ -19,9 +20,9 @@ export function Icon() {
 
 export function NavBrand() {
   return (
-    <a className="nd-navbrand" href="/admin">
+    <Link className="nd-navbrand" href="/admin" prefetch={false}>
       <Image className="nd-navbrand__logo" src={horizontalLogo} alt="Newsodaya" sizes="180px" />
       <span className="nd-navbrand__sub">Editorial CMS</span>
-    </a>
+    </Link>
   )
 }

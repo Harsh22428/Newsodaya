@@ -1,8 +1,7 @@
-import { APIError, type CollectionConfig } from 'payload'
+import type { CollectionConfig } from 'payload'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { anyone, isAdmin, isEditorOrAbove, isModeratorOrAbove } from '../access'
 import { slugField, languageField } from '../fields/shared'
-import { istDateKey } from '../fields/publicationTime'
 
 /**
  * Report-abuse sink. Required on every UGC post under IT Rules 2021 §3(1)(d)
@@ -115,92 +114,6 @@ export const Redirects: CollectionConfig = {
     { name: 'from', type: 'text', required: true, unique: true, index: true },
     { name: 'to', type: 'text', required: true },
     { name: 'permanent', type: 'checkbox', defaultValue: true, admin: { description: '301 vs 302' } },
-  ],
-}
-
-export const Horoscope: CollectionConfig = {
-  slug: 'horoscope',
-  labels: { singular: 'राशि का राशिफल', plural: 'राशिफल प्रविष्टियाँ' },
-  admin: { useAsTitle: 'sign', defaultColumns: ['sign', 'edition', 'language'], group: 'Verticals' },
-  access: {
-    read: ({ req }) => {
-      if (req.user) return true
-      const now = new Date()
-      return {
-        'edition.date': { less_than_equal: istDateKey(now) },
-        'edition.publishAt': { less_than_equal: now.toISOString() },
-      }
-    },
-    create: isEditorOrAbove,
-    update: isEditorOrAbove,
-    delete: isAdmin,
-  },
-  defaultSort: '-date',
-  hooks: {
-    beforeValidate: [
-      async ({ data, originalDoc, req }) => {
-        const relation = data?.edition ?? originalDoc?.edition
-        const id = typeof relation === 'object' ? relation?.id : relation
-        if (!data || !id) return data
-        const edition = await req.payload.findByID({
-          collection: 'horoscope-editions',
-          id,
-          select: { date: true },
-          req,
-        })
-        if (!edition.date) throw new APIError('राशिफल की तारीख चुनें।', 400)
-        return { ...data, date: `${edition.date}T00:00:00.000Z` }
-      },
-    ],
-  },
-  fields: [
-    {
-      name: 'edition',
-      type: 'relationship',
-      relationTo: 'horoscope-editions',
-      label: 'राशिफल की तारीख',
-      required: true,
-      index: true,
-    },
-    {
-      name: 'sign',
-      type: 'select',
-      required: true,
-      index: true,
-      options: [
-        { label: 'मेष (Aries)', value: 'aries' },
-        { label: 'वृषभ (Taurus)', value: 'taurus' },
-        { label: 'मिथुन (Gemini)', value: 'gemini' },
-        { label: 'कर्क (Cancer)', value: 'cancer' },
-        { label: 'सिंह (Leo)', value: 'leo' },
-        { label: 'कन्या (Virgo)', value: 'virgo' },
-        { label: 'तुला (Libra)', value: 'libra' },
-        { label: 'वृश्चिक (Scorpio)', value: 'scorpio' },
-        { label: 'धनु (Sagittarius)', value: 'sagittarius' },
-        { label: 'मकर (Capricorn)', value: 'capricorn' },
-        { label: 'कुम्भ (Aquarius)', value: 'aquarius' },
-        { label: 'मीन (Pisces)', value: 'pisces' },
-      ],
-    },
-    { name: 'date', type: 'date', required: true, index: true, admin: { hidden: true } },
-    languageField,
-    { name: 'text', type: 'textarea', required: true, admin: { rows: 4 } },
-    {
-      type: 'row',
-      fields: [
-        { name: 'love', type: 'text', label: 'लव', admin: { width: '33%' } },
-        { name: 'career', type: 'text', label: 'करियर', admin: { width: '33%' } },
-        { name: 'health', type: 'text', label: 'स्वास्थ्य', admin: { width: '33%' } },
-      ],
-    },
-    {
-      type: 'row',
-      fields: [
-        { name: 'luckyColor', type: 'text', label: 'शुभ रंग', admin: { width: '33%' } },
-        { name: 'luckyNumber', type: 'text', label: 'शुभ अंक', admin: { width: '33%' } },
-        { name: 'direction', type: 'text', label: 'दिशा', admin: { width: '33%' } },
-      ],
-    },
   ],
 }
 

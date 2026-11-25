@@ -16,12 +16,12 @@ import { States, Districts, Cities } from './collections/Geo'
 import { Articles } from './collections/Articles'
 import { ShortNews } from './collections/ShortNews'
 import { PublicReports } from './collections/PublicReports'
+import { Horoscope } from './collections/Horoscope'
 import { HoroscopeEditions } from './collections/HoroscopeEditions'
 import {
   AbuseReports,
   AdSlots,
   AdhyatmPosts,
-  Horoscope,
   JobPosts,
   Pages,
   Redirects,

@@ -61,12 +61,14 @@ export function Kicker({
   city,
   publishedAt,
   author,
+  className = '',
   lang = 'hi',
 }: {
   section?: string | null
   city?: string | null
   publishedAt?: string
   author?: string | null
+  className?: string
   lang?: 'hi' | 'en'
 }) {
   const parts: React.ReactNode[] = []
@@ -80,8 +82,10 @@ export function Kicker({
       </time>,
     )
 
+  if (parts.length === 0) return null
+
   return (
-    <div className="kicker">
+    <div className={`kicker ${className}`}>
       {parts.map((p, i) => (
         <span key={i} className="contents">
           {i > 0 && <span aria-hidden>·</span>}

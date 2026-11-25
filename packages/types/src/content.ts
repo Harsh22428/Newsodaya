@@ -197,6 +197,15 @@ export const ZODIAC_SIGNS = [
 export const ZodiacSignSchema = z.enum(ZODIAC_SIGNS)
 export type ZodiacSign = z.infer<typeof ZodiacSignSchema>
 
+export const HOROSCOPE_DAYS_AHEAD = 7
+
+/** Add calendar days to an ISO date without applying the runtime's time zone. */
+export function horoscopeDateAfter(day: string, days: number): string {
+  const date = new Date(`${day}T00:00:00Z`)
+  date.setUTCDate(date.getUTCDate() + days)
+  return date.toISOString().slice(0, 10)
+}
+
 export const HoroscopeSchema = z.object({
   sign: ZodiacSignSchema,
   date: z.string(),

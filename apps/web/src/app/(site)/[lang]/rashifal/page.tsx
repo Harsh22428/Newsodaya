@@ -64,7 +64,7 @@ export default async function RashifalPage({
           }
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="mt-6 grid gap-x-4 gap-y-6 md:mt-8 md:grid-cols-2 md:gap-y-8">
           {all.map((h) => (
             <PredictionCard key={h.sign} horoscope={h} />
           ))}

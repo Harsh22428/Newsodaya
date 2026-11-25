@@ -5,7 +5,7 @@
  * Payload's field-level localization (ARCHITECTURE.md §8). That keeps every
  * read to a single row with no locale join, which is what the feed queries need.
  */
-import type { Field } from 'payload'
+import type { Field, SelectField } from 'payload'
 
 export const bilingualName = (opts?: { required?: boolean }): Field[] => [
   {
@@ -62,7 +62,7 @@ export const slugField = (opts?: { unique?: boolean; description?: string }): Fi
 })
 
 /** hi/en article-level language. Not Payload localization -- see above. */
-export const languageField: Field = {
+export const languageField: SelectField = {
   name: 'language',
   type: 'select',
   required: true,
