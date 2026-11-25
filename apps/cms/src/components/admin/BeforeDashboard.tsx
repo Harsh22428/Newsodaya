@@ -1,4 +1,6 @@
-import type { Payload } from 'payload'
+import Link from 'next/link'
+import type { Payload, TypedUser, Where } from 'payload'
+import { ZODIAC_SIGNS } from '@newsodaya/types'
 import { istDateKey } from '../../fields/publicationTime'
 
 /**
@@ -123,19 +125,21 @@ type Tile = {
 /** One-click starts for the things the desk creates most often. */
 const ACTIONS: { label: string; href: string; icon: IconName }[] = [
   { label: 'शॉर्ट खबर', href: '/admin/collections/short-news/create', icon: 'flash' },
-  { label: 'राशिफल शेड्यूल', href: '/admin/collections/horoscope-editions', icon: 'sun' },
+  { label: 'राशिफल', href: '/admin/collections/horoscope', icon: 'sun' },
   { label: 'मीडिया', href: '/admin/collections/media/create', icon: 'image' },
 ]
 
 async function safeCount(
   payload: Payload,
+  user: TypedUser | null | undefined,
   collection: Parameters<Payload['count']>[0]['collection'],
-  where: Record<string, unknown>,
+  where: Where,
 ): Promise<number | null> {
   try {
     const { totalDocs } = await payload.count({
       collection,
-      where: where as never,
+      where,
+      user: user ?? undefined,
       overrideAccess: false,
       // Counting under the caller's access rules means a moderator's tile
       // shows the moderator's queue, not the admin's.
@@ -146,36 +150,65 @@ async function safeCount(
   }
 }
 
-export async function BeforeDashboard({ payload, user }: { payload: Payload; user?: unknown }) {
-  const today = istDateKey()
-  const nowIso = new Date().toISOString()
-  const dayAgoIso = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+async function missingHoroscopes(payload: Payload, user: TypedUser | null | undefined, now: Date) {
+  const today = istDateKey(now)
+  try {
+    const { docs } = await payload.find({
+      collection: 'horoscope',
+      depth: 0,
+      pagination: false,
+      select: { sign: true, language: true },
+      overrideAccess: false,
+      user: user ?? undefined,
+      where: {
+        date: {
+          greater_than_equal: `${today}T00:00:00.000Z`,
+          less_than_equal: `${today}T23:59:59.999Z`,
+        },
+        publishAt: { less_than_equal: now.toISOString() },
+      },
+    })
+    return (
+      ZODIAC_SIGNS.length * 2 -
+      new Set(docs.map(({ sign, language }) => `${sign}:${language}`)).size
+    )
+  } catch {
+    return null
+  }
+}
 
-  const [pendingReports, staleAbuse, openAbuse, drafts, scheduled, breakingLive, horoscopeToday] =
+export async function BeforeDashboard({
+  payload,
+  user,
+}: {
+  payload: Payload
+  user?: TypedUser | null
+}) {
+  const now = new Date()
+  const nowIso = now.toISOString()
+  const dayAgoIso = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString()
+
+  const [pendingReports, staleAbuse, openAbuse, drafts, scheduled, breakingLive, horoscopeMissing] =
     await Promise.all([
-      safeCount(payload, 'public-reports', { status: { equals: 'pending' } }),
+      safeCount(payload, user, 'public-reports', { status: { equals: 'pending' } }),
       // Filed over 24h ago and still unacknowledged -- the IT Rules clock.
-      safeCount(payload, 'abuse-reports', {
+      safeCount(payload, user, 'abuse-reports', {
         and: [{ status: { equals: 'open' } }, { createdAt: { less_than: dayAgoIso } }],
       }),
-      safeCount(payload, 'abuse-reports', { status: { equals: 'open' } }),
-      safeCount(payload, 'articles', { _status: { equals: 'draft' } }),
-      safeCount(payload, 'articles', {
+      safeCount(payload, user, 'abuse-reports', { status: { equals: 'open' } }),
+      safeCount(payload, user, 'articles', { _status: { equals: 'draft' } }),
+      safeCount(payload, user, 'articles', {
         and: [{ _status: { equals: 'published' } }, { publishedAt: { greater_than: nowIso } }],
       }),
-      safeCount(payload, 'articles', {
+      safeCount(payload, user, 'articles', {
         and: [
           { isBreaking: { equals: true } },
           { _status: { equals: 'published' } },
           { publishedAt: { less_than_equal: nowIso } },
         ],
       }),
-      safeCount(payload, 'horoscope', { 'edition.date': { equals: today } }),
+      missingHoroscopes(payload, user, now),
     ])
-
-  // 12 signs × 2 languages. Anything short of that and the राशिफल page has
-  // holes in it, which is the one vertical readers notice missing daily.
-  const horoscopeMissing = horoscopeToday === null ? null : Math.max(0, 24 - horoscopeToday)
 
   const tiles: Tile[] = [
     {
@@ -225,9 +258,9 @@ export async function BeforeDashboard({ payload, user }: { payload: Payload; use
       label: 'आज का राशिफल',
       hint:
         horoscopeMissing === 0
-          ? 'सभी 24 प्रविष्टियाँ तैयार'
-          : 'प्रविष्टियाँ बाकी (12 राशि × 2 भाषा)',
-      href: '/admin/collections/horoscope-editions?sort=-date',
+          ? 'सभी 24 प्रविष्टियाँ प्रकाशित'
+          : 'प्रकाशित होना बाकी (12 राशियाँ × 2 भाषाएँ)',
+      href: '/admin/collections/horoscope',
       icon: 'sun',
       count: horoscopeMissing,
       tone: 'attention',
@@ -235,7 +268,7 @@ export async function BeforeDashboard({ payload, user }: { payload: Payload; use
     },
   ]
 
-  const name = (user as { name?: string } | undefined)?.name?.trim().split(/\s+/)[0]
+  const name = user?.name?.trim().split(/\s+/)[0]
   const needsYou = tiles.filter(
     (t) => t.count !== null && t.count > 0 && (t.tone === 'attention' || t.tone === 'urgent'),
   ).length
@@ -259,16 +292,20 @@ export async function BeforeDashboard({ payload, user }: { payload: Payload; use
         </div>
 
         <div className="nd-desk__actions">
-          {ACTIONS.map((a) => (
-            <a key={a.href} className="nd-action" href={a.href}>
-              <Glyph name={a.icon} size={16} />
-              {a.label}
-            </a>
-          ))}
-          <a className="nd-action nd-action--primary" href="/admin/collections/articles/create">
+          <Link
+            className="nd-action nd-action--primary"
+            href="/admin/collections/articles/create"
+            prefetch={false}
+          >
             <Glyph name="plus" size={16} />
             नया लेख
-          </a>
+          </Link>
+          {ACTIONS.map((a) => (
+            <Link key={a.href} className="nd-action" href={a.href} prefetch={false}>
+              <Glyph name={a.icon} size={16} />
+              {a.label}
+            </Link>
+          ))}
         </div>
       </header>
 
@@ -279,10 +316,15 @@ export async function BeforeDashboard({ payload, user }: { payload: Payload; use
       <div className="nd-desk__grid">
         {tiles.map((t) => {
           const tone: Tone =
-            t.count === null || t.count === 0 ? (t.zeroTone ?? 'neutral') : (t.tone ?? 'neutral')
+            (t.count === null ? undefined : t.count === 0 ? t.zeroTone : t.tone) ?? 'neutral'
 
           return (
-            <a key={t.label} href={t.href} className={`nd-tile nd-tile--${tone}`}>
+            <Link
+              key={t.label}
+              href={t.href}
+              prefetch={false}
+              className={`nd-tile nd-tile--${tone}`}
+            >
               <span className="nd-tile__icon">
                 <Glyph name={t.icon} />
               </span>
@@ -299,7 +341,7 @@ export async function BeforeDashboard({ payload, user }: { payload: Payload; use
               <span className="nd-tile__go" aria-hidden>
                 <Glyph name="arrow" size={16} />
               </span>
-            </a>
+            </Link>
           )
         })}
       </div>

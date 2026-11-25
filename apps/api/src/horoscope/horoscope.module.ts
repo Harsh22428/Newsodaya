@@ -18,7 +18,7 @@ import { Public } from '../common'
 const istToday = sql<string>`to_char(now() AT TIME ZONE 'Asia/Kolkata', 'YYYY-MM-DD')`
 const dateFormat = z.iso.date()
 
-/** Each edition becomes public at its scheduled time. */
+/** Each prediction becomes public at its scheduled time. */
 @Controller('horoscope')
 export class HoroscopeController {
   constructor(@Inject(DB) private readonly db: Db) {}
@@ -72,8 +72,7 @@ export class HoroscopeController {
         and(
           eq(horoscope.language, lang),
           eq(horoscopeEditions.date, date ?? istToday),
-          lte(horoscopeEditions.date, istToday),
-          lte(horoscopeEditions.publishAt, sql`now()`),
+          lte(horoscope.publishAt, sql`now()`),
           sign ? eq(horoscope.sign, sign) : undefined,
         ),
       )

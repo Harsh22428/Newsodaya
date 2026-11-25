@@ -94,11 +94,7 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {
-    'horoscope-editions': {
-      predictions: 'horoscope';
-    };
-  };
+  collectionsJoins: {};
   collectionsSelect: {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     'short-news': ShortNewsSelect<false> | ShortNewsSelect<true>;
@@ -712,8 +708,6 @@ export interface AbuseReport {
   createdAt: string;
 }
 /**
- * तारीख सहेजें, राशियाँ जोड़ें और सभी के लिए एक प्रकाशन समय तय करें।
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "horoscope-editions".
  */
@@ -721,11 +715,6 @@ export interface HoroscopeEdition {
   id: number;
   date: string;
   publishAt?: string | null;
-  predictions?: {
-    docs?: (number | Horoscope)[];
-    hasNextPage?: boolean;
-    totalDocs?: number;
-  };
   updatedAt: string;
   createdAt: string;
 }
@@ -735,7 +724,6 @@ export interface HoroscopeEdition {
  */
 export interface Horoscope {
   id: number;
-  edition: number | HoroscopeEdition;
   sign:
     | 'aries'
     | 'taurus'
@@ -758,6 +746,9 @@ export interface Horoscope {
   luckyColor?: string | null;
   luckyNumber?: string | null;
   direction?: string | null;
+  publishAt?: string | null;
+  publishNow?: boolean | null;
+  edition: number | HoroscopeEdition;
   updatedAt: string;
   createdAt: string;
 }
@@ -1410,7 +1401,6 @@ export interface CitiesSelect<T extends boolean = true> {
 export interface HoroscopeEditionsSelect<T extends boolean = true> {
   date?: T;
   publishAt?: T;
-  predictions?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1419,7 +1409,6 @@ export interface HoroscopeEditionsSelect<T extends boolean = true> {
  * via the `definition` "horoscope_select".
  */
 export interface HoroscopeSelect<T extends boolean = true> {
-  edition?: T;
   sign?: T;
   date?: T;
   language?: T;
@@ -1430,6 +1419,9 @@ export interface HoroscopeSelect<T extends boolean = true> {
   luckyColor?: T;
   luckyNumber?: T;
   direction?: T;
+  publishAt?: T;
+  publishNow?: T;
+  edition?: T;
   updatedAt?: T;
   createdAt?: T;
 }

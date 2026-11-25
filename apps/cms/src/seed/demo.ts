@@ -10,7 +10,7 @@
  */
 import 'dotenv/config'
 import { readFile } from 'node:fs/promises'
-import { getPayload } from 'payload'
+import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
 import sharp from 'sharp'
 import config from '../payload.config'
 import { istDateKey } from '../fields/publicationTime'
@@ -528,22 +528,19 @@ async function main() {
   log(`short news: ${created} created, ${SHORT_NEWS.length - created} already present`)
 
   // --- horoscope -------------------------------------------------------
-  const now = new Date()
-  const today = istDateKey(now)
-  const editionQuery = await payload.find({
-    collection: 'horoscope-editions',
-    where: { date: { equals: today } },
-    limit: 1,
-  })
-  const edition = editionQuery.docs[0] ?? await payload.create({
-    collection: 'horoscope-editions',
-    data: { date: today, publishAt: now.toISOString() },
-  })
+  const today = istDateKey()
   created = 0
   for (const [sign, text, colour, num] of SIGNS) {
     const existing = await payload.find({
       collection: 'horoscope',
-      where: { edition: { equals: edition.id }, sign: { equals: sign }, language: { equals: 'hi' } },
+      where: {
+        date: {
+          greater_than_equal: `${today}T00:00:00.000Z`,
+          less_than_equal: `${today}T23:59:59.999Z`,
+        },
+        sign: { equals: sign },
+        language: { equals: 'hi' },
+      },
       limit: 1,
     })
     if (existing.totalDocs) continue
@@ -551,8 +548,7 @@ async function main() {
       collection: 'horoscope',
       data: {
         sign,
-        edition: edition.id,
-        date: today,
+        date: `${today}T00:00:00.000Z`,
         language: 'hi',
         text,
         love: 'साथी के साथ तालमेल अच्छा रहेगा।',
@@ -561,7 +557,9 @@ async function main() {
         luckyColor: colour,
         luckyNumber: num,
         direction: 'उत्तर',
-      },
+        publishNow: true,
+        // The collection hook assigns the required edition ID from the date.
+      } as RequiredDataFromCollectionSlug<'horoscope'>,
     })
     created++
   }

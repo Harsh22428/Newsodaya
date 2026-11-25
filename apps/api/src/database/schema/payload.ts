@@ -258,7 +258,6 @@ export const publicReports = payload.table('public_reports', {
 export const horoscopeEditions = payload.table('horoscope_editions', {
   id: serial('id').primaryKey(),
   date: varchar('date').notNull(),
-  publishAt: timestamp('publish_at', { withTimezone: true }),
 })
 
 export const horoscope = payload.table('horoscope', {
@@ -273,6 +272,7 @@ export const horoscope = payload.table('horoscope', {
   luckyNumber: varchar('lucky_number'),
   direction: varchar('direction'),
   editionId: integer('edition_id').notNull(),
+  publishAt: timestamp('publish_at', { withTimezone: true }),
   updatedAt: timestamp('updated_at', { withTimezone: true }),
 })
 
