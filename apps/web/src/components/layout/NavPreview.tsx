@@ -4,7 +4,6 @@ import Link from 'next/link'
 import type { ImageVariants } from '@newsodaya/types'
 import { ArticleImage, ChevronBullet } from '@/components/ui'
 import { localePath, type Lang } from '@/lib/i18n'
-import { timeAgo } from '@/lib/format'
 
 /** The trimmed card /api/nav-preview returns. */
 export type PreviewStory = {
@@ -14,7 +13,6 @@ export type PreviewStory = {
   heroImage: ImageVariants | null
   section: string | null
   city: string | null
-  publishedAt: string
   format?: string | null
   videoDuration?: string | null
 }
@@ -98,13 +96,11 @@ export function NavPreview({
                   duration={s.videoDuration}
                   label={s.section}
                 />
-                <p className="mt-2.5 flex items-center gap-1.5 text-xs text-[var(--fg-faint)]">
-                  {(s.city ?? s.section) && (
-                    <span className="font-semibold text-[var(--dawn3)]">{s.city ?? s.section}</span>
-                  )}
-                  {(s.city ?? s.section) && <span aria-hidden>·</span>}
-                  <time dateTime={s.publishedAt}>{timeAgo(s.publishedAt, lang)}</time>
-                </p>
+                {(s.city ?? s.section) && (
+                  <p className="mt-2.5 text-xs font-semibold text-[var(--dawn3)]">
+                    {s.city ?? s.section}
+                  </p>
+                )}
                 <h3 className="mt-1 line-clamp-3 text-base leading-snug font-semibold group-hover:text-[var(--dawn3)]">
                   {s.title}
                 </h3>

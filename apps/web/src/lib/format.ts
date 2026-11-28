@@ -8,36 +8,6 @@
 
 export const IST = 'Asia/Kolkata'
 
-const RELATIVE_HI: [limitSeconds: number, divisor: number, unit: string][] = [
-  [60, 1, 'सेकंड'],
-  [3600, 60, 'मिनट'],
-  [86_400, 3600, 'घंटे'],
-]
-
-/** "18 मिनट पहले" — the kicker format from the design deck. */
-export function timeAgo(iso: string, lang: 'hi' | 'en' = 'hi'): string {
-  const then = new Date(iso).getTime()
-  if (!Number.isFinite(then)) return ''
-  const seconds = Math.max(0, Math.floor((Date.now() - then) / 1000))
-
-  if (lang === 'en') {
-    if (seconds < 60) return 'just now'
-    if (seconds < 3600) return `${Math.floor(seconds / 60)} min ago`
-    if (seconds < 86_400) return `${Math.floor(seconds / 3600)} hr ago`
-    const d = Math.floor(seconds / 86_400)
-    return d === 1 ? 'yesterday' : `${d} days ago`
-  }
-
-  if (seconds < 60) return 'अभी'
-  for (const [limit, div, unit] of RELATIVE_HI) {
-    if (seconds < limit) return `${Math.floor(seconds / div)} ${unit} पहले`
-  }
-  const days = Math.floor(seconds / 86_400)
-  if (days === 1) return 'कल'
-  if (days < 30) return `${days} दिन पहले`
-  return formatDate(iso, lang)
-}
-
 const MONTHS_HI = [
   'जनवरी',
   'फ़रवरी',

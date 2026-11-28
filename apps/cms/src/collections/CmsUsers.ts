@@ -9,7 +9,7 @@ export const CmsUsers: CollectionConfig = {
   slug: 'cms-users',
   labels: { singular: 'Staff User', plural: 'उपयोगकर्ता व भूमिकाएँ' },
   auth: {
-    tokenExpiration: 60 * 60 * 8,
+    tokenExpiration: 4 * 24 * 60 * 60,
     maxLoginAttempts: 8,
     lockTime: 10 * 60 * 1000,
   },

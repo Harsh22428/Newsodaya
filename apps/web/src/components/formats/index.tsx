@@ -9,7 +9,7 @@ import type {
 } from '@newsodaya/types'
 import { ArticleImage, BlockTitle } from '@/components/ui'
 import { localePath, type Lang } from '@/lib/i18n'
-import { formatDate, formatTime, timeAgo } from '@/lib/format'
+import { formatDate, formatTime } from '@/lib/format'
 
 /**
  * Blocks for the story formats and the home-page modules that came out of
@@ -44,7 +44,8 @@ export function Highlights({ points }: { points: string[] }) {
 // ------------------------------------------------------------ live timeline
 
 export function LiveTimeline({ updates, lang }: { updates: LiveUpdate[]; lang: Lang }) {
-  if (updates.length === 0) return null
+  const latest = updates[0]
+  if (!latest) return null
   return (
     <section className="mt-8" aria-labelledby="live-heading">
       <div className="mb-4 flex items-center justify-between gap-3 border-b-2 border-[var(--breaking)] pb-2">
@@ -56,7 +57,10 @@ export function LiveTimeline({ updates, lang }: { updates: LiveUpdate[]; lang: L
           लाइव अपडेट
         </h2>
         <span className="text-sm text-[var(--fg-soft)]">
-          आख़िरी अपडेट {timeAgo(updates[0]!.at, lang)}
+          {lang === 'en' ? 'Last updated' : 'आख़िरी अपडेट'}{' '}
+          <time dateTime={latest.at}>
+            {formatDate(latest.at, lang)} · {formatTime(latest.at, lang)}
+          </time>
         </span>
       </div>
       <ol className="timeline">

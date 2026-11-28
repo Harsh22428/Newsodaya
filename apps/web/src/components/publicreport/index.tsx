@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { PublicReport } from '@newsodaya/types'
 import { REPORT_CATEGORY_LABELS, type ReportCategory } from '@newsodaya/types'
 import { ArticleImage, StatusPill } from '@/components/ui'
-import { formatCount, timeAgo } from '@/lib/format'
+import { formatCount } from '@/lib/format'
 
 /**
  * पब्लिक रिपोर्ट (PRD §6.5).
@@ -49,7 +49,7 @@ function ReporterAvatar({ name }: { name?: string | null }) {
   )
 }
 
-/** Avatar, name, then category · city · time on one line. */
+/** Avatar and name with the report's category and city. */
 function ReportByline({ report }: { report: PublicReport }) {
   const category = REPORT_CATEGORY_LABELS[report.category as ReportCategory] ?? report.category
   return (
@@ -62,9 +62,6 @@ function ReportByline({ report }: { report: PublicReport }) {
         <span className="flex flex-wrap items-center gap-x-1.5">
           <span className="font-bold text-[var(--dawn3)]">{category}</span>
           {report.city && <span>· {report.city.name_hi ?? report.city.name_en}</span>}
-          {report.publishedAt && (
-            <time dateTime={report.publishedAt}>· {timeAgo(report.publishedAt)}</time>
-          )}
         </span>
       </div>
       <span className="ml-auto shrink-0">

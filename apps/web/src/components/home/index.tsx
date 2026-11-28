@@ -4,13 +4,11 @@ import type { ArticleCard as Card, BreakingLine, Cartoon } from '@newsodaya/type
 import { ShareRow } from '@/components/article/ShareRow'
 import { ArticleImage, BlockTitle, ChevronBullet, Kicker } from '@/components/ui'
 import { localePath, type Lang } from '@/lib/i18n'
-import { timeAgo } from '@/lib/format'
 import { orderStates, PRIORITY_STATE_COUNT, type StateRef } from '@/lib/geo'
 
 type StoryCardProps = {
   article: Card
   lang: Lang
-  showPublicationAge?: boolean
 }
 
 /**
@@ -57,12 +55,6 @@ export function BreakingBox({
             >
               {item.title}
             </Link>
-            <time
-              dateTime={item.publishedAt}
-              className="shrink-0 text-xs text-[var(--fg-faint)] tabular"
-            >
-              {timeAgo(item.publishedAt)}
-            </time>
           </li>
         ))}
       </ol>
@@ -79,11 +71,10 @@ export function BreakingBox({
  * before they have read a word, and putting it inline would add a fourth
  * horizontal band between the image and the headline.
  */
-export function LeadStory({ article, lang, showPublicationAge = true }: StoryCardProps) {
+export function LeadStory({ article, lang }: StoryCardProps) {
   const section = article.section?.name_hi
   const city = article.city?.name_hi ?? article.city?.name_en
   const live = article.format === 'live'
-  const publishedAt = showPublicationAge ? article.publishedAt : undefined
 
   return (
     <article>
@@ -101,7 +92,7 @@ export function LeadStory({ article, lang, showPublicationAge = true }: StoryCar
             sizes="(max-width: 767px) 100vw, (max-width: 1023px) 60vw, 560px"
             label={article.section?.name_hi}
           />
-          {(live || section || city || publishedAt) && (
+          {(live || section || city) && (
             <div className="leadmeta">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold tracking-[var(--tracking-label)] uppercase">
                 {live && (
@@ -114,14 +105,6 @@ export function LeadStory({ article, lang, showPublicationAge = true }: StoryCar
                   <span className="rounded-xs bg-[var(--dawn3)] px-2 py-1 text-white">{section}</span>
                 )}
                 {city && <span className="text-white/85">{city}</span>}
-                {publishedAt && (
-                  <time
-                    dateTime={publishedAt}
-                    className="font-medium text-white/70 normal-case tracking-normal"
-                  >
-                    {timeAgo(publishedAt, lang)}
-                  </time>
-                )}
               </div>
             </div>
           )}
@@ -159,7 +142,6 @@ export function ArticleCard({
   article,
   lang,
   ratio = '16/9',
-  showPublicationAge = true,
 }: StoryCardProps & {
   ratio?: '16/9' | '4/3' | '1/1'
 }) {
@@ -178,18 +160,13 @@ export function ArticleCard({
           {article.title}
         </h3>
       </Link>
-      <Kicker
-        className="mt-1.5"
-        section={article.section?.name_hi}
-        publishedAt={showPublicationAge ? article.publishedAt : undefined}
-        lang={lang}
-      />
+      <Kicker className="mt-1.5" section={article.section?.name_hi} />
     </article>
   )
 }
 
 /** A horizontal row card, for list contexts where an image column reads better. */
-export function ArticleRow({ article, lang, showPublicationAge = true }: StoryCardProps) {
+export function ArticleRow({ article, lang }: StoryCardProps) {
   return (
     <article className="flex gap-3 border-b border-[var(--border)] py-4 last:border-0">
       <div className="w-24 shrink-0 xs:w-28 sm:w-36">
@@ -216,8 +193,6 @@ export function ArticleRow({ article, lang, showPublicationAge = true }: StoryCa
           className="mt-1.5"
           section={article.section?.name_hi}
           city={article.city?.name_hi ?? article.city?.name_en}
-          publishedAt={showPublicationAge ? article.publishedAt : undefined}
-          lang={lang}
         />
       </div>
     </article>
@@ -237,12 +212,10 @@ export function TopStories({
   articles,
   lang,
   title = 'मुख्य खबरें',
-  showPublicationAge = true,
 }: {
   articles: Card[]
   lang: Lang
   title?: string
-  showPublicationAge?: boolean
 }) {
   if (articles.length === 0) return null
 
@@ -270,12 +243,7 @@ export function TopStories({
                 <h3 className="line-clamp-3 font-display text-[1.0625rem] leading-[1.34] font-bold group-hover:text-[var(--dawn3)]">
                   {a.title}
                 </h3>
-                <Kicker
-                  className="mt-1.5"
-                  section={a.section?.name_hi}
-                  publishedAt={showPublicationAge ? a.publishedAt : undefined}
-                  lang={lang}
-                />
+                <Kicker className="mt-1.5" section={a.section?.name_hi} />
               </div>
             </Link>
           </li>
@@ -326,7 +294,7 @@ export function SectionStrip({
           {articles.slice(0, 3).map((a, i) => (
             // The third card would sit alone on a two-column phone row.
             <div key={a.id} className={i === 2 ? 'max-md:hidden' : ''}>
-              <ArticleCard article={a} lang={lang} showPublicationAge={false} />
+              <ArticleCard article={a} lang={lang} />
             </div>
           ))}
         </div>
@@ -344,7 +312,7 @@ export function SectionStrip({
     return (
       <section>
         <BlockTitle title={title} href={href} />
-        <ArticleRow article={lead} lang={lang} showPublicationAge={false} />
+        <ArticleRow article={lead} lang={lang} />
       </section>
     )
   }
@@ -415,7 +383,7 @@ export function CityStrip({
       <BlockTitle eyebrow="आपके शहर से" title={cityName} href={href} more="सभी खबरें" />
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4">
         {articles.slice(0, 4).map((a) => (
-          <ArticleCard key={a.id} article={a} lang={lang} showPublicationAge={false} />
+          <ArticleCard key={a.id} article={a} lang={lang} />
         ))}
       </div>
     </section>
@@ -429,24 +397,11 @@ export function CityStrip({
  * stops growing once the rail appears, so a fourth column there would only
  * shrink each card; the extra width goes to the rail instead.
  */
-export function CardGrid({
-  articles,
-  lang,
-  showPublicationAge = true,
-}: {
-  articles: Card[]
-  lang: Lang
-  showPublicationAge?: boolean
-}) {
+export function CardGrid({ articles, lang }: { articles: Card[]; lang: Lang }) {
   return (
     <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-5 md:grid-cols-3">
       {articles.map((a) => (
-        <ArticleCard
-          key={a.id}
-          article={a}
-          lang={lang}
-          showPublicationAge={showPublicationAge}
-        />
+        <ArticleCard key={a.id} article={a} lang={lang} />
       ))}
     </div>
   )

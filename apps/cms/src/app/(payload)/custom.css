@@ -720,6 +720,16 @@ html[data-theme='dark'] .pill--style-error {
 }
 
 /* ------------------------------------------------------------- edit view --- */
+.doc-header__title {
+  min-width: 0;
+  padding-block: 0.25em 0.125em;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  /* Devanagari vowel marks can extend beyond the line box. */
+  overflow: visible;
+}
+
 .doc-controls {
   background: var(--nd-page);
   backdrop-filter: none;

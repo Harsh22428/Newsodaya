@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import type { ImageVariants } from '@newsodaya/types'
-import { timeAgo } from '@/lib/format'
 
 /**
  * UI primitives, ported from design/newsodaya-ui.html.
@@ -59,29 +58,18 @@ export function Chip({ href, children }: { href: string; children: React.ReactNo
 export function Kicker({
   section,
   city,
-  publishedAt,
   author,
   className = '',
-  lang = 'hi',
 }: {
   section?: string | null
   city?: string | null
-  publishedAt?: string
   author?: string | null
   className?: string
-  lang?: 'hi' | 'en'
 }) {
   const parts: React.ReactNode[] = []
   if (section) parts.push(<b key="s">{section}</b>)
   if (city) parts.push(<span key="c">{city}</span>)
   if (author) parts.push(<span key="a">{author}</span>)
-  if (publishedAt)
-    parts.push(
-      <time key="t" dateTime={publishedAt}>
-        {timeAgo(publishedAt, lang)}
-      </time>,
-    )
-
   if (parts.length === 0) return null
 
   return (

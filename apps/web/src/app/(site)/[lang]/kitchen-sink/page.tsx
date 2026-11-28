@@ -169,7 +169,7 @@ export default async function KitchenSink({ params }: { params: Promise<{ lang: 
           <StatusPill status="rejected" />
           <EditorialBadge />
           <Avatar name="रमेश कुमार वर्मा" />
-          <Kicker section="क्राइम" city="गोंडा" publishedAt={new Date().toISOString()} />
+          <Kicker section="क्राइम" city="गोंडा" />
         </div>
       </Section>
 

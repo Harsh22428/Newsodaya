@@ -190,8 +190,8 @@ export default async function HomePage({
           {/* --- the hero block: lead + companion headline stack --------- */}
           {lead ? (
             <div className="grid gap-6 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-              <LeadStory article={lead} lang={lang} showPublicationAge={false} />
-              <TopStories articles={topStories} lang={lang} showPublicationAge={false} />
+              <LeadStory article={lead} lang={lang} />
+              <TopStories articles={topStories} lang={lang} />
             </div>
           ) : (
             <EmptyState
@@ -222,7 +222,7 @@ export default async function HomePage({
           {grid.length > 0 && (
             <section>
               <BlockTitle title="ताज़ा खबरें" href={localePath('/news', lang)} />
-              <CardGrid articles={grid} lang={lang} showPublicationAge={false} />
+              <CardGrid articles={grid} lang={lang} />
             </section>
           )}
 
@@ -302,7 +302,7 @@ export default async function HomePage({
           {more.length > 0 && (
             <section>
               <BlockTitle title="और खबरें" />
-              <CardGrid articles={more} lang={lang} showPublicationAge={false} />
+              <CardGrid articles={more} lang={lang} />
             </section>
           )}
         </div>
