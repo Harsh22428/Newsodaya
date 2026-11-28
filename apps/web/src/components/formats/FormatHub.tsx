@@ -72,14 +72,11 @@ export function FormatHub({
                 {lead.standfirst && (
                   <p className="mt-2.5 line-clamp-3 text-base text-[var(--fg-soft)]">{lead.standfirst}</p>
                 )}
-                <div className="mt-2.5">
-                  <Kicker
-                    section={lead.section?.name_hi}
-                    city={lead.city?.name_hi ?? lead.city?.name_en}
-                    publishedAt={lead.publishedAt}
-                    lang={lang}
-                  />
-                </div>
+                <Kicker
+                  className="mt-2.5"
+                  section={lead.section?.name_hi}
+                  city={lead.city?.name_hi ?? lead.city?.name_en}
+                />
               </div>
             </article>
           )}

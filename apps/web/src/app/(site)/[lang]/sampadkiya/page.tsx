@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getArticle, getSectionFeed } from '@/lib/api'
 import { isLang, localePath } from '@/lib/routing'
-import { timeAgo } from '@/lib/format'
 import { ArticleImage, EmptyState } from '@/components/ui'
 import { VideoPlayer } from '@/components/formats/VideoPlayer'
 import { ItemListLd } from '@/components/seo/JsonLd'
@@ -42,7 +41,6 @@ export default async function EditorialPage({ params, searchParams }: {
           <div className="mt-3 flex flex-wrap items-center gap-3 px-3 text-xs text-[var(--fg-faint)]">
             <span className="rounded-sm bg-[var(--breaking)] px-2 py-1 font-bold text-white">संपादकीय</span>
             {lead.city && <span>{lead.city.name_hi ?? lead.city.name_en}</span>}
-            <time dateTime={lead.publishedAt}>{timeAgo(lead.publishedAt, lang)}</time>
           </div>
           <h2 className="mt-3 px-3 font-display text-2xl font-bold leading-snug sm:text-3xl">
             <Link href={localePath(lead.href, lang)} className="hover:underline">{lead.title}</Link>
