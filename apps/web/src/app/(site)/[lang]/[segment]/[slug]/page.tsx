@@ -134,9 +134,11 @@ export default async function ArticlePage({
   moreFromSection.forEach((a) => seen.add(String(a.id)))
   const railLatest = latest.data.filter((a) => !seen.has(String(a.id))).slice(0, 6)
 
-  const alsoRead = related[0]
-    ? { href: localePath(related[0].href, lang), title: related[0].title }
-    : null
+  const [firstRelated] = related
+  const alsoRead =
+    sectionSlug !== 'sampadkiya' && firstRelated
+      ? { href: localePath(firstRelated.href, lang), title: firstRelated.title }
+      : null
 
   // The one story offered at the very end. Section first: a reader who
   // finished a crime story is likelier to want another than the top story.

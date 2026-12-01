@@ -83,7 +83,6 @@ export function Header({
   const fresh = updatedAt && Date.now() - new Date(updatedAt).getTime() < 24 * 60 * 60 * 1000
 
   const topNav = config.sections.filter((s) => (s as { isInTopNav?: boolean }).isInTopNav !== false)
-  const otherLang: Lang = lang === 'hi' ? 'en' : 'hi'
 
   return (
     <>
@@ -139,15 +138,16 @@ export function Header({
               <SearchIcon />
             </Link>
 
-            {/* The language switch keeps its word. An icon here would be a
-                guess, and switching language by accident is expensive. */}
-            <Link
-              href={otherLang === 'en' ? '/en' : '/'}
-              className="rounded-md px-1.5 py-1.5 text-sm font-medium text-[var(--fg-soft)] hover:text-[var(--fg)] sm:px-2.5"
-              hrefLang={otherLang}
-            >
-              {otherLang === 'en' ? 'EN' : 'हिं'}
-            </Link>
+            {/* Keep the return link for readers who open an English URL directly. */}
+            {lang === 'en' && (
+              <Link
+                href="/"
+                className="rounded-md px-1.5 py-1.5 text-sm font-medium text-[var(--fg-soft)] hover:text-[var(--fg)] sm:px-2.5"
+                hrefLang="hi"
+              >
+                हिं
+              </Link>
+            )}
 
             <ThemeToggle />
 
