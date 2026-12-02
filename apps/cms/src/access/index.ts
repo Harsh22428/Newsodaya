@@ -29,6 +29,8 @@ export const anyone: Access = () => true
 
 /** Field-level twins. Payload types these separately. */
 export const isAdminField: FieldAccess = ({ req: { user } }) => has(user as MaybeUser, 'admin')
+export const isEditorOrAboveField: FieldAccess = ({ req: { user } }) =>
+  has(user as MaybeUser, 'admin', 'editor')
 
 /**
  * Published-only for the public; everything for staff.

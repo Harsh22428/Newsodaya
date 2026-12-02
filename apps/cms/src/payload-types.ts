@@ -259,6 +259,10 @@ export interface Article {
   isBreaking?: boolean | null;
   isEditorPick?: boolean | null;
   publishedAt?: string | null;
+  /**
+   * अभी प्रकाशित करने पर यह लेख अपनी भाषा के मुखपृष्ठ की सबसे ऊपर वाली खबर बनेगा। शेड्यूल किए गए लेख को लाइव होने के बाद होम लेआउट से चुनें।
+   */
+  setAsHomepageLead?: boolean | null;
   viewCount?: number | null;
   createdBy?: (number | null) | CmsUser;
   /**
@@ -1084,6 +1088,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   isBreaking?: T;
   isEditorPick?: T;
   publishedAt?: T;
+  setAsHomepageLead?: T;
   viewCount?: T;
   createdBy?: T;
   seoTitle?: T;
@@ -1575,13 +1580,17 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface SiteConfig {
   id: number;
   /**
+   * सबसे ऊपर दिखाने के लिए प्रकाशित खबर चुनें। अपने आप खबर चुनने के लिए इसे खाली छोड़ें।
+   */
+  leadStory?: (number | null) | Article;
+  /**
+   * Select a live article for the large headline. Clear the selection to use automatic ranking.
+   */
+  leadStoryEn?: (number | null) | Article;
+  /**
    * The breaking box shows exactly 6 lines (PRD §6.2). Drag to reorder. Leave empty to auto-fill with the newest isBreaking articles.
    */
   breakingLines?: (number | Article)[] | null;
-  /**
-   * Overrides the algorithmic lead. Clear it to go back to auto.
-   */
-  leadStory?: (number | null) | Article;
   /**
    * Curated chips. Merged with auto-trending tags.
    */
@@ -1693,8 +1702,9 @@ export interface SiteConfig {
  * via the `definition` "site-config_select".
  */
 export interface SiteConfigSelect<T extends boolean = true> {
-  breakingLines?: T;
   leadStory?: T;
+  leadStoryEn?: T;
+  breakingLines?: T;
   trendingChips?: T;
   adsTxt?: T;
   adsEnabled?: T;

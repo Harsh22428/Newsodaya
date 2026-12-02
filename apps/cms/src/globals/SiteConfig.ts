@@ -1,6 +1,31 @@
-import type { GlobalConfig } from 'payload'
+import type { GlobalConfig, RelationshipField } from 'payload'
+import { relationship } from 'payload/shared'
 import { anyone, isAdmin, isEditorOrAbove } from '../access'
 import { revalidateTaxonomy } from '../hooks/revalidate'
+
+const homepageLeadField = (language: 'hi' | 'en'): RelationshipField => ({
+  name: language === 'hi' ? 'leadStory' : 'leadStoryEn',
+  type: 'relationship',
+  label: language === 'hi' ? 'मुखपृष्ठ की मुख्य खबर (हिन्दी)' : 'Homepage Lead (English)',
+  relationTo: 'articles',
+  filterOptions: () => ({
+    language: { equals: language },
+    _status: { equals: 'published' },
+    publishedAt: { less_than_equal: new Date().toISOString() },
+  }),
+  validate: (value, options) =>
+    relationship(value, {
+      ...options,
+      // A withdrawn story can remain selected until an editor clears it.
+      filterOptions: String(value) === String(options.previousValue) ? undefined : options.filterOptions,
+    }),
+  admin: {
+    description:
+      language === 'hi'
+        ? 'सबसे ऊपर दिखाने के लिए प्रकाशित खबर चुनें। अपने आप खबर चुनने के लिए इसे खाली छोड़ें।'
+        : 'Select a live article for the large headline. Clear the selection to use automatic ranking.',
+  },
+})
 
 /**
  * Editorially-controlled site chrome: nav order, the six breaking lines, the
@@ -24,6 +49,8 @@ export const SiteConfig: GlobalConfig = {
         {
           label: 'होम लेआउट',
           fields: [
+            homepageLeadField('hi'),
+            homepageLeadField('en'),
             {
               name: 'breakingLines',
               type: 'relationship',
@@ -34,12 +61,6 @@ export const SiteConfig: GlobalConfig = {
                 description:
                   'The breaking box shows exactly 6 lines (PRD §6.2). Drag to reorder. Leave empty to auto-fill with the newest isBreaking articles.',
               },
-            },
-            {
-              name: 'leadStory',
-              type: 'relationship',
-              relationTo: 'articles',
-              admin: { description: 'Overrides the algorithmic lead. Clear it to go back to auto.' },
             },
             {
               name: 'trendingChips',

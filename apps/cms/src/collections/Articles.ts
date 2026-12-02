@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { isAdmin, isStaff, publishedOrStaff, canUpdateArticle } from '../access'
+import { isAdmin, isEditorOrAboveField, isStaff, publishedOrStaff, canUpdateArticle } from '../access'
 import {
   createdByField,
   geoFields,
@@ -12,6 +12,7 @@ import { revalidateArticle, revalidateOnDelete } from '../hooks/revalidate'
 import { enforceTranslationLink } from '../hooks/translation'
 import { publishGate } from '../hooks/publishGate'
 import { formatGate, highlightsDraft } from '../hooks/articleFormat'
+import { applyHomepageLead, prepareHomepageLead } from '../hooks/homepageLead'
 
 export const Articles: CollectionConfig = {
   slug: 'articles',
@@ -37,8 +38,8 @@ export const Articles: CollectionConfig = {
   defaultSort: '-publishedAt',
   hooks: {
     beforeValidate: [enforceTranslationLink],
-    beforeChange: [publishGate, formatGate, highlightsDraft],
-    afterChange: [revalidateArticle],
+    beforeChange: [publishGate, formatGate, highlightsDraft, prepareHomepageLead],
+    afterChange: [applyHomepageLead, revalidateArticle],
     afterDelete: [revalidateOnDelete],
   },
   fields: [
@@ -238,6 +239,23 @@ export const Articles: CollectionConfig = {
             value ?? (siblingData?._status === 'published' ? new Date().toISOString() : value),
         ],
       },
+    },
+    {
+      name: 'setAsHomepageLead',
+      type: 'checkbox',
+      label: 'मुखपृष्ठ की मुख्य खबर बनाएँ',
+      defaultValue: false,
+      access: {
+        read: isEditorOrAboveField,
+        create: isEditorOrAboveField,
+        update: isEditorOrAboveField,
+      },
+      admin: {
+        position: 'sidebar',
+        description:
+          'अभी प्रकाशित करने पर यह लेख अपनी भाषा के मुखपृष्ठ की सबसे ऊपर वाली खबर बनेगा। शेड्यूल किए गए लेख को लाइव होने के बाद होम लेआउट से चुनें।',
+      },
+      hooks: { beforeDuplicate: [() => false] },
     },
     {
       name: 'viewCount',

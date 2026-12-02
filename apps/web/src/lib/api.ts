@@ -143,6 +143,11 @@ export const getHomeFeed = (opts: { lang?: string; city?: string; cursor?: strin
     revalidate: 60,
   }).catch(() => ({ data: [] as ArticleCard[], meta: { nextCursor: null } }))
 
+export const getHomepageLead = (lang: string) =>
+  request<ArticleCard | null>(`/feed/home/lead${qs({ lang })}`, { revalidate: 0 })
+    .then((result) => result.data)
+    .catch(() => null)
+
 export const getSectionFeed = (
   slug: string,
   opts: { lang?: string; city?: string; cursor?: string; limit?: number } = {},

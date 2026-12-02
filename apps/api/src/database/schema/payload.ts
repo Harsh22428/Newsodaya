@@ -361,6 +361,7 @@ export const siteConfig = payload.table('site_config', {
   grievanceOfficerPhone: varchar('grievance_officer_phone'),
   grievanceOfficerAddress: varchar('grievance_officer_address'),
   leadStoryId: integer('lead_story_id'),
+  leadStoryEnId: integer('lead_story_en_id'),
   socialWhatsappChannelUrl: varchar('social_whatsapp_channel_url'),
   socialGoogleNewsUrl: varchar('social_google_news_url'),
   socialFacebookUrl: varchar('social_facebook_url'),

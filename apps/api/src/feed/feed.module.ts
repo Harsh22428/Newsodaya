@@ -24,6 +24,12 @@ export class FeedController {
   }
 
   @Public()
+  @Get('feed/home/lead')
+  async homepageLead(@Query('lang') lang?: string) {
+    return this.feed.homepageLead(lang === 'en' ? 'en' : 'hi')
+  }
+
+  @Public()
   @CacheFor(60, 600)
   @Get('feed/section/:slug')
   async section(@Param('slug') slug: string, @Query() query: Record<string, unknown>) {

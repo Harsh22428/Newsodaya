@@ -7,6 +7,7 @@ import {
   getConfig,
   getFormatFeed,
   getHomeFeed,
+  getHomepageLead,
   getPublicReports,
   getQuizzes,
   getSectionFeed,
@@ -37,6 +38,7 @@ import { QuizCard } from '@/components/formats/QuizCard'
 import { ItemListLd } from '@/components/seo/JsonLd'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+const HOME_FEED_LIMIT = 18
 
 /**
  * Sections that never get a home strip, whatever the nav says.
@@ -113,6 +115,7 @@ export default async function HomePage({
   // costs one round of parallel fetches.
   const [
     feed,
+    homepageLead,
     shorts,
     horoscopes,
     reports,
@@ -127,7 +130,8 @@ export default async function HomePage({
     cartoon,
   ] = await Promise.all(
     [
-      getHomeFeed({ lang, city, limit: 18 }),
+      getHomeFeed({ lang, city, limit: HOME_FEED_LIMIT }),
+      getHomepageLead(lang),
       getShortNews({ lang, limit: 8 }),
       getAllHoroscopes(lang),
       getPublicReports({ limit: 3 }),
@@ -158,7 +162,12 @@ export default async function HomePage({
     ],
   )
 
-  const articles = feed.data
+  const articles = homepageLead
+    ? [homepageLead, ...feed.data.filter((article) => article.id !== homepageLead.id)].slice(
+        0,
+        HOME_FEED_LIMIT,
+      )
+    : feed.data
   const [lead, ...rest] = articles
   // The hero's companion stack, then the grid, then the tail.
   const topStories = rest.slice(0, 4)

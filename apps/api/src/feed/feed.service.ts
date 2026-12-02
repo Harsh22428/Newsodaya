@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common'
 import { and, desc, eq, isNotNull, lt, or, sql, type SQL } from 'drizzle-orm'
 import { DB, type Db } from '../database/database.module'
-import { articles, authors, cities, media, sections } from '../database/schema/payload'
+import { articles, authors, cities, media, sections, siteConfig } from '../database/schema/payload'
 import { decodeCursor, encodeCursor } from '../common'
 
 /**
@@ -74,6 +74,20 @@ export class FeedService {
       isNotNull(articles.publishedAt),
       lt(articles.publishedAt, sql`now()`),
     )!
+  }
+
+  async homepageLead(lang: string) {
+    const selectedLead = this.db
+      .select({ id: lang === 'en' ? siteConfig.leadStoryEnId : siteConfig.leadStoryId })
+      .from(siteConfig)
+      .orderBy(desc(siteConfig.id))
+      .limit(1)
+
+    const [row] = await this.baseQuery()
+      .where(and(this.publishedWhere(lang), eq(articles.id, selectedLead)))
+      .limit(1)
+
+    return row ? this.toCard(row) : null
   }
 
   /**
