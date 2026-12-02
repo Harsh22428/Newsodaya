@@ -129,6 +129,7 @@ export const shortNews = payload.table('short_news', {
   id: serial('id').primaryKey(),
   text: varchar('text'),
   imageId: integer('image_id'),
+  videoId: integer('video_id'),
   sectionId: integer('section_id'),
   authorId: integer('author_id'),
   stateId: integer('state_id'),
@@ -140,6 +141,11 @@ export const shortNews = payload.table('short_news', {
   createdById: integer('created_by_id'),
   updatedAt: timestamp('updated_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }),
+})
+
+export const shortNewsVideos = payload.table('short_news_videos', {
+  id: serial('id').primaryKey(),
+  url: varchar('url'),
 })
 
 export const sections = payload.table('sections', {
@@ -405,6 +411,7 @@ export const payloadSchema = {
   articles,
   articlesRels,
   shortNews,
+  shortNewsVideos,
   sections,
   tags,
   authors,

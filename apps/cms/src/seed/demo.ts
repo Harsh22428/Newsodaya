@@ -504,18 +504,24 @@ async function main() {
 
   // --- short news ------------------------------------------------------
   created = 0
-  for (const s of SHORT_NEWS) {
+  for (const [i, s] of SHORT_NEWS.entries()) {
     const existing = await payload.find({
       collection: 'short-news',
       where: { text: { equals: s.text } },
       limit: 1,
     })
     if (existing.totalDocs) continue
+    const image = await photo(`short-news-${i}`, 800, 450)
+    if (!image) {
+      log(`skipped short news ${i + 1}: demo photo unavailable`)
+      continue
+    }
     const cityId = await findId('cities', s.city)
     await payload.create({
       collection: 'short-news',
       data: {
         text: s.text,
+        image,
         language: 'hi',
         ...(cityId ? { city: cityId } : {}),
         ...(authorId ? { author: authorId } : {}),
@@ -525,7 +531,7 @@ async function main() {
     })
     created++
   }
-  log(`short news: ${created} created, ${SHORT_NEWS.length - created} already present`)
+  log(`short news: ${created} created`)
 
   // --- horoscope -------------------------------------------------------
   const today = istDateKey()

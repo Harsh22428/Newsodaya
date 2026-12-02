@@ -6,6 +6,7 @@ import * as migration_20261110_010000_media_storage_prefix from './20261110_0100
 import * as migration_20261123_120000_horoscope_editions from './20261123_120000_horoscope_editions'
 import * as migration_20261124_120000_horoscope_sign_publication from './20261124_120000_horoscope_sign_publication'
 import * as migration_20261201_190000_homepage_lead from './20261201_190000_homepage_lead'
+import * as migration_20261202_120000_short_news_video from './20261202_120000_short_news_video'
 
 export const migrations = [
   {
@@ -47,5 +48,10 @@ export const migrations = [
     up: migration_20261201_190000_homepage_lead.up,
     down: migration_20261201_190000_homepage_lead.down,
     name: '20261201_190000_homepage_lead',
+  },
+  {
+    up: migration_20261202_120000_short_news_video.up,
+    down: migration_20261202_120000_short_news_video.down,
+    name: '20261202_120000_short_news_video',
   },
 ]

@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 import type { Article } from '@newsodaya/types'
 import { VideoPlayer } from '@/components/formats/VideoPlayer'
 
-export function VideoReels({ videos }: { videos: Article[] }) {
+type Reel = Pick<Article, 'id' | 'title' | 'heroImage' | 'videoUrl' | 'videoDuration' | 'standfirst'>
+
+export function VideoReels({ videos }: { videos: Reel[] }) {
   const container = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
 

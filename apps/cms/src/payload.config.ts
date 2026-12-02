@@ -15,6 +15,7 @@ import { Authors } from './collections/Authors'
 import { States, Districts, Cities } from './collections/Geo'
 import { Articles } from './collections/Articles'
 import { ShortNews } from './collections/ShortNews'
+import { ShortNewsVideos } from './collections/ShortNewsVideos'
 import { PublicReports } from './collections/PublicReports'
 import { Horoscope } from './collections/Horoscope'
 import { HoroscopeEditions } from './collections/HoroscopeEditions'
@@ -44,11 +45,15 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 // admin import map without production storage credentials at build time.
 // Missing client-upload providers otherwise swallow the entire admin tree.
 const azureStorageEnabled = Boolean(process.env.AZURE_STORAGE_CONNECTION_STRING)
+const storageCollections = {
+  media: { prefix: 'media' },
+  'short-news-videos': { prefix: 'short-news-videos' },
+}
 const storagePlugins = [
   azureStorage({
     enabled: azureStorageEnabled,
     // Keep Payload access checks and proxy downloads from the private bucket.
-    collections: { media: { prefix: 'media' } },
+    collections: storageCollections,
     connectionString: process.env.AZURE_STORAGE_CONNECTION_STRING ?? '',
     containerName: process.env.AZURE_STORAGE_CONTAINER ?? 'media',
     baseURL: process.env.AZURE_STORAGE_BASE_URL ?? '',
@@ -56,7 +61,7 @@ const storagePlugins = [
   }),
   s3Storage({
     enabled: !azureStorageEnabled && Boolean(process.env.S3_BUCKET),
-    collections: { media: { prefix: 'media' } },
+    collections: storageCollections,
     bucket: process.env.S3_BUCKET ?? '',
     config: {
       region: process.env.S3_REGION ?? 'auto',
@@ -100,6 +105,7 @@ export default buildConfig({
   collections: [
     Articles,
     ShortNews,
+    ShortNewsVideos,
     PublicReports,
     WebStories,
     Quizzes,

@@ -2,7 +2,7 @@ import { Controller, Get, Inject, Module, Query } from '@nestjs/common'
 import { and, desc, eq, gte, isNotNull, lt, lte, or, sql, type SQL } from 'drizzle-orm'
 import { ShortNewsQuerySchema } from '@newsodaya/types'
 import { DB, type Db } from '../database/database.module'
-import { cities, media, sections, shortNews } from '../database/schema/payload'
+import { cities, media, sections, shortNews, shortNewsVideos } from '../database/schema/payload'
 import { CacheFor, Public, decodeCursor, encodeCursor } from '../common'
 
 /**
@@ -71,11 +71,13 @@ export class ShortNewsController {
         mediaAlt: media.altHi,
         mediaThumb: media.sizesThumbUrl,
         mediaCard: media.sizesCardUrl,
+        videoUrl: shortNewsVideos.url,
       })
       .from(shortNews)
       .leftJoin(sections, eq(shortNews.sectionId, sections.id))
       .leftJoin(cities, eq(shortNews.cityId, cities.id))
       .leftJoin(media, eq(shortNews.imageId, media.id))
+      .leftJoin(shortNewsVideos, eq(shortNews.videoId, shortNewsVideos.id))
       .where(and(...conditions))
       .orderBy(desc(shortNews.publishedAt), desc(shortNews.id))
       .limit(q.limit + 1)
@@ -96,6 +98,7 @@ export class ShortNewsController {
               card: r.mediaCard ?? undefined,
             }
           : null,
+        videoUrl: r.videoUrl,
         section: r.sectionId
           ? { id: r.sectionId, slug: r.sectionSlug ?? '', name_hi: r.sectionNameHi ?? '' }
           : null,

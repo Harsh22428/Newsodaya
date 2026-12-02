@@ -6,9 +6,11 @@ import type { ArticleCard } from '@newsodaya/types'
 import { ArticleImage } from '@/components/ui'
 import { localePath, type Lang } from '@/lib/i18n'
 
+type RailStory = Pick<ArticleCard, 'id' | 'href' | 'title' | 'heroImage' | 'section' | 'format'>
+
 export function EditorialRail({ title, articles, lang }: {
   title: string
-  articles: ArticleCard[]
+  articles: RailStory[]
   lang: Lang
 }) {
   const rail = useRef<HTMLUListElement>(null)

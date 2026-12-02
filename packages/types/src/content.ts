@@ -144,6 +144,7 @@ export const ShortNewsItemSchema = z.object({
   id: z.union([z.string(), z.number()]),
   text: z.string(),
   image: ImageVariantsSchema.nullable().optional(),
+  videoUrl: z.string().nullable().optional(),
   section: SectionRefSchema.nullable().optional(),
   city: CityRefSchema.nullable().optional(),
   isEditorial: z.boolean().default(false),

@@ -29,19 +29,37 @@ export default async function ShortNewsPage({
 }) {
   const { lang } = await params
   if (!isLang(lang)) notFound()
-  const cards = (await searchParams).view !== 'list'
+  const cards = (await searchParams).view === 'cards'
 
   const [feed, videoFeed] = await Promise.all([
     getShortNews({ lang, limit: 40 }),
     getFormatFeed('video', { lang, limit: 20 }),
   ])
-  const videoResults = await Promise.allSettled(videoFeed.data.map((video) => getArticle(String(video.id), lang)))
-  const videos = videoResults.flatMap((result) => result.status === 'fulfilled' && result.value.videoUrl ? [result.value] : [])
+  const videoResults = cards
+    ? await Promise.allSettled(videoFeed.data.map((video) => getArticle(String(video.id), lang)))
+    : []
+  const articleVideos = videoResults.flatMap((result) =>
+    result.status === 'fulfilled' && result.value.videoUrl ? [result.value] : [],
+  )
+  const shortNewsVideos = feed.data.flatMap((item) =>
+    item.videoUrl
+      ? [{
+          id: `flash-${item.id}`,
+          title: item.text,
+          heroImage: item.image,
+          videoUrl: item.videoUrl,
+          publishedAt: item.publishedAt,
+        }]
+      : [],
+  )
+  const videos = [...shortNewsVideos, ...articleVideos].sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt),
+  )
   const today = istDateKey()
 
   return (
     <div className="wrap max-w-[760px] py-6">
-      {(feed.data.length > 0 || videos.length > 0) && (
+      {(feed.data.length > 0 || videoFeed.data.length > 0) && (
         <nav aria-label="व्यू" className="mb-4 flex gap-2 text-sm">
           <Link
             href={`${localePath('/short-news', lang)}?view=list`}
@@ -64,7 +82,11 @@ export default async function ShortNewsPage({
         <EditorialRail
           title="शॉर्ट वीडियो"
           lang={lang}
-          articles={videos.map((video) => ({ ...video, href: `/short-news?view=cards#video-${video.id}` }))}
+          articles={videos.map((video) => ({
+            ...video,
+            format: 'video',
+            href: `/short-news?view=cards#video-${video.id}`,
+          }))}
         />
       )}
 

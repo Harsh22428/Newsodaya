@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     articles: Article;
     'short-news': ShortNew;
+    'short-news-videos': ShortNewsVideo;
     'public-reports': PublicReport;
     'web-stories': WebStory;
     quizzes: Quiz;
@@ -98,6 +99,7 @@ export interface Config {
   collectionsSelect: {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     'short-news': ShortNewsSelect<false> | ShortNewsSelect<true>;
+    'short-news-videos': ShortNewsVideosSelect<false> | ShortNewsVideosSelect<true>;
     'public-reports': PublicReportsSelect<false> | PublicReportsSelect<true>;
     'web-stories': WebStoriesSelect<false> | WebStoriesSelect<true>;
     quizzes: QuizzesSelect<false> | QuizzesSelect<true>;
@@ -531,7 +533,7 @@ export interface Tag {
   createdAt: string;
 }
 /**
- * Quick flashes. Type, pick a city, publish — under ten seconds.
+ * खबर लिखें और प्रकाशित करने के लिए एक फोटो या MP4 वीडियो जोड़ें।
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "short-news".
@@ -543,9 +545,13 @@ export interface ShortNew {
    */
   text: string;
   /**
-   * Optional. Renders as a small right-aligned thumbnail.
+   * एक फोटो या वीडियो ज़रूरी है।
    */
   image?: (number | null) | Media;
+  /**
+   * MP4 फ़ाइल, अधिकतम 12 MB।
+   */
+  video?: (number | null) | ShortNewsVideo;
   section?: (number | null) | Section;
   author?: (number | null) | Author;
   state?: (number | null) | State;
@@ -563,6 +569,23 @@ export interface ShortNew {
   createdBy?: (number | null) | CmsUser;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "short-news-videos".
+ */
+export interface ShortNewsVideo {
+  id: number;
+  prefix?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
 }
 /**
  * Pre-moderation queue. Nothing here is public until approved.
@@ -926,6 +949,10 @@ export interface PayloadLockedDocument {
         value: number | ShortNew;
       } | null)
     | ({
+        relationTo: 'short-news-videos';
+        value: number | ShortNewsVideo;
+      } | null)
+    | ({
         relationTo: 'public-reports';
         value: number | PublicReport;
       } | null)
@@ -1105,6 +1132,7 @@ export interface ArticlesSelect<T extends boolean = true> {
 export interface ShortNewsSelect<T extends boolean = true> {
   text?: T;
   image?: T;
+  video?: T;
   section?: T;
   author?: T;
   state?: T;
@@ -1116,6 +1144,22 @@ export interface ShortNewsSelect<T extends boolean = true> {
   createdBy?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "short-news-videos_select".
+ */
+export interface ShortNewsVideosSelect<T extends boolean = true> {
+  prefix?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -3,6 +3,7 @@ import type { ShortNewsItem } from '@newsodaya/types'
 import { ArticleImage, ChevronBullet, EditorialBadge } from '@/components/ui'
 import { formatDate, formatTime } from '@/lib/format'
 import { ShareRow } from '@/components/article/ShareRow'
+import { VideoPlayer } from '@/components/formats/VideoPlayer'
 
 /**
  * शॉर्ट खबरें (PRD §6.4), modelled on the News Flash pattern in the
@@ -37,6 +38,16 @@ export function FlashItem({
           {item.text}
         </p>
 
+        {item.videoUrl && (
+          <div className="mt-3 max-w-lg">
+            <VideoPlayer
+              url={item.videoUrl}
+              poster={item.image?.card ?? item.image?.url}
+              title={item.text.slice(0, 120)}
+            />
+          </div>
+        )}
+
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
           {item.city && (
             <span className="text-xs font-bold text-[var(--dawn3)]">
@@ -51,7 +62,7 @@ export function FlashItem({
         </div>
       </div>
 
-      {item.image && (
+      {item.image && !item.videoUrl && (
         <div className="w-16 shrink-0 xs:w-20 sm:w-24">
           <ArticleImage image={item.image} ratio="1/1" sizes="(max-width: 480px) 80px, 96px" />
         </div>

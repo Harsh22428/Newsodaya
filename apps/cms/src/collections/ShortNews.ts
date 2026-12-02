@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { ValidationError } from 'payload'
 import { anyone, isAdmin, isEditorOrAbove, isStaff } from '../access'
 import { createdByField, geoFields, languageField } from '../fields/shared'
 import { revalidateShortNews } from '../hooks/revalidate'
@@ -22,11 +23,26 @@ export const ShortNews: CollectionConfig = {
     useAsTitle: 'text',
     defaultColumns: ['text', 'city', 'isEditorial', 'publishedAt'],
     group: 'Content',
-    description: 'Quick flashes. Type, pick a city, publish — under ten seconds.',
+    description: 'खबर लिखें और प्रकाशित करने के लिए एक फोटो या MP4 वीडियो जोड़ें।',
   },
   access: { read: anyone, create: isStaff, update: isEditorOrAbove, delete: isAdmin },
   defaultSort: '-publishedAt',
-  hooks: { afterChange: [revalidateShortNews] },
+  hooks: {
+    beforeChange: [
+      ({ data, originalDoc, operation, req }) => {
+        const previouslyHadMedia = Boolean(originalDoc?.image || originalDoc?.video)
+        if (!data.image && !data.video && (operation === 'create' || previouslyHadMedia)) {
+          throw new ValidationError({
+            collection: 'short-news',
+            errors: [{ path: 'image', message: 'प्रकाशित करने के लिए एक फोटो या MP4 वीडियो जोड़ें।' }],
+            req,
+          })
+        }
+        return data
+      },
+    ],
+    afterChange: [revalidateShortNews],
+  },
   fields: [
     {
       name: 'text',
@@ -41,8 +57,16 @@ export const ShortNews: CollectionConfig = {
     {
       name: 'image',
       type: 'upload',
+      label: 'फोटो',
       relationTo: 'media',
-      admin: { description: 'Optional. Renders as a small right-aligned thumbnail.' },
+      admin: { description: 'एक फोटो या वीडियो ज़रूरी है।' },
+    },
+    {
+      name: 'video',
+      type: 'upload',
+      label: 'वीडियो',
+      relationTo: 'short-news-videos',
+      admin: { description: 'MP4 फ़ाइल, अधिकतम 12 MB।' },
     },
     {
       type: 'row',

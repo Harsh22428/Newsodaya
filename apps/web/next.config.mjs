@@ -23,7 +23,13 @@ export default {
     ]
   },
   async rewrites() {
-    return [{ source: '/api/media/:path*', destination: `${MEDIA_ORIGIN}/api/media/:path*` }]
+    return [
+      { source: '/api/media/:path*', destination: `${MEDIA_ORIGIN}/api/media/:path*` },
+      {
+        source: '/api/short-news-videos/file/:path*',
+        destination: `${MEDIA_ORIGIN}/api/short-news-videos/file/:path*`,
+      },
+    ]
   },
   output: 'standalone',
   outputFileTracingRoot: monorepoRoot,
