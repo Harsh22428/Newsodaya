@@ -9,7 +9,8 @@ export class FeedController {
 
   private parse(q: Record<string, unknown>) {
     const parsed = HomeFeedQuerySchema.safeParse(q)
-    return parsed.success ? parsed.data : HomeFeedQuerySchema.parse({})
+    const params = parsed.success ? parsed.data : HomeFeedQuerySchema.parse({})
+    return { ...params, excludeEditorial: q.placement === 'homepage' }
   }
 
   // 60s matches the home/section TTL in ARCHITECTURE.md §2. The 10x
@@ -20,7 +21,7 @@ export class FeedController {
   @Get('feed/home')
   async home(@Query() query: Record<string, unknown>) {
     const q = this.parse(query)
-    return this.feed.home({ citySlug: q.city, lang: q.lang, cursor: q.cursor, limit: q.limit })
+    return this.feed.home({ ...q, citySlug: q.city })
   }
 
   @Public()
@@ -50,12 +51,7 @@ export class FeedController {
   @Get('feed/city/:slug')
   async city(@Param('slug') slug: string, @Query() query: Record<string, unknown>) {
     const q = this.parse(query)
-    const result = await this.feed.city({
-      citySlug: slug,
-      lang: q.lang,
-      cursor: q.cursor,
-      limit: q.limit,
-    })
+    const result = await this.feed.city({ ...q, citySlug: slug })
     if (!result) throw new NotFoundException(`शहर नहीं मिला: ${slug}`)
     return result
   }
@@ -68,7 +64,7 @@ export class FeedController {
       throw new NotFoundException(`फ़ॉर्मेट नहीं मिला: ${format}`)
     }
     const q = this.parse(query)
-    return this.feed.byFormat({ format, lang: q.lang, cursor: q.cursor, limit: q.limit })
+    return this.feed.byFormat({ ...q, format })
   }
 
   /** Shorter TTL: the breaking box auto-refreshes every 60s on the client, so

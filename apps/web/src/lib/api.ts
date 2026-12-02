@@ -137,7 +137,14 @@ export const getBreaking = (lang = 'hi', limit?: number) =>
     revalidate: 30,
   })
 
-export const getHomeFeed = (opts: { lang?: string; city?: string; cursor?: string; limit?: number } = {}) =>
+interface ArticleFeedOptions {
+  lang?: string
+  cursor?: string
+  limit?: number
+  placement?: 'homepage'
+}
+
+export const getHomeFeed = (opts: ArticleFeedOptions & { city?: string } = {}) =>
   request<ArticleCard[]>(`/feed/home${qs({ ...opts, lang: opts.lang ?? 'hi' })}`, {
     tags: ['feed:home', ...(opts.city ? [`feed:city:${opts.city}`] : [])],
     revalidate: 60,
@@ -159,7 +166,7 @@ export const getSectionFeed = (
 
 export const getCityFeed = (
   slug: string,
-  opts: { lang?: string; cursor?: string; limit?: number } = {},
+  opts: ArticleFeedOptions = {},
 ) =>
   request<ArticleCard[]>(`/feed/city/${slug}${qs({ ...opts, lang: opts.lang ?? 'hi' })}`, {
     tags: [`feed:city:${slug}`],
@@ -169,7 +176,7 @@ export const getCityFeed = (
 /** Everything in one format, newest first: the video and photo hubs, live blogs. */
 export const getFormatFeed = (
   format: 'live' | 'photo' | 'video',
-  opts: { lang?: string; cursor?: string; limit?: number } = {},
+  opts: ArticleFeedOptions = {},
 ) =>
   request<ArticleCard[]>(`/feed/format/${format}${qs({ ...opts, lang: opts.lang ?? 'hi' })}`, {
     tags: ['feed:home', `feed:format:${format}`],

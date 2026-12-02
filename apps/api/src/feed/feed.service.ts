@@ -67,12 +67,13 @@ export class FeedService {
   }
 
   /** Published, not scheduled into the future, in the requested language. */
-  private publishedWhere(lang: string): SQL {
+  private publishedWhere(lang: string, excludeEditorial = false): SQL {
     return and(
       eq(articles.status, 'published'),
       eq(articles.language, lang),
       isNotNull(articles.publishedAt),
       lt(articles.publishedAt, sql`now()`),
+      excludeEditorial ? sql`${sections.slug} IS DISTINCT FROM 'sampadkiya'` : undefined,
     )!
   }
 
@@ -154,8 +155,12 @@ export class FeedService {
     lang: string
     cursor?: string
     limit: number
+    excludeEditorial?: boolean
   }) {
-    const conditions: SQL[] = [this.publishedWhere(opts.lang), eq(articles.format, opts.format)]
+    const conditions: SQL[] = [
+      this.publishedWhere(opts.lang, opts.excludeEditorial),
+      eq(articles.format, opts.format),
+    ]
 
     const cur = decodeCursor(opts.cursor)
     if (cur) {
@@ -201,7 +206,13 @@ export class FeedService {
    * `section_followed` needs a logged-in reader's interest profile, so it is
    * omitted here and added in Phase 1 when read events have accumulated.
    */
-  async home(opts: { citySlug?: string; lang: string; cursor?: string; limit: number }) {
+  async home(opts: {
+    citySlug?: string
+    lang: string
+    cursor?: string
+    limit: number
+    excludeEditorial?: boolean
+  }) {
     const { lang, limit } = opts
 
     let cityId: number | null = null
@@ -258,7 +269,7 @@ export class FeedService {
       .leftJoin(cities, eq(articles.cityId, cities.id))
       .leftJoin(authors, eq(articles.authorId, authors.id))
       .leftJoin(media, eq(articles.heroImageId, media.id))
-      .where(after ? and(this.publishedWhere(lang), after) : this.publishedWhere(lang))
+      .where(and(this.publishedWhere(lang, opts.excludeEditorial), after))
       .orderBy(desc(score), desc(articles.id))
       .limit(limit + 1)
 
@@ -343,7 +354,13 @@ export class FeedService {
   }
 
   /** City feed -- the local-first home when a reader has picked their city. */
-  async city(opts: { citySlug: string; lang: string; cursor?: string; limit: number }) {
+  async city(opts: {
+    citySlug: string
+    lang: string
+    cursor?: string
+    limit: number
+    excludeEditorial?: boolean
+  }) {
     const [city] = await this.db
       .select()
       .from(cities)
@@ -351,7 +368,10 @@ export class FeedService {
       .limit(1)
     if (!city) return null
 
-    const conditions: SQL[] = [this.publishedWhere(opts.lang), eq(articles.cityId, city.id)]
+    const conditions: SQL[] = [
+      this.publishedWhere(opts.lang, opts.excludeEditorial),
+      eq(articles.cityId, city.id),
+    ]
 
     const cur = decodeCursor(opts.cursor)
     if (cur) {

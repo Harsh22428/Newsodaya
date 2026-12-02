@@ -43,10 +43,10 @@ const HOME_FEED_LIMIT = 18
 /**
  * Sections that never get a home strip, whatever the nav says.
  *
- * `news` IS the main feed above. The rest are not article sections at all:
- * they are products with their own page and their own block on this one.
+ * News and the dedicated formats already have a block. Editorials appear
+ * in their own section and can be selected explicitly as the homepage lead.
  */
-const NO_STRIP = new Set(['news', 'rashifal', 'trending', 'public-report', 'short-news'])
+const NO_STRIP = new Set(['news', 'rashifal', 'trending', 'public-report', 'short-news', 'sampadkiya'])
 
 /**
  * One strip per section in the top nav, in nav order, capped here.
@@ -96,6 +96,7 @@ export default async function HomePage({
 }) {
   const { lang } = await params
   if (!isLang(lang)) notFound()
+  const homepageFeed = { lang, placement: 'homepage' } as const
   // ?city= overrides for a one-off look; otherwise the reader's saved city.
   // The layout already reads cookies, so this does not make the page any
   // less cacheable than it is.
@@ -130,7 +131,7 @@ export default async function HomePage({
     cartoon,
   ] = await Promise.all(
     [
-      getHomeFeed({ lang, city, limit: HOME_FEED_LIMIT }),
+      getHomeFeed({ ...homepageFeed, city, limit: HOME_FEED_LIMIT }),
       getHomepageLead(lang),
       getShortNews({ lang, limit: 8 }),
       getAllHoroscopes(lang),
@@ -139,7 +140,7 @@ export default async function HomePage({
       // Only fetched when a city is actually chosen -- the prompt is what
       // renders otherwise, and an unused feed is a wasted round trip.
       city
-        ? getCityFeed(city, { lang, limit: 4 }).catch(() => null)
+        ? getCityFeed(city, { ...homepageFeed, limit: 4 }).catch(() => null)
         : Promise.resolve(null),
       Promise.all(
         stripSlugs.map((slug) =>
@@ -150,8 +151,8 @@ export default async function HomePage({
             .catch(() => ({ slug, articles: [], section: undefined })),
         ),
       ),
-      getFormatFeed('video', { lang, limit: 4 }),
-      getFormatFeed('photo', { lang, limit: 3 }),
+      getFormatFeed('video', { ...homepageFeed, limit: 4 }),
+      getFormatFeed('photo', { ...homepageFeed, limit: 3 }),
       getWebStories({ lang, limit: 8 }),
       getQuizzes(lang, 1),
       // Weather for the reader's own city, or Lucknow as the masthead city
