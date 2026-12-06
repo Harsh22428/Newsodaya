@@ -471,7 +471,7 @@ async function main() {
   }
   log(`public reports: ${created} created`)
 
-  // --- rates, election board, follow links -------------------------------
+  // --- rates and election board -----------------------------------------
   // Refreshed on every run: the rates strip hides itself after two days.
   await payload.updateGlobal({
     slug: 'site-config',
@@ -491,16 +491,9 @@ async function main() {
         { name: 'दल ग', won: 14, leading: 9, color: '#2563eb' },
         { name: 'अन्य', won: 8, leading: 14, color: '#737373' },
       ],
-      social: {
-        whatsappChannelUrl: 'https://whatsapp.com/channel/newsodaya-demo',
-        googleNewsUrl: 'https://news.google.com/publications/newsodaya-demo',
-        facebookUrl: 'https://facebook.com/newsodaya.demo',
-        xUrl: 'https://x.com/newsodaya_demo',
-        youtubeUrl: 'https://youtube.com/@newsodaya-demo',
-      },
     } as never,
   })
-  log('site config: rates, election board and follow links set')
+  log('site config: rates and election board set')
 
   // --- short news ------------------------------------------------------
   created = 0
