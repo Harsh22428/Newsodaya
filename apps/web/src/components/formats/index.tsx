@@ -171,17 +171,25 @@ export function FollowRow({ social }: { social: AppConfig['social'] }) {
   )
 }
 
-/** Icon links for the footer. One per URL the desk has filled in. */
+/** Footer links with defaults for Newsodaya's official profiles. */
 export function SocialLinks({ social }: { social: AppConfig['social'] }) {
   const links = [
     ['whatsapp', social?.whatsappChannelUrl, 'WhatsApp चैनल'],
-    ['facebook', social?.facebookUrl, 'Facebook'],
-    ['x', social?.xUrl, 'X'],
-    ['instagram', social?.instagramUrl, 'Instagram'],
+    [
+      'facebook',
+      social?.facebookUrl?.trim() || 'https://www.facebook.com/share/1FP556hrtB/',
+      'Facebook',
+    ],
+    ['x', social?.xUrl?.trim() || 'https://x.com/Newsodaya', 'X'],
+    [
+      'instagram',
+      social?.instagramUrl?.trim() ||
+        'https://www.instagram.com/newsodaya?utm_source=qr&lqvp=MXh3d2tubnp0dDQxaQ==',
+      'Instagram',
+    ],
     ['youtube', social?.youtubeUrl, 'YouTube'],
     ['google', social?.googleNewsUrl, 'Google News'],
   ].filter((l): l is [string, string, string] => Boolean(l[1]))
-  if (links.length === 0) return null
   return (
     <ul className="flex flex-wrap gap-1">
       {links.map(([name, href, label]) => (
