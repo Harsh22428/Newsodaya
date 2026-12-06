@@ -11,7 +11,7 @@ export const revalidate = 600
 export const metadata: Metadata = {
   title: 'आज का क्विज़',
   description: 'रोज़ एक सवाल — खबरों और सामान्य ज्ञान से।',
-  alternates: { canonical: '/quiz', languages: { hi: '/quiz', en: '/en/quiz' } },
+  alternates: { canonical: '/quiz' },
 }
 
 export default async function QuizPage({ params }: { params: Promise<{ lang: string }> }) {

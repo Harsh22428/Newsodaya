@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import {
@@ -84,6 +85,7 @@ const MAX_STRIPS = 10
  * Trending on desktop and stacks below the main column on a phone.
  */
 export const revalidate = 60
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 export default async function HomePage({
   params,

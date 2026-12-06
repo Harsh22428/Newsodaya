@@ -9,7 +9,7 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: 'फोटो गैलरी — तस्वीरों में खबरें',
   description: 'तस्वीरों में देश, राज्य और आपके शहर की खबरें।',
-  alternates: { canonical: '/photos', languages: { hi: '/photos', en: '/en/photos' } },
+  alternates: { canonical: '/photos' },
 }
 
 export default async function PhotosPage({

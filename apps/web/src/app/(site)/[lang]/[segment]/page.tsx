@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getCityFeed, getHomeFeed, getSectionFeed, getShortNews, getStates, ApiError } from '@/lib/api'
 import { isLang, localePath, resolveSegment } from '@/lib/routing'
+import { sectionLabel } from '@/lib/i18n'
 import { ArticleRow, CardGrid, LeadStory, TopStories } from '@/components/home'
 import { AdSlot } from '@/components/ads/AdSlot'
 import { BlockTitle, Chip, EmptyState } from '@/components/ui'
@@ -30,7 +31,14 @@ async function load(segment: string, lang: 'hi' | 'en', cursor?: string) {
     const feed = await getSectionFeed(segment, { lang, limit: 21, cursor })
     return {
       kind: 'section' as const,
-      title: feed.section?.name_hi ?? resolved.name_hi ?? segment,
+      title: sectionLabel(
+        {
+          slug: resolved.slug,
+          name_hi: feed.section?.name_hi ?? resolved.name_hi ?? segment,
+          name_en: feed.section?.name_en ?? resolved.name_en,
+        },
+        lang,
+      ),
       articles: feed.data,
       nextCursor: feed.meta?.nextCursor ?? null,
     }
@@ -62,21 +70,22 @@ export async function generateMetadata({
   if (!data) return {}
 
   const title =
-    data.kind === 'city' ? `${data.title} की खबरें` : `${data.title} — ताज़ा खबरें`
+    segment === 'news'
+      ? data.title
+      : data.kind === 'city'
+        ? `${data.title} की खबरें`
+        : `${data.title} — ताज़ा खबरें`
   const path = localePath(`/${segment}`, lang)
 
   return {
     title,
     description:
-      data.kind === 'city'
-        ? `${data.title} और आसपास की ताज़ा खबरें, हिन्दी में।`
-        : `${data.title} की ताज़ा खबरें, हिन्दी में।`,
-    alternates: {
-      canonical: path,
-      // hreflang between the two trees. Both must point at each other or
-      // Google treats them as duplicates rather than translations.
-      languages: { hi: `/${segment}`, en: `/en/${segment}` },
-    },
+      segment === 'news'
+        ? 'स्थानीय, राज्य और राष्ट्रीय ख़बरें हिन्दी में।'
+        : data.kind === 'city'
+          ? `${data.title} और आसपास की ताज़ा खबरें, हिन्दी में।`
+          : `${data.title} की ताज़ा खबरें, हिन्दी में।`,
+    alternates: { canonical: path },
     openGraph: { title, url: path, type: 'website' },
   }
 }

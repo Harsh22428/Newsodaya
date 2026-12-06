@@ -49,9 +49,9 @@ const image = (m: {
 export class WebStoriesController {
   constructor(@Inject(DB) private readonly db: Db) {}
 
-  private published(lang: string) {
+  private published(lang?: string) {
     return and(
-      eq(webStories.language, lang === 'en' ? 'en' : 'hi'),
+      lang === undefined ? undefined : eq(webStories.language, lang === 'en' ? 'en' : 'hi'),
       isNotNull(webStories.publishedAt),
       lt(webStories.publishedAt, sql`now()`),
     )
@@ -98,7 +98,7 @@ export class WebStoriesController {
   @Public()
   @CacheFor(600, 3600)
   @Get(':slug')
-  async one(@Param('slug') slug: string) {
+  async one(@Param('slug') slug: string, @Query('lang') lang?: string) {
     const [row] = await this.db
       .select({
         id: webStories.id,
@@ -112,13 +112,7 @@ export class WebStoriesController {
       })
       .from(webStories)
       .leftJoin(media, eq(webStories.coverId, media.id))
-      .where(
-        and(
-          eq(webStories.slug, slug),
-          isNotNull(webStories.publishedAt),
-          lt(webStories.publishedAt, sql`now()`),
-        ),
-      )
+      .where(and(eq(webStories.slug, slug), this.published(lang)))
       .limit(1)
     if (!row) throw new NotFoundException('यह वेब स्टोरी उपलब्ध नहीं है।')
 

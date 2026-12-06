@@ -17,7 +17,7 @@ export const revalidate = 30
 export const metadata: Metadata = {
   title: 'शॉर्ट खबरें',
   description: '60 शब्दों में आज की खबरें, हर घंटे अपडेट।',
-  alternates: { canonical: '/short-news', languages: { hi: '/short-news', en: '/en/short-news' } },
+  alternates: { canonical: '/short-news' },
 }
 
 export default async function ShortNewsPage({

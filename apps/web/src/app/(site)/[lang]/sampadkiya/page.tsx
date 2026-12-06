@@ -11,7 +11,7 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: 'संपादकीय',
   description: 'संपादकीय, विचार और वीडियो।',
-  alternates: { canonical: '/sampadkiya', languages: { hi: '/sampadkiya', en: '/en/sampadkiya' } },
+  alternates: { canonical: '/sampadkiya' },
 }
 
 export default async function EditorialPage({ params, searchParams }: {

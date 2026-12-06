@@ -179,8 +179,8 @@ export const getWebStories = (opts: { lang?: string; limit?: number } = {}) =>
     revalidate: 300,
   })
 
-export const getWebStory = (slug: string) =>
-  request<WebStory>(`/web-stories/${encodeURIComponent(slug)}`, {
+export const getWebStory = (slug: string, lang: string) =>
+  request<WebStory>(`/web-stories/${encodeURIComponent(slug)}${qs({ lang })}`, {
     tags: ['web-stories'],
     revalidate: 600,
   }).then((r) => r.data)
