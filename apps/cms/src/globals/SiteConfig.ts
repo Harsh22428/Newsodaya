@@ -1,3 +1,4 @@
+import { OFFICIAL_SOCIAL_LINKS } from '@newsodaya/types'
 import type { GlobalConfig } from 'payload'
 import { anyone, isAdmin, isEditorOrAbove } from '../access'
 import { revalidateTaxonomy } from '../hooks/revalidate'
@@ -85,17 +86,36 @@ export const SiteConfig: GlobalConfig = {
             {
               name: 'social',
               type: 'group',
+              access: { update: () => false },
               admin: {
-                description:
-                  'Full URLs. A button or icon appears on the site only for the ones filled in.',
+                description: 'Official Newsodaya profiles shown in the website footer.',
               },
               fields: [
-                { name: 'whatsappChannelUrl', type: 'text', label: 'WhatsApp चैनल' },
-                { name: 'googleNewsUrl', type: 'text', label: 'Google News / preferred source' },
-                { name: 'facebookUrl', type: 'text' },
-                { name: 'xUrl', type: 'text', label: 'X (Twitter)' },
-                { name: 'instagramUrl', type: 'text' },
-                { name: 'youtubeUrl', type: 'text' },
+                {
+                  name: 'facebookUrl',
+                  label: 'Facebook',
+                  type: 'text',
+                  defaultValue: OFFICIAL_SOCIAL_LINKS.facebookUrl,
+                  admin: { readOnly: true },
+                },
+                {
+                  name: 'xUrl',
+                  label: 'X',
+                  type: 'text',
+                  defaultValue: OFFICIAL_SOCIAL_LINKS.xUrl,
+                  admin: { readOnly: true },
+                },
+                {
+                  name: 'instagramUrl',
+                  label: 'Instagram',
+                  type: 'text',
+                  defaultValue: OFFICIAL_SOCIAL_LINKS.instagramUrl,
+                  admin: { readOnly: true },
+                },
+                // Retain the retired columns so older deployments can still read the table.
+                { name: 'whatsappChannelUrl', type: 'text', hidden: true },
+                { name: 'googleNewsUrl', type: 'text', hidden: true },
+                { name: 'youtubeUrl', type: 'text', hidden: true },
               ],
             },
           ],

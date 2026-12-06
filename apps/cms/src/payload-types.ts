@@ -1599,14 +1599,14 @@ export interface SiteConfig {
    */
   adsensePublisherId?: string | null;
   /**
-   * Full URLs. A button or icon appears on the site only for the ones filled in.
+   * Official Newsodaya profiles shown in the website footer.
    */
   social?: {
-    whatsappChannelUrl?: string | null;
-    googleNewsUrl?: string | null;
     facebookUrl?: string | null;
     xUrl?: string | null;
     instagramUrl?: string | null;
+    whatsappChannelUrl?: string | null;
+    googleNewsUrl?: string | null;
     youtubeUrl?: string | null;
   };
   /**
@@ -1702,11 +1702,11 @@ export interface SiteConfigSelect<T extends boolean = true> {
   social?:
     | T
     | {
-        whatsappChannelUrl?: T;
-        googleNewsUrl?: T;
         facebookUrl?: T;
         xUrl?: T;
         instagramUrl?: T;
+        whatsappChannelUrl?: T;
+        googleNewsUrl?: T;
         youtubeUrl?: T;
       };
   rates?:

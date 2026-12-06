@@ -66,7 +66,7 @@ export function Footer({
             स्थानीय खबरें, शॉर्ट खबरें और पब्लिक रिपोर्ट — एक ही जगह।
           </p>
           <div className="mt-4">
-            <SocialLinks social={config.social} />
+            <SocialLinks />
           </div>
           <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--fg-faint)]">
             <Link href={localePath('/short-news', lang)} className="hover:text-[var(--dawn3)]">

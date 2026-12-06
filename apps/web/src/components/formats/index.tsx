@@ -1,11 +1,12 @@
 import Link from 'next/link'
-import type {
-  AppConfig,
-  ArticleCard as Card,
-  GalleryItem,
-  LiveUpdate,
-  Weather,
-  WebStoryCard,
+import {
+  OFFICIAL_SOCIAL_LINKS,
+  type AppConfig,
+  type ArticleCard as Card,
+  type GalleryItem,
+  type LiveUpdate,
+  type Weather,
+  type WebStoryCard,
 } from '@newsodaya/types'
 import { ArticleImage, BlockTitle } from '@/components/ui'
 import { localePath, type Lang } from '@/lib/i18n'
@@ -117,9 +118,6 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
 // ------------------------------------------------------------ follow buttons
 
 const SOCIAL_ICONS: Record<string, React.ReactNode> = {
-  google: (
-    <path d="M12 4a8 8 0 1 0 7.800 9.700H12v-3h10.800A11 11 0 1 1 12 1c3 0 5.600 1.100 7.600 3l-2.200 2.100A7.800 7.800 0 0 0 12 4Z" />
-  ),
   facebook: (
     <path d="M13.500 21v-7.500H16l.4-3h-2.900V8.600c0-.9.300-1.500 1.600-1.500h1.500V4.400C16.300 4.300 15.400 4.200 14.400 4.200c-2.200 0-3.700 1.300-3.700 3.800v2.500H8.200v3h2.500V21h2.800Z" />
   ),
@@ -129,62 +127,12 @@ const SOCIAL_ICONS: Record<string, React.ReactNode> = {
   ),
 }
 
-// Older site configurations can still contain URLs written by the demo seed.
-const DEMO_SOCIAL_URLS = new Set([
-  'https://facebook.com/newsodaya.demo',
-  'https://x.com/newsodaya_demo',
-  'https://news.google.com/publications/newsodaya-demo',
-])
-
-function configuredSocialUrl(value: string | null | undefined) {
-  const url = value?.trim()
-  return url && !DEMO_SOCIAL_URLS.has(url) ? url : undefined
-}
-
-function Icon({ name, size = 18 }: { name: string; size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden focusable="false">
-      {SOCIAL_ICONS[name]}
-    </svg>
-  )
-}
-
-/** Google News follow link under a story when configured by the desk. */
-export function FollowRow({ social }: { social: AppConfig['social'] }) {
-  const googleNewsUrl = configuredSocialUrl(social?.googleNewsUrl)
-  if (!googleNewsUrl) return null
-  return (
-    <div className="mt-6 flex flex-wrap items-center gap-2 rounded-md bg-[var(--surface2)] px-4 py-3">
-      <span className="mr-1 text-sm font-semibold">खबरें सबसे पहले पाएँ</span>
-      <a
-        href={googleNewsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn btn-ghost bg-[var(--surface)] px-3 py-2 text-sm"
-      >
-        <Icon name="google" size={15} />
-        Google पर फ़ॉलो करें
-      </a>
-    </div>
-  )
-}
-
-/** Footer links with defaults for Newsodaya's official profiles. */
-export function SocialLinks({ social }: { social: AppConfig['social'] }) {
+export function SocialLinks() {
   const links = [
-    [
-      'facebook',
-      configuredSocialUrl(social?.facebookUrl) ?? 'https://www.facebook.com/newsodaya/',
-      'Facebook',
-    ],
-    ['x', configuredSocialUrl(social?.xUrl) ?? 'https://x.com/Newsodaya', 'X'],
-    [
-      'instagram',
-      configuredSocialUrl(social?.instagramUrl) ?? 'https://www.instagram.com/newsodaya/',
-      'Instagram',
-    ],
-    ['google', configuredSocialUrl(social?.googleNewsUrl), 'Google News'],
-  ].filter((l): l is [string, string, string] => Boolean(l[1]))
+    ['facebook', OFFICIAL_SOCIAL_LINKS.facebookUrl, 'Facebook'],
+    ['x', OFFICIAL_SOCIAL_LINKS.xUrl, 'X'],
+    ['instagram', OFFICIAL_SOCIAL_LINKS.instagramUrl, 'Instagram'],
+  ] as const
   return (
     <ul className="flex flex-wrap gap-1">
       {links.map(([name, href, label]) => (
@@ -196,7 +144,16 @@ export function SocialLinks({ social }: { social: AppConfig['social'] }) {
             aria-label={label}
             className="iconbtn border border-[var(--border)] bg-[var(--surface)]"
           >
-            <Icon name={name} />
+            <svg
+              width={18}
+              height={18}
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden
+              focusable="false"
+            >
+              {SOCIAL_ICONS[name]}
+            </svg>
           </a>
         </li>
       ))}

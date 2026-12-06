@@ -20,7 +20,7 @@ import { ShareRow } from '@/components/article/ShareRow'
 import { RichText } from '@/components/article/RichText'
 import { AdSlot } from '@/components/ads/AdSlot'
 import { BreadcrumbLd, NewsArticleLd } from '@/components/seo/JsonLd'
-import { FollowRow, Gallery, Highlights, LiveTimeline, NextStory } from '@/components/formats'
+import { Gallery, Highlights, LiveTimeline, NextStory } from '@/components/formats'
 import { VideoPlayer } from '@/components/formats/VideoPlayer'
 import { ListenButton } from '@/components/formats/ListenButton'
 import { CountRead } from '@/components/layout/AppShell'
@@ -324,7 +324,6 @@ export default async function ArticlePage({
             )}
 
             <div data-nolisten>
-              <FollowRow social={config.social} />
               <div className="mt-6 border-t border-[var(--border)] pt-6">
                 <ShareRow url={url} title={article.title} />
               </div>

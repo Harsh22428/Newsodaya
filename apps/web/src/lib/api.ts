@@ -1,4 +1,5 @@
 import 'server-only'
+import { OFFICIAL_SOCIAL_LINKS } from '@newsodaya/types'
 import type {
   AppConfig,
   Article,
@@ -116,7 +117,7 @@ export const getConfig = (lang = 'hi') =>
         grievanceOfficer: null,
       },
       app: { minAppVersion: null, playStoreUrl: null, appStoreUrl: null },
-      social: {},
+      social: OFFICIAL_SOCIAL_LINKS,
       rates: null,
       election: null,
     },
