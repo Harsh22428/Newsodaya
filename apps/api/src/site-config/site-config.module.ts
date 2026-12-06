@@ -1,4 +1,5 @@
 import { Controller, Get, Inject, Module } from '@nestjs/common'
+import { OFFICIAL_SOCIAL_LINKS } from '@newsodaya/types'
 import { asc, desc, eq } from 'drizzle-orm'
 import { DB, type Db } from '../database/database.module'
 import {
@@ -112,14 +113,7 @@ export class SiteConfigController {
         playStoreUrl: cfg?.playStoreUrl ?? null,
         appStoreUrl: cfg?.appStoreUrl ?? null,
       },
-      social: {
-        whatsappChannelUrl: cfg?.socialWhatsappChannelUrl ?? null,
-        googleNewsUrl: cfg?.socialGoogleNewsUrl ?? null,
-        facebookUrl: cfg?.socialFacebookUrl ?? null,
-        xUrl: cfg?.socialXUrl ?? null,
-        instagramUrl: cfg?.socialInstagramUrl ?? null,
-        youtubeUrl: cfg?.socialYoutubeUrl ?? null,
-      },
+      social: OFFICIAL_SOCIAL_LINKS,
       rates:
         cfg && ratesFresh
           ? {

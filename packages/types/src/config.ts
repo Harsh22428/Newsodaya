@@ -1,6 +1,12 @@
 import { z } from 'zod'
 import { SectionRefSchema, TagRefSchema } from './common.js'
 
+export const OFFICIAL_SOCIAL_LINKS = {
+  facebookUrl: 'https://www.facebook.com/newsodaya/',
+  xUrl: 'https://x.com/Newsodaya',
+  instagramUrl: 'https://www.instagram.com/newsodaya/',
+} as const
+
 /**
  * /v1/config — everything the clients need to render chrome without a deploy.
  * Includes forceUpdate, because old app versions eventually have to be killed
@@ -30,15 +36,12 @@ export const AppConfigSchema = z.object({
     playStoreUrl: z.string().nullable().optional(),
     appStoreUrl: z.string().nullable().optional(),
   }),
-  /** Follow links. A client shows a button only for the ones present. */
+  /** Official Newsodaya profiles. */
   social: z
     .object({
-      whatsappChannelUrl: z.string().nullable().optional(),
-      googleNewsUrl: z.string().nullable().optional(),
       facebookUrl: z.string().nullable().optional(),
       xUrl: z.string().nullable().optional(),
       instagramUrl: z.string().nullable().optional(),
-      youtubeUrl: z.string().nullable().optional(),
     })
     .optional(),
   /** The desk-entered daily rates. Null when nothing recent has been entered. */

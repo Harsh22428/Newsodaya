@@ -1,11 +1,12 @@
 import Link from 'next/link'
-import type {
-  AppConfig,
-  ArticleCard as Card,
-  GalleryItem,
-  LiveUpdate,
-  Weather,
-  WebStoryCard,
+import {
+  OFFICIAL_SOCIAL_LINKS,
+  type AppConfig,
+  type ArticleCard as Card,
+  type GalleryItem,
+  type LiveUpdate,
+  type Weather,
+  type WebStoryCard,
 } from '@newsodaya/types'
 import { ArticleImage, BlockTitle } from '@/components/ui'
 import { localePath, type Lang } from '@/lib/i18n'
@@ -117,12 +118,6 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
 // ------------------------------------------------------------ follow buttons
 
 const SOCIAL_ICONS: Record<string, React.ReactNode> = {
-  whatsapp: (
-    <path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Zm-3 4.8c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.6.8c.6 1.2 1.6 2.200 2.900 2.800l.7-.9c.2-.2.4-.2.6-.1l1.800.900c.3.1.4.3.3.6-.2 1-1 1.700-2 1.700-3.300 0-6.700-3.400-6.700-6.700 0-1 .7-1.800 1.700-2Z" />
-  ),
-  google: (
-    <path d="M12 4a8 8 0 1 0 7.800 9.700H12v-3h10.800A11 11 0 1 1 12 1c3 0 5.600 1.100 7.600 3l-2.200 2.100A7.800 7.800 0 0 0 12 4Z" />
-  ),
   facebook: (
     <path d="M13.500 21v-7.500H16l.4-3h-2.900V8.600c0-.9.300-1.500 1.600-1.500h1.500V4.400C16.300 4.300 15.400 4.200 14.400 4.200c-2.200 0-3.700 1.300-3.700 3.800v2.500H8.200v3h2.500V21h2.800Z" />
   ),
@@ -130,66 +125,14 @@ const SOCIAL_ICONS: Record<string, React.ReactNode> = {
   instagram: (
     <path d="M12 7.300a4.700 4.700 0 1 0 0 9.400 4.700 4.700 0 0 0 0-9.400Zm0 7.700a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.900a1.100 1.100 0 1 1-2.200 0 1.100 1.100 0 0 1 2.200 0ZM16.200 3H7.800A4.800 4.800 0 0 0 3 7.800v8.400A4.800 4.800 0 0 0 7.800 21h8.400a4.800 4.800 0 0 0 4.800-4.800V7.800A4.800 4.800 0 0 0 16.200 3Zm3.100 13.200a3.100 3.100 0 0 1-3.100 3.100H7.800a3.100 3.100 0 0 1-3.100-3.100V7.800a3.100 3.100 0 0 1 3.100-3.100h8.400a3.100 3.100 0 0 1 3.100 3.100v8.400Z" />
   ),
-  youtube: (
-    <path d="M21.600 7.700a2.600 2.600 0 0 0-1.800-1.900C18.200 5.400 12 5.400 12 5.400s-6.200 0-7.800.4A2.600 2.600 0 0 0 2.400 7.700C2 9.300 2 12 2 12s0 2.700.4 4.300c.200.900.900 1.600 1.800 1.900 1.600.400 7.800.400 7.800.400s6.200 0 7.800-.400a2.600 2.600 0 0 0 1.800-1.900c.4-1.600.4-4.300.4-4.300s0-2.700-.4-4.300ZM10 15.200V8.800l5.400 3.200-5.400 3.200Z" />
-  ),
 }
 
-function Icon({ name, size = 18 }: { name: string; size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden focusable="false">
-      {SOCIAL_ICONS[name]}
-    </svg>
-  )
-}
-
-/**
- * "Follow us" under a story. WhatsApp first: a channel follow is the one
- * subscription that survives a reader never opening a browser again. Renders
- * nothing until the desk has entered the links in the CMS.
- */
-export function FollowRow({ social }: { social: AppConfig['social'] }) {
-  const wa = social?.whatsappChannelUrl
-  const gn = social?.googleNewsUrl
-  if (!wa && !gn) return null
-  return (
-    <div className="mt-6 flex flex-wrap items-center gap-2 rounded-md bg-[var(--surface2)] px-4 py-3">
-      <span className="mr-1 text-sm font-semibold">खबरें सबसे पहले पाएँ</span>
-      {wa && (
-        <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-wa px-3 py-2 text-sm">
-          <Icon name="whatsapp" size={16} />
-          WhatsApp चैनल से जुड़ें
-        </a>
-      )}
-      {gn && (
-        <a href={gn} target="_blank" rel="noopener noreferrer" className="btn btn-ghost bg-[var(--surface)] px-3 py-2 text-sm">
-          <Icon name="google" size={15} />
-          Google पर फ़ॉलो करें
-        </a>
-      )}
-    </div>
-  )
-}
-
-/** Footer links with defaults for Newsodaya's official profiles. */
-export function SocialLinks({ social }: { social: AppConfig['social'] }) {
+export function SocialLinks() {
   const links = [
-    ['whatsapp', social?.whatsappChannelUrl, 'WhatsApp चैनल'],
-    [
-      'facebook',
-      social?.facebookUrl?.trim() || 'https://www.facebook.com/share/1FP556hrtB/',
-      'Facebook',
-    ],
-    ['x', social?.xUrl?.trim() || 'https://x.com/Newsodaya', 'X'],
-    [
-      'instagram',
-      social?.instagramUrl?.trim() ||
-        'https://www.instagram.com/newsodaya?utm_source=qr&lqvp=MXh3d2tubnp0dDQxaQ==',
-      'Instagram',
-    ],
-    ['youtube', social?.youtubeUrl, 'YouTube'],
-    ['google', social?.googleNewsUrl, 'Google News'],
-  ].filter((l): l is [string, string, string] => Boolean(l[1]))
+    ['facebook', OFFICIAL_SOCIAL_LINKS.facebookUrl, 'Facebook'],
+    ['x', OFFICIAL_SOCIAL_LINKS.xUrl, 'X'],
+    ['instagram', OFFICIAL_SOCIAL_LINKS.instagramUrl, 'Instagram'],
+  ] as const
   return (
     <ul className="flex flex-wrap gap-1">
       {links.map(([name, href, label]) => (
@@ -201,7 +144,16 @@ export function SocialLinks({ social }: { social: AppConfig['social'] }) {
             aria-label={label}
             className="iconbtn border border-[var(--border)] bg-[var(--surface)]"
           >
-            <Icon name={name} />
+            <svg
+              width={18}
+              height={18}
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden
+              focusable="false"
+            >
+              {SOCIAL_ICONS[name]}
+            </svg>
           </a>
         </li>
       ))}

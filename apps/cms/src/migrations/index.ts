@@ -5,6 +5,7 @@ import * as migration_20261101_175804_cartoons from './20261101_175804_cartoons'
 import * as migration_20261110_010000_media_storage_prefix from './20261110_010000_media_storage_prefix'
 import * as migration_20261123_120000_horoscope_editions from './20261123_120000_horoscope_editions'
 import * as migration_20261124_120000_horoscope_sign_publication from './20261124_120000_horoscope_sign_publication'
+import * as migration_20261207_120000_official_social_links from './20261207_120000_official_social_links'
 
 export const migrations = [
   {
@@ -41,5 +42,10 @@ export const migrations = [
     up: migration_20261124_120000_horoscope_sign_publication.up,
     down: migration_20261124_120000_horoscope_sign_publication.down,
     name: '20261124_120000_horoscope_sign_publication',
+  },
+  {
+    up: migration_20261207_120000_official_social_links.up,
+    down: migration_20261207_120000_official_social_links.down,
+    name: '20261207_120000_official_social_links',
   },
 ]
