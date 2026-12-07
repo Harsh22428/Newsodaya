@@ -1,5 +1,5 @@
 import { getWebStory, ApiError } from '@/lib/api'
-import { isLang } from '@/lib/routing'
+import { PUBLIC_LANG } from '@/lib/i18n'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
 
@@ -26,18 +26,19 @@ export async function GET(
   { params }: { params: Promise<{ lang: string; slug: string }> },
 ) {
   const { lang, slug } = await params
-  if (!isLang(lang)) return new Response('Not found', { status: 404 })
+  if (lang !== PUBLIC_LANG) return new Response('यह वेब स्टोरी उपलब्ध नहीं है।', { status: 404 })
 
   let story
   try {
-    story = await getWebStory(slug)
+    story = await getWebStory(slug, lang)
   } catch (err) {
-    if (err instanceof ApiError && err.status === 404) return new Response('Not found', { status: 404 })
+    if (err instanceof ApiError && err.status === 404) {
+      return new Response('यह वेब स्टोरी उपलब्ध नहीं है।', { status: 404 })
+    }
     throw err
   }
 
-  const prefix = lang === 'en' ? '/en' : ''
-  const canonical = `${SITE_URL}${prefix}/web-stories/${story.slug}`
+  const canonical = `${SITE_URL}/web-stories/${story.slug}`
   const poster = story.cover ? abs(story.cover.w4x3 ?? story.cover.url) : `${SITE_URL}/og-default.svg`
 
   const ld = {
@@ -106,6 +107,7 @@ ${pages}
     headers: {
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'public, s-maxage=600, stale-while-revalidate=3600',
+      'x-robots-tag': 'googlebot: notranslate',
     },
   })
 }

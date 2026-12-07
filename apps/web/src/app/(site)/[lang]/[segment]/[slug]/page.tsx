@@ -11,6 +11,7 @@ import {
 } from '@/lib/api'
 import { getCurrentUser } from '@/lib/session'
 import { isLang, localePath, parseArticleSlug } from '@/lib/routing'
+import { stripLanguagePrefix } from '@/lib/i18n'
 import { ArticleImage, BlockTitle, Chip } from '@/components/ui'
 import { ArticleCard, ArticleRow } from '@/components/home'
 import { Byline, ReadingProgress, TextSizeControl } from '@/components/article'
@@ -34,7 +35,8 @@ async function load(slugWithId: string, lang: 'hi' | 'en') {
   // slug freely and the link keeps working (PRD §5.2).
   const { id } = parseArticleSlug(slugWithId)
   try {
-    return await getArticle(id ? String(id) : slugWithId, lang)
+    const article = await getArticle(id ? String(id) : slugWithId, lang)
+    return article.language === lang ? article : null
   } catch (err) {
     if (err instanceof ApiError && err.status === 404) return null
     throw err
@@ -53,6 +55,14 @@ export async function generateMetadata({
 
   const title = article.seoTitle ?? article.title
   const description = article.seoDescription ?? article.standfirst ?? undefined
+  const path = localePath(article.href, lang)
+  const canonical =
+    article.canonicalUrl && URL.canParse(article.canonicalUrl, SITE_URL)
+      ? new URL(article.canonicalUrl, SITE_URL)
+      : undefined
+  if (canonical?.origin === new URL(SITE_URL).origin) {
+    canonical.pathname = stripLanguagePrefix(canonical.pathname)
+  }
   const img = article.heroImage
   // Fall back to the site card when a story has no hero. A WhatsApp share with
   // no preview image gets materially less engagement, and WhatsApp is the
@@ -62,22 +72,12 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: {
-      canonical: article.canonicalUrl ?? localePath(article.href, lang),
-      ...(article.translation
-        ? {
-            languages: {
-              [article.language]: localePath(article.href, lang),
-              [article.translation.language]: article.translation.href,
-            },
-          }
-        : {}),
-    },
+    alternates: { canonical: canonical ?? path },
     openGraph: {
       type: 'article',
       title,
       description,
-      url: localePath(article.href, lang),
+      url: path,
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt ?? undefined,
       authors: article.author ? [article.author.displayName] : undefined,
@@ -202,32 +202,21 @@ export default async function ArticlePage({
 
             {/* The same trail the structured data declares, where a reader
                 can use it. It was only in the JSON-LD. */}
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <nav aria-label="ब्रेडक्रंब" className="crumbs">
-                <Link href={localePath('/', lang)}>होम</Link>
-                <span aria-hidden>›</span>
-                <Link href={sectionHref} className="font-semibold text-[var(--dawn3)]">
-                  {sectionName}
-                </Link>
-                {article.city && (
-                  <>
-                    <span aria-hidden>›</span>
-                    <Link href={localePath(`/${article.city.slug}`, lang)}>
-                      {article.city.name_hi ?? article.city.name_en}
-                    </Link>
-                  </>
-                )}
-              </nav>
-              {article.translation && (
-                <Link
-                  href={article.translation.href}
-                  hrefLang={article.translation.language}
-                  className="shrink-0 text-sm text-[var(--fg-soft)] hover:text-[var(--fg)]"
-                >
-                  {article.translation.language === 'en' ? 'Read in English' : 'हिन्दी में पढ़ें'}
-                </Link>
+            <nav aria-label="ब्रेडक्रंब" className="crumbs mb-3">
+              <Link href={localePath('/', lang)}>होम</Link>
+              <span aria-hidden>›</span>
+              <Link href={sectionHref} className="font-semibold text-[var(--dawn3)]">
+                {sectionName}
+              </Link>
+              {article.city && (
+                <>
+                  <span aria-hidden>›</span>
+                  <Link href={localePath(`/${article.city.slug}`, lang)}>
+                    {article.city.name_hi ?? article.city.name_en}
+                  </Link>
+                </>
               )}
-            </div>
+            </nav>
 
             <h1 className="font-display text-[1.7rem] leading-tight font-bold tracking-[-0.015em] text-balance sm:text-3xl md:text-4xl">
               {isLive && (

@@ -9,7 +9,7 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: 'वीडियो — ताज़ा वीडियो खबरें',
   description: 'देश, राज्य और आपके शहर की वीडियो खबरें, हिन्दी में।',
-  alternates: { canonical: '/video', languages: { hi: '/video', en: '/en/video' } },
+  alternates: { canonical: '/video' },
 }
 
 export default async function VideoPage({

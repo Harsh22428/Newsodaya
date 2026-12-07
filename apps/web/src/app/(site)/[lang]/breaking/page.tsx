@@ -10,7 +10,7 @@ export const revalidate = 30
 export const metadata: Metadata = {
   title: 'Breaking News',
   description: 'अभी की सबसे बड़ी खबरें, एक जगह।',
-  alternates: { canonical: '/breaking', languages: { hi: '/breaking', en: '/en/breaking' } },
+  alternates: { canonical: '/breaking' },
 }
 
 /**

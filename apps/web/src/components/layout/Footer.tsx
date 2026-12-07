@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { AppConfig } from '@newsodaya/types'
-import { localePath, type Lang } from '@/lib/i18n'
+import { localePath, POLICY_LINKS, sectionLabel, type Lang } from '@/lib/i18n'
 import { orderStates, PRIORITY_STATE_COUNT, type StateRef } from '@/lib/geo'
 import { Logo } from './Logo'
 import { SocialLinks } from '@/components/formats'
@@ -27,17 +27,6 @@ const FEATURE_LINKS = [
   { href: '/jobs', label: 'जॉब्स' },
   { href: '/public-report', label: 'पब्लिक रिपोर्ट' },
   { href: '/city', label: 'अपना शहर चुनें' },
-]
-
-const LEGAL_LINKS = [
-  { slug: 'about', label: 'हमारे बारे में' },
-  { slug: 'contact', label: 'संपर्क करें' },
-  { slug: 'privacy-policy', label: 'गोपनीयता नीति' },
-  { slug: 'terms', label: 'नियम व शर्तें' },
-  { slug: 'editorial-policy', label: 'संपादकीय नीति' },
-  { slug: 'corrections-policy', label: 'सुधार नीति' },
-  { slug: 'grievance-officer', label: 'शिकायत अधिकारी' },
-  { slug: 'disclaimer', label: 'अस्वीकरण' },
 ]
 
 export function Footer({
@@ -86,7 +75,7 @@ export function Footer({
             {config.sections.slice(0, 8).map((s) => (
               <li key={s.slug}>
                 <Link href={localePath(`/${s.slug}`, lang)} className="hover:text-[var(--dawn3)]">
-                  {s.name_hi}
+                  {sectionLabel(s, lang)}
                 </Link>
               </li>
             ))}
@@ -113,7 +102,7 @@ export function Footer({
             कानूनी जानकारी
           </h2>
           <ul className="space-y-2 text-sm">
-            {LEGAL_LINKS.map((l) => (
+            {POLICY_LINKS.map((l) => (
               <li key={l.slug}>
                 <Link href={localePath(`/p/${l.slug}`, lang)} className="hover:text-[var(--dawn3)]">
                   {l.label}

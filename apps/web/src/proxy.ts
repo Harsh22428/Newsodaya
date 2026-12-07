@@ -1,15 +1,14 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { PUBLIC_LANG, stripLanguagePrefix } from './lib/i18n'
 
 /**
  * Language routing.
  *
- * Canonical Hindi URLs carry NO prefix (/crime/, /lucknow/) because that is
- * the URL people share, and PRD §5.2 fixes it. English mirrors live under /en.
- * Internally both render from one [lang] tree, so there is a single copy of
- * every page and hreflang generation is mechanical.
+ * The public site is Hindi. Legacy language-prefixed URLs move to the
+ * canonical paths, while Next renders them through the internal Hindi tree.
  *
  *   /crime      -> rewrite to /hi/crime   (URL unchanged)
- *   /en/crime   -> rewrite to /en/crime   (already correct)
+ *   /en/crime   -> redirect to /crime
  *   /hi/crime   -> redirect to /crime     (one canonical URL per page)
  */
 // The manifest and the service worker are root files with no language: a
@@ -21,22 +20,20 @@ const PASSTHROUGH =
   /^\/(_next|api|rss|favicon\.ico|robots\.txt|ads\.txt|manifest\.webmanifest|sw\.js|.*sitemap.*\.xml|.*\.(?:png|jpg|jpeg|svg|webp|avif|ico|txt|xml|json))/
 
 export default function proxy(req: NextRequest) {
-  const { pathname, search } = req.nextUrl
-  if (PASSTHROUGH.test(pathname)) return NextResponse.next()
+  const { pathname } = req.nextUrl
+  const canonicalPath = stripLanguagePrefix(pathname)
 
-  // An explicit /hi prefix is a duplicate of the canonical URL. Redirect
-  // rather than rewrite, so search engines only ever index one of them.
-  if (pathname === '/hi' || pathname.startsWith('/hi/')) {
+  if (canonicalPath !== pathname) {
     const url = req.nextUrl.clone()
-    url.pathname = pathname.slice(3) || '/'
+    url.pathname = canonicalPath
     return NextResponse.redirect(url, 308)
   }
 
-  if (pathname === '/en' || pathname.startsWith('/en/')) return NextResponse.next()
+  if (PASSTHROUGH.test(pathname)) return NextResponse.next()
 
   const url = req.nextUrl.clone()
-  url.pathname = `/hi${pathname === '/' ? '' : pathname}`
-  return NextResponse.rewrite(url + (search && !url.search ? search : ''))
+  url.pathname = `/${PUBLIC_LANG}${pathname === '/' ? '' : pathname}`
+  return NextResponse.rewrite(url)
 }
 
 export const config = {

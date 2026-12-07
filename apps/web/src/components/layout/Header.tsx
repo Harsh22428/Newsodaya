@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { AppConfig, AuthUser } from '@newsodaya/types'
-import { localePath, type Lang } from '@/lib/i18n'
+import { localePath, sectionLabel, type Lang } from '@/lib/i18n'
 import { formatTime } from '@/lib/format'
 import { Avatar, Chip, LinkButton } from '@/components/ui'
 import { BreakingTicker } from './BreakingTicker'
@@ -138,17 +138,6 @@ export function Header({
               <SearchIcon />
             </Link>
 
-            {/* Keep the return link for readers who open an English URL directly. */}
-            {lang === 'en' && (
-              <Link
-                href="/"
-                className="rounded-md px-1.5 py-1.5 text-sm font-medium text-[var(--fg-soft)] hover:text-[var(--fg)] sm:px-2.5"
-                hrefLang="hi"
-              >
-                हिं
-              </Link>
-            )}
-
             <ThemeToggle />
 
             {/* Profile is anchored top-right AND bottom-right, per the sketch
@@ -180,13 +169,13 @@ export function Header({
           <div className="wrap">
             <NavRow
               homeHref={localePath('/', lang)}
-              homeLabel="Home"
+              homeLabel="मुखपृष्ठ"
               lang={lang}
               items={[
                 ...topNav.map((s) => ({
                   slug: s.slug,
                   href: localePath(`/${s.slug}`, lang),
-                  label: lang === 'en' ? (s.name_en ?? s.name_hi) : s.name_hi,
+                  label: sectionLabel(s, lang),
                 })),
                 // The format hubs are not CMS sections -- they cut across all
                 // of them -- so they are appended here rather than seeded.
