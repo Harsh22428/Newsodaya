@@ -682,9 +682,9 @@ export interface Cartoon {
    */
   caption?: string | null;
   /**
-   * The newest cartoon not dated in the future is the one shown.
+   * Leave blank to publish on save. Choose a future date and time to schedule. Times use your device time zone.
    */
-  date: string;
+  date?: string | null;
   language: 'hi' | 'en';
   updatedAt: string;
   createdAt: string;

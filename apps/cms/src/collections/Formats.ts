@@ -107,7 +107,7 @@ export const Quizzes: CollectionConfig = {
 }
 
 /**
- * आज का कार्टून — one editorial cartoon a day, shown in the home page rail.
+ * आज का कार्टून — the latest published cartoon, shown in the home page rail.
  *
  * The image goes through Media like any photo, so it gets the same EXIF strip
  * and the same required credit: a cartoon drawn or generated in-house is
@@ -117,9 +117,24 @@ export const Cartoons: CollectionConfig = {
   slug: 'cartoons',
   labels: { singular: 'Cartoon', plural: 'कार्टून' },
   admin: { useAsTitle: 'title', defaultColumns: ['title', 'date'], group: 'Content' },
-  access: { read: anyone, create: isStaff, update: isEditorOrAbove, delete: isAdmin },
+  access: {
+    read: ({ req }) => (req.user ? true : { date: { less_than_equal: new Date().toISOString() } }),
+    create: isStaff,
+    update: isEditorOrAbove,
+    delete: isAdmin,
+  },
   defaultSort: '-date',
-  hooks: { afterChange: [revalidateCartoon] },
+  hooks: {
+    beforeValidate: [
+      ({ data, operation }) => {
+        if (data && (data.date === null || (operation === 'create' && data.date === undefined))) {
+          data.date = new Date().toISOString()
+        }
+        return data
+      },
+    ],
+    afterChange: [revalidateCartoon],
+  },
   fields: [
     { name: 'title', type: 'text', required: true, maxLength: 120 },
     { name: 'image', type: 'upload', relationTo: 'media', required: true },
@@ -131,13 +146,14 @@ export const Cartoons: CollectionConfig = {
     },
     {
       name: 'date',
+      label: 'Publish At',
       type: 'date',
-      required: true,
       index: true,
       admin: {
         position: 'sidebar',
-        date: { pickerAppearance: 'dayOnly' },
-        description: 'The newest cartoon not dated in the future is the one shown.',
+        date: { pickerAppearance: 'dayAndTime', timeIntervals: 1 },
+        description:
+          'Leave blank to publish on save. Choose a future date and time to schedule. Times use your device time zone.',
       },
     },
     languageField,

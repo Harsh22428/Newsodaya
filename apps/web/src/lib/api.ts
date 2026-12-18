@@ -193,7 +193,7 @@ export const getQuizzes = (lang = 'hi', limit = 5) =>
 export const getCartoon = (lang = 'hi') =>
   soft<Cartoon[]>(`/cartoons${qs({ lang, limit: 1 })}`, [], {
     tags: ['cartoon'],
-    revalidate: 300,
+    revalidate: 30,
   }).then((list) => list[0] ?? null)
 
 /** Null when the city is unknown or the weather service is down. */
