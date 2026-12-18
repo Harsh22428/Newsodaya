@@ -8,6 +8,7 @@ import { azureStorage } from '@payloadcms/storage-azure'
 import sharp from 'sharp'
 
 import { CmsUsers } from './collections/CmsUsers'
+import { StaffProfilePhotos } from './collections/StaffProfilePhotos'
 import { Media } from './collections/Media'
 import { Sections } from './collections/Sections'
 import { Tags } from './collections/Tags'
@@ -44,11 +45,15 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 // admin import map without production storage credentials at build time.
 // Missing client-upload providers otherwise swallow the entire admin tree.
 const azureStorageEnabled = Boolean(process.env.AZURE_STORAGE_CONNECTION_STRING)
+const storageCollections = {
+  media: { prefix: 'media' },
+  'staff-profile-photos': { prefix: 'staff-profile-photos' },
+}
 const storagePlugins = [
   azureStorage({
     enabled: azureStorageEnabled,
     // Keep Payload access checks and proxy downloads from the private bucket.
-    collections: { media: { prefix: 'media' } },
+    collections: storageCollections,
     connectionString: process.env.AZURE_STORAGE_CONNECTION_STRING ?? '',
     containerName: process.env.AZURE_STORAGE_CONTAINER ?? 'media',
     baseURL: process.env.AZURE_STORAGE_BASE_URL ?? '',
@@ -56,7 +61,7 @@ const storagePlugins = [
   }),
   s3Storage({
     enabled: !azureStorageEnabled && Boolean(process.env.S3_BUCKET),
-    collections: { media: { prefix: 'media' } },
+    collections: storageCollections,
     bucket: process.env.S3_BUCKET ?? '',
     config: {
       region: process.env.S3_REGION ?? 'auto',
@@ -120,6 +125,7 @@ export default buildConfig({
     Redirects,
     AdSlots,
     CmsUsers,
+    StaffProfilePhotos,
   ],
   globals: [SiteConfig],
   editor: lexicalEditor({}),

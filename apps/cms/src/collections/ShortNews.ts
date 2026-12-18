@@ -39,6 +39,11 @@ export const ShortNews: CollectionConfig = {
       },
     },
     {
+      name: 'description',
+      type: 'textarea',
+      admin: { description: 'Optional. Add more context to the short news item.', rows: 3 },
+    },
+    {
       name: 'image',
       type: 'upload',
       relationTo: 'media',

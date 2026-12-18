@@ -10,7 +10,7 @@ import {
   Query,
 } from '@nestjs/common'
 import { Throttle } from '@nestjs/throttler'
-import { and, asc, desc, eq, ilike, inArray, isNotNull, lt, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, ilike, inArray, isNotNull, lt, lte, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import { DB, type Db } from '../database/database.module'
 import {
@@ -206,7 +206,6 @@ export class CartoonsController {
   constructor(@Inject(DB) private readonly db: Db) {}
 
   @Public()
-  @CacheFor(300, 1800)
   @Get()
   async recent(@Query() query: Record<string, string>) {
     const limit = Math.min(Number(query.limit) || 1, 10)
@@ -228,7 +227,7 @@ export class CartoonsController {
         and(
           eq(cartoons.language, query.lang === 'en' ? 'en' : 'hi'),
           isNotNull(cartoons.date),
-          lt(cartoons.date, sql`now()`),
+          lte(cartoons.date, sql`now()`),
         ),
       )
       .orderBy(desc(cartoons.date), desc(cartoons.id))

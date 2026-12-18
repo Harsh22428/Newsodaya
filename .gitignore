@@ -26,6 +26,7 @@ GoogleService-Info.plist
 
 # payload / uploads
 apps/cms/media/
+apps/cms/staff-profile-photos/
 apps/cms/src/app/\(payload\)/admin/importMap.js
 
 # mobile

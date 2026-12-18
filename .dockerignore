@@ -17,6 +17,7 @@
 .aws
 .azure-deploy
 apps/cms/media
+apps/cms/staff-profile-photos
 apps/mobile
 design
 docs
