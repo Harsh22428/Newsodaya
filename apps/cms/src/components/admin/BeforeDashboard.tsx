@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { Payload, TypedUser, Where } from 'payload'
 import { ZODIAC_SIGNS } from '@newsodaya/types'
@@ -177,6 +178,28 @@ async function missingHoroscopes(payload: Payload, user: TypedUser | null | unde
   }
 }
 
+async function getProfilePhoto(payload: Payload, user: TypedUser | null | undefined) {
+  if (!user) return null
+  try {
+    const account = await payload.findByID({
+      collection: 'cms-users',
+      id: user.id,
+      select: { profilePicture: true },
+      depth: 1,
+      user,
+      overrideAccess: false,
+    })
+    const photo = account?.profilePicture
+    if (!photo || typeof photo !== 'object' || !photo.url) return null
+
+    // Keep authenticated image requests on the same origin as the dashboard.
+    const url = new URL(photo.url, 'http://localhost')
+    return `${url.pathname}${url.search}`
+  } catch {
+    return null
+  }
+}
+
 export async function BeforeDashboard({
   payload,
   user,
@@ -188,7 +211,7 @@ export async function BeforeDashboard({
   const nowIso = now.toISOString()
   const dayAgoIso = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString()
 
-  const [pendingReports, staleAbuse, openAbuse, drafts, scheduled, breakingLive, horoscopeMissing] =
+  const [pendingReports, staleAbuse, openAbuse, drafts, scheduled, breakingLive, horoscopeMissing, profilePhoto] =
     await Promise.all([
       safeCount(payload, user, 'public-reports', { status: { equals: 'pending' } }),
       // Filed over 24h ago and still unacknowledged -- the IT Rules clock.
@@ -208,6 +231,7 @@ export async function BeforeDashboard({
         ],
       }),
       missingHoroscopes(payload, user, now),
+      getProfilePhoto(payload, user),
     ])
 
   const tiles: Tile[] = [
@@ -277,11 +301,21 @@ export async function BeforeDashboard({
     <section className="nd-desk" aria-labelledby="nd-desk-title">
       <header className="nd-desk__head">
         <div className="nd-desk__intro">
-          <p className="nd-desk__eyebrow">{istLongDate()} · IST</p>
-          <h1 className="nd-desk__title" id="nd-desk-title">
-            {istGreeting()}
-            {name ? `, ${name}` : ''}
-          </h1>
+          <div className="nd-desk__greeting">
+            {user && (
+              <Link className="nd-desk__profile" href="/admin/account" aria-label="अपनी प्रोफ़ाइल संपादित करें">
+                <span aria-hidden="true">{Array.from(name ?? 'N')[0]?.toLocaleUpperCase()}</span>
+                {profilePhoto && <Image src={profilePhoto} alt="" width={56} height={56} unoptimized />}
+              </Link>
+            )}
+            <div>
+              <p className="nd-desk__eyebrow">{istLongDate()} · IST</p>
+              <h1 className="nd-desk__title" id="nd-desk-title">
+                {istGreeting()}
+                {name ? `, ${name}` : ''}
+              </h1>
+            </div>
+          </div>
           <p className="nd-desk__sub">
             {needsYou > 0
               ? `आज के डेस्क पर ${needsYou} कतारों को आपकी ज़रूरत है।`

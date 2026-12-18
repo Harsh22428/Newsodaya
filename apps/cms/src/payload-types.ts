@@ -89,6 +89,7 @@ export interface Config {
     redirects: Redirect;
     'ad-slots': AdSlot;
     'cms-users': CmsUser;
+    'staff-profile-photos': StaffProfilePhoto;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -118,6 +119,7 @@ export interface Config {
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     'ad-slots': AdSlotsSelect<false> | AdSlotsSelect<true>;
     'cms-users': CmsUsersSelect<false> | CmsUsersSelect<true>;
+    'staff-profile-photos': StaffProfilePhotosSelect<false> | StaffProfilePhotosSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -485,6 +487,10 @@ export interface State {
 export interface CmsUser {
   id: number;
   name: string;
+  /**
+   * Optional. Shown with your greeting on the CMS dashboard.
+   */
+  profilePicture?: (number | null) | StaffProfilePhoto;
   roles: ('admin' | 'editor' | 'reporter' | 'moderator')[];
   /**
    * District correspondents: their beat.
@@ -508,6 +514,26 @@ export interface CmsUser {
     | null;
   password?: string | null;
   collection: 'cms-users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "staff-profile-photos".
+ */
+export interface StaffProfilePhoto {
+  id: number;
+  owner?: (number | null) | CmsUser;
+  prefix?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1004,6 +1030,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'cms-users';
         value: number | CmsUser;
+      } | null)
+    | ({
+        relationTo: 'staff-profile-photos';
+        value: number | StaffProfilePhoto;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1514,6 +1544,7 @@ export interface AdSlotsSelect<T extends boolean = true> {
  */
 export interface CmsUsersSelect<T extends boolean = true> {
   name?: T;
+  profilePicture?: T;
   roles?: T;
   city?: T;
   updatedAt?: T;
@@ -1532,6 +1563,25 @@ export interface CmsUsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "staff-profile-photos_select".
+ */
+export interface StaffProfilePhotosSelect<T extends boolean = true> {
+  owner?: T;
+  prefix?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

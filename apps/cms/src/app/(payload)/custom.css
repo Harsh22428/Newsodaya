@@ -821,6 +821,41 @@ html[data-theme='dark'] .nd-logo {
   margin-bottom: 22px;
 }
 
+.nd-desk__greeting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nd-desk__profile {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border: 1px solid var(--nd-line-strong);
+  border-radius: 50%;
+  background: var(--nd-surface);
+  color: var(--theme-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nd-desk__profile:hover {
+  border-color: var(--nd-accent);
+}
+
+.nd-desk__profile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
 .nd-desk__eyebrow {
   margin: 0 0 4px;
   font-size: 0.78rem;

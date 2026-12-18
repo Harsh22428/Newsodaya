@@ -28,6 +28,17 @@ export const CmsUsers: CollectionConfig = {
   fields: [
     { name: 'name', type: 'text', required: true },
     {
+      name: 'profilePicture',
+      type: 'upload',
+      relationTo: 'staff-profile-photos',
+      access: {
+        create: () => false,
+        update: ({ id, req: { user } }) => Boolean(user && String(user.id) === String(id)),
+      },
+      filterOptions: ({ user }) => (user ? { owner: { equals: user.id } } : false),
+      admin: { description: 'Optional. Shown with your greeting on the CMS dashboard.' },
+    },
+    {
       name: 'roles',
       type: 'select',
       hasMany: true,
