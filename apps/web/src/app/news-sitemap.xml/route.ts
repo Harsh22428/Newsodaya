@@ -1,4 +1,5 @@
 import { getHomeFeed } from '@/lib/api'
+import { PUBLIC_LANG } from '@/lib/i18n'
 
 /**
  * Google News sitemap.
@@ -20,11 +21,11 @@ const escapeXml = (s: string) =>
   )
 
 export async function GET() {
-  const feed = await getHomeFeed({ limit: 50 })
+  const feed = await getHomeFeed({ lang: PUBLIC_LANG, limit: 50 })
   const cutoff = Date.now() - TWO_DAYS_MS
 
   const recent = feed.data
-    .filter((a) => new Date(a.publishedAt).getTime() >= cutoff)
+    .filter((a) => a.language === PUBLIC_LANG && new Date(a.publishedAt).getTime() >= cutoff)
     .slice(0, 1000)
 
   const urls = recent

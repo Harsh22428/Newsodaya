@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
+      notranslate: true,
       // Without max-image-preview:large, Discover renders a small card and
       // the CTR collapses. It is effectively mandatory (ARCHITECTURE.md §6).
       'max-image-preview': 'large',
@@ -32,7 +33,6 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Newsodaya',
     locale: 'hi_IN',
-    alternateLocale: 'en_IN',
   },
   // Controls the WhatsApp share preview, which is the single most important
   // share surface in this market.

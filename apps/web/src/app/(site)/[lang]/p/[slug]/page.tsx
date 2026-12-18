@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { isLang } from '@/lib/routing'
+import { POLICY_LINKS, PUBLIC_LANG } from '@/lib/i18n'
 
 export const revalidate = 3600
 
@@ -12,16 +12,7 @@ export const revalidate = 3600
  * footer links exist; the copy is written into the CMS by the client, since it
  * has to name a real entity and a real postal address.
  */
-const KNOWN = new Set([
-  'privacy-policy',
-  'terms',
-  'about',
-  'contact',
-  'editorial-policy',
-  'corrections-policy',
-  'grievance-officer',
-  'disclaimer',
-])
+const getPolicy = (slug: string) => POLICY_LINKS.find((policy) => policy.slug === slug)
 
 export async function generateMetadata({
   params,
@@ -29,7 +20,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  return { title: slug.replace(/-/g, ' '), alternates: { canonical: `/p/${slug}` } }
+  const policy = getPolicy(slug)
+  return policy ? { title: policy.label, alternates: { canonical: `/p/${slug}` } } : {}
 }
 
 export default async function PolicyPage({
@@ -38,12 +30,13 @@ export default async function PolicyPage({
   params: Promise<{ lang: string; slug: string }>
 }) {
   const { lang, slug } = await params
-  if (!isLang(lang) || !KNOWN.has(slug)) notFound()
+  const policy = getPolicy(slug)
+  if (lang !== PUBLIC_LANG || !policy) notFound()
 
   return (
     <div className="wrap max-w-[760px] py-8">
-      <h1 className="mb-4 font-display text-3xl font-bold tracking-[-0.015em] capitalize">
-        {slug.replace(/-/g, ' ')}
+      <h1 className="mb-4 font-display text-3xl font-bold tracking-[-0.015em]">
+        {policy.label}
       </h1>
       <div className="disclaimer">
         यह पेज अभी तैयार किया जा रहा है। सामग्री CMS से प्रकाशित की जाएगी।

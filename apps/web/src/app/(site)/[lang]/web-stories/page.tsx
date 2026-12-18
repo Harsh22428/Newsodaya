@@ -10,10 +10,7 @@ export const revalidate = 300
 export const metadata: Metadata = {
   title: 'वेब स्टोरीज़',
   description: 'तस्वीरों और चंद शब्दों में खबरें — टैप करते जाएँ।',
-  alternates: {
-    canonical: '/web-stories',
-    languages: { hi: '/web-stories', en: '/en/web-stories' },
-  },
+  alternates: { canonical: '/web-stories' },
 }
 
 export default async function WebStoriesPage({ params }: { params: Promise<{ lang: string }> }) {

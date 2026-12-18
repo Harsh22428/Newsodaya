@@ -48,7 +48,7 @@ const ICONS = {
 } as const
 
 const TABS = [
-  { href: '/', icon: 'home', label: 'Home' },
+  { href: '/', icon: 'home', label: 'मुखपृष्ठ' },
   { href: '/rashifal', icon: 'sun', label: 'राशिफल' },
   { href: '/sampadkiya', icon: 'editorial', label: 'संपादकीय' },
   { href: '/public-report', icon: 'report', label: 'Public Report' },

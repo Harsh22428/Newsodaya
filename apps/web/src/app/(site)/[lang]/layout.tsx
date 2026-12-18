@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import { getBreaking, getCityFeed, getConfig, getHomeFeed, getStates } from '@/lib/api'
 import { getCurrentUser, getSelectedCity } from '@/lib/session'
-import { isLang } from '@/lib/routing'
+import { PUBLIC_LANG } from '@/lib/i18n'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { BottomTabBar } from '@/components/layout/BottomTabBar'
@@ -11,9 +11,8 @@ import { OrganizationLd, WebSiteLd } from '@/components/seo/JsonLd'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
 
-/** hi and en are the only two trees; everything else 404s. */
 export function generateStaticParams() {
-  return [{ lang: 'hi' }, { lang: 'en' }]
+  return [{ lang: PUBLIC_LANG }]
 }
 
 export default async function SiteLayout({
@@ -24,7 +23,7 @@ export default async function SiteLayout({
   params: Promise<{ lang: string }>
 }) {
   const { lang } = await params
-  if (!isLang(lang)) notFound()
+  if (lang !== PUBLIC_LANG) notFound()
 
   // Both are cached and tagged, so this is one edge hit rather than a
   // round-trip per page render.
@@ -50,8 +49,7 @@ export default async function SiteLayout({
         .then((r) => r.city ?? null)
         .catch(() => null)
     : null
-  const cityName =
-    (lang === 'en' ? cityInfo?.name_en : (cityInfo?.name_hi ?? cityInfo?.name_en)) ?? citySlug
+  const cityName = cityInfo?.name_hi ?? cityInfo?.name_en ?? citySlug
 
   return (
     // data-lang scopes script-specific type rules: label tracking is switched
