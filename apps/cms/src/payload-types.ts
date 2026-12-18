@@ -539,6 +539,10 @@ export interface ShortNew {
    */
   text: string;
   /**
+   * Optional. Add more context to the short news item.
+   */
+  description?: string | null;
+  /**
    * Optional. Renders as a small right-aligned thumbnail.
    */
   image?: (number | null) | Media;
@@ -1099,6 +1103,7 @@ export interface ArticlesSelect<T extends boolean = true> {
  */
 export interface ShortNewsSelect<T extends boolean = true> {
   text?: T;
+  description?: T;
   image?: T;
   section?: T;
   author?: T;
