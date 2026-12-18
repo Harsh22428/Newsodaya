@@ -1,5 +1,6 @@
 import { Controller, Get, Inject, Module, NotFoundException, Param, Query } from '@nestjs/common'
 import { and, desc, eq, isNotNull, lt, ne, or, sql, inArray } from 'drizzle-orm'
+import { alias } from 'drizzle-orm/pg-core'
 import { DB, type Db } from '../database/database.module'
 import {
   articles,
@@ -35,6 +36,7 @@ export class ArticlesController {
   @Get('articles/:idOrSlug')
   async byIdOrSlug(@Param('idOrSlug') idOrSlug: string, @Query('lang') lang = 'hi') {
     const trailingId = /-(\d+)$/.exec(idOrSlug)?.[1] ?? (/^\d+$/.test(idOrSlug) ? idOrSlug : null)
+    const authorPhoto = alias(media, 'author_photo')
 
     const [row] = await this.db
       .select({
@@ -71,6 +73,7 @@ export class ArticlesController {
         authorName: authors.displayName,
         authorDesignation: authors.designation,
         authorBioHi: authors.bioHi,
+        authorPhotoUrl: authorPhoto.url,
         mediaUrl: media.url,
         mediaAltHi: media.altHi,
         mediaAltEn: media.altEn,
@@ -88,6 +91,7 @@ export class ArticlesController {
       .leftJoin(sections, eq(articles.sectionId, sections.id))
       .leftJoin(cities, eq(articles.cityId, cities.id))
       .leftJoin(authors, eq(articles.authorId, authors.id))
+      .leftJoin(authorPhoto, eq(authors.photoId, authorPhoto.id))
       .leftJoin(media, eq(articles.heroImageId, media.id))
       .where(
         and(
@@ -202,6 +206,7 @@ export class ArticlesController {
             displayName: row.authorName ?? '',
             designation: row.authorDesignation,
             bio: row.authorBioHi,
+            photo: row.authorPhotoUrl,
           }
         : null,
       tags: tagRows,
