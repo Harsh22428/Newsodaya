@@ -33,10 +33,15 @@ export const CmsUsers: CollectionConfig = {
       relationTo: 'staff-profile-photos',
       access: {
         create: () => false,
-        update: ({ id, req: { user } }) => Boolean(user && String(user.id) === String(id)),
+        // The admin checks field permissions before it has a document ID.
+        // Payload supplies the ID on writes, where only the owner may edit it.
+        update: ({ id, req: { user } }) => Boolean(user && (id == null || String(user.id) === String(id))),
       },
       filterOptions: ({ user }) => (user ? { owner: { equals: user.id } } : false),
-      admin: { description: 'Optional. Shown with your greeting on the CMS dashboard.' },
+      admin: {
+        components: { Field: '/components/admin/ProfilePictureField#ProfilePictureField' },
+        description: 'Optional. Shown with your greeting on the CMS dashboard.',
+      },
     },
     {
       name: 'roles',

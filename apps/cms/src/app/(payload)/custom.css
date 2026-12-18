@@ -856,6 +856,13 @@ html[data-theme='dark'] .nd-logo {
   object-fit: cover;
 }
 
+.nd-profile-picture-field__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
 .nd-desk__eyebrow {
   margin: 0 0 4px;
   font-size: 0.78rem;
