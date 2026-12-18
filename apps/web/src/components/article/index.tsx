@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import type { AuthorRef } from '@newsodaya/types'
 import { Avatar } from '@/components/ui'
 import { formatDate } from '@/lib/format'
 
@@ -102,7 +103,7 @@ export function Byline({
   publishedAt,
   updatedAt,
 }: {
-  author?: { slug: string; displayName: string; designation?: string | null; photoUrl?: string | null } | null
+  author?: AuthorRef | null
   publishedAt: string
   updatedAt?: string | null
 }) {
@@ -110,7 +111,7 @@ export function Byline({
     <div className="flex flex-wrap items-center gap-3 text-sm text-[var(--fg-soft)]">
       {author && (
         <Link href={`/author/${author.slug}`} className="flex items-center gap-2 hover:text-[var(--fg)]">
-          <Avatar src={author.photoUrl} name={author.displayName} size={32} />
+          <Avatar src={author.photo} name={author.displayName} size={32} />
           <span>
             <span className="block font-semibold text-[var(--fg)]">{author.displayName}</span>
             {author.designation && <span className="block text-xs">{author.designation}</span>}
